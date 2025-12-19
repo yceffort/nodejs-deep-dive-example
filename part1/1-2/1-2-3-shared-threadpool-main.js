@@ -26,7 +26,7 @@ for (let i = 1; i <= ITERATIONS; i++) {
 }
 
 // 워커 스레드 생성
-const worker = new Worker(path.join(__dirname, 'shared-threadpool-worker.js'))
+const worker = new Worker(path.join(__dirname, '1-2-3-shared-threadpool-worker.js'))
 
 worker.on('message', (msg) => {
   console.log(msg)
