@@ -1,0 +1,21 @@
+// examples/part1/1-3/1-3-2-check-phase.js
+const fs = require('fs')
+
+fs.readFile(__filename, () => {
+  // I/O 콜백 (poll phase)
+  console.log('1. 파일 읽기 완료')
+
+  setImmediate(() => {
+    // check phase - poll 직후 실행
+    console.log('2. setImmediate 실행')
+
+    setImmediate(() => {
+      console.log('4. 중첩 setImmediate')
+    })
+  })
+
+  setTimeout(() => {
+    // 다음 timers phase
+    console.log('3. setTimeout 실행')
+  }, 0)
+})
