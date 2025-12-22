@@ -1,58 +1,41 @@
 // examples/part1/1-3/1-3-6-benchmark.js
+// 동기 vs 비동기 I/O의 차이를 명확히 보여주는 벤치마크
 const http = require('http')
-const fs = require('fs')
-const path = require('path')
-
-const DATA_FILE = path.join(__dirname, 'data-large.json')
-
-// 테스트용 대용량 데이터 파일 생성 (약 1MB)
-if (!fs.existsSync(DATA_FILE)) {
-  console.log('대용량 테스트 파일 생성 중...')
-  const items = []
-  for (let i = 0; i < 10000; i++) {
-    items.push({
-      id: i,
-      name: `item_${i}`,
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-      value: Math.random() * 1000,
-      timestamp: Date.now(),
-    })
-  }
-  fs.writeFileSync(DATA_FILE, JSON.stringify({ items }, null, 2))
-  console.log(`파일 생성 완료: ${(fs.statSync(DATA_FILE).size / 1024).toFixed(0)}KB`)
-}
 
 const MODE = process.argv[2] || 'async'
 const PORT = 3000
+const IO_DELAY = 50 // 50ms I/O 지연 시뮬레이션
+
+// I/O 지연을 시뮬레이션하는 함수들
+function simulateAsyncIO(callback) {
+  // 비동기: 다른 요청을 처리하면서 대기
+  setTimeout(() => callback(null, 'async response'), IO_DELAY)
+}
+
+function simulateSyncIO() {
+  // 동기: 메인 스레드를 블로킹하며 대기
+  const start = Date.now()
+  while (Date.now() - start < IO_DELAY) {
+    // busy wait - 이벤트 루프 완전 블로킹
+  }
+  return 'sync response'
+}
 
 if (MODE === 'async') {
-  // 비동기 서버
-  const server = http.createServer((req, res) => {
-    fs.readFile(DATA_FILE, (err, data) => {
-      if (err) {
-        res.writeHead(500)
-        res.end('Error')
-        return
-      }
-      res.writeHead(200, { 'Content-Type': 'application/json' })
+  http.createServer((req, res) => {
+    simulateAsyncIO((err, data) => {
       res.end(data)
     })
-  })
-
-  server.listen(PORT, () => {
-    console.log(`비동기 서버 실행 중: http://localhost:${PORT}`)
-    console.log('벤치마크: ab -n 1000 -c 100 http://localhost:3000/')
+  }).listen(PORT, () => {
+    console.log(`비동기 서버: http://localhost:${PORT}`)
+    console.log(`I/O 지연: ${IO_DELAY}ms (비블로킹)`)
   })
 } else {
-  // 동기 서버
-  const server = http.createServer((req, res) => {
-    const data = fs.readFileSync(DATA_FILE)
-    res.writeHead(200, { 'Content-Type': 'application/json' })
+  http.createServer((req, res) => {
+    const data = simulateSyncIO()
     res.end(data)
-  })
-
-  server.listen(PORT, () => {
-    console.log(`동기 서버 실행 중: http://localhost:${PORT}`)
-    console.log('벤치마크: ab -n 1000 -c 100 http://localhost:3000/')
+  }).listen(PORT, () => {
+    console.log(`동기 서버: http://localhost:${PORT}`)
+    console.log(`I/O 지연: ${IO_DELAY}ms (블로킹)`)
   })
 }
