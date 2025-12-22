@@ -13,4 +13,4 @@ class DataLoader extends EventEmitter {
 
 const loader = new DataLoader()  // url 없이 생성
 loader.on('error', err => console.log('에러 처리:', err.message))
-// 출력: (아무것도 없음) - 에러 이벤트가 이미 발생한 후에 핸들러 등록
+// 에러 핸들러가 등록되기 전에 에러가 발생하여 프로세스 크래시!
