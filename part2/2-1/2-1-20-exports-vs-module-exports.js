@@ -1,8 +1,8 @@
 /**
- * 예제 2.1.21~2.1.23 exports vs module.exports 비교
+ * 예제 2.1.20~2.1.22 exports vs module.exports 비교
  *
  * 실행 방법:
- *   node examples/part2/2-1/2-1-7-exports-vs-module-exports.js
+ *   node examples/part2/2-1/2-1-20-exports-vs-module-exports.js
  */
 
 console.log('=== 1. 초기 상태 ===')

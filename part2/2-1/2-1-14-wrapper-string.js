@@ -1,8 +1,8 @@
 /**
- * 예제 2.1.15 래퍼 문자열 직접 확인
+ * 예제 2.1.14 래퍼 문자열 직접 확인
  *
  * 실행 방법:
- *   node examples/part2/2-1/2-1-4-wrapper-string.js
+ *   node examples/part2/2-1/2-1-14-wrapper-string.js
  */
 
 console.log('=== CommonJS 래퍼 문자열 ===\n')

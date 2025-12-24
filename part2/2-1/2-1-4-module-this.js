@@ -1,8 +1,8 @@
 /**
- * 예제 2.1.7 모듈 최상위에서 this의 정체
+ * 예제 2.1.4 모듈 최상위에서 this의 정체
  *
  * 실행 방법:
- *   node examples/part2/2-1/2-1-2-module-this.js
+ *   node examples/part2/2-1/2-1-4-module-this.js
  */
 
 console.log('this === module.exports:', this === module.exports)  // true
