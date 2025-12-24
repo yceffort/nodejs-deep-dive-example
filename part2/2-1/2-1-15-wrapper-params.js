@@ -1,8 +1,8 @@
 /**
- * 예제 2.1.16 래퍼 함수 매개변수는 전역이 아니다
+ * 예제 2.1.15 래퍼 함수 매개변수는 전역이 아니다
  *
  * 실행 방법:
- *   node examples/part2/2-1/2-1-5-wrapper-params.js
+ *   node examples/part2/2-1/2-1-15-wrapper-params.js
  */
 
 console.log('=== 전역 객체에서 확인 ===')

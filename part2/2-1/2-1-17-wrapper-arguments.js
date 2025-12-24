@@ -1,8 +1,8 @@
 /**
- * 예제 2.1.18 arguments로 래퍼 함수 매개변수 확인
+ * 예제 2.1.17 arguments로 래퍼 함수 매개변수 확인
  *
  * 실행 방법:
- *   node examples/part2/2-1/2-1-6-wrapper-arguments.js
+ *   node examples/part2/2-1/2-1-17-wrapper-arguments.js
  */
 
 console.log('=== arguments 객체로 래퍼 함수 매개변수 확인 ===\n')
