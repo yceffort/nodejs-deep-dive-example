@@ -1,0 +1,19 @@
+/**
+ * 예제 2.2.31 라이브 바인딩 - app.mjs
+ *
+ * 실행 방법:
+ *   node examples/part2/2-2/2-2-31-live-binding-app.mjs
+ *
+ * 예상 출력:
+ *   0
+ *   1
+ *   2
+ */
+
+import { count, increment } from './2-2-31-live-binding-counter.mjs'
+
+console.log(count)  // 0
+increment()
+console.log(count)  // 1 - 원본이 바뀌면 여기서도 바뀐 값이 보인다!
+increment()
+console.log(count)  // 2
