@@ -10,7 +10,7 @@
 
 | 항목      | 값                                        |
 | ------- | ---------------------------------------- |
-| Node.js | v24.12.0                                 |
+| Node.js | v24.13.0                                 |
 | V8      | 13.6.233.17-node.37                      |
 | OS      | Linux 6.8.0-1030-azure (x64)             |
 | CPU     | AMD EPYC 7763 64-Core Processor (2코어 할당) |
@@ -73,7 +73,7 @@ gh codespace ssh -c <codespace-name>
 
 ### Node.js 24 설치
 
-Codespaces의 기본 Node.js 버전은 22.x이다. 이 책은 Node.js 24.12.0을 기준으로 작성되었으므로 nvm을 사용하여 해당 버전을 설치한다.
+Codespaces의 기본 Node.js 버전은 22.x이다. 이 책은 Node.js 24.13.0을 기준으로 작성되었으므로 nvm을 사용하여 해당 버전을 설치한다.
 
 ```bash
 source /usr/local/share/nvm/nvm.sh
@@ -85,7 +85,7 @@ nvm use 24
 
 ```bash
 node --version
-# v24.12.0
+# v24.13.0
 ```
 
 ## 예제 실행 방법
