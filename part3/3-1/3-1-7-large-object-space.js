@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-1/3-1-7-large-object-space.js
  *
  * 참고: Large Object Space 할당은 V8 버전과 환경에 따라 다르게 관찰될 수 있다.
- * 이 예제는 큰 TypedArray를 생성하여 Large Object Space 변화를 확인한다.
+ * 이 예제는 큰 배열을 생성하여 Large Object Space 변화를 확인한다.
  */
 
 const v8 = require('v8');
