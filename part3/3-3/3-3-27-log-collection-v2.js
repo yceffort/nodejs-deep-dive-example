@@ -51,7 +51,7 @@ async function collectLogsV2(logFiles, outputFile) {
 
 // 성능 측정
 const start = performance.now();
-const startMem = process.memoryUsage().heapUsed;
+const startMem = process.memoryUsage().rss;
 
 await collectLogsV2(
   ['log1.txt', 'log2.txt', 'log3.txt', 'log4.txt', 'log5.txt'],
@@ -59,7 +59,7 @@ await collectLogsV2(
 );
 
 const duration = performance.now() - start;
-const peakMem = (process.memoryUsage().heapUsed - startMem) / 1024 / 1024;
+const rssDelta = (process.memoryUsage().rss - startMem) / 1024 / 1024;
 
 console.log(`Duration: ${duration.toFixed(2)}ms`);
-console.log(`Peak memory: ${peakMem.toFixed(2)}MB`);
+console.log(`RSS 증가량: ${rssDelta.toFixed(2)}MB`);

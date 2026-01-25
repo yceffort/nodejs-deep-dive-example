@@ -21,12 +21,12 @@ async function benchmarkHighWaterMark(inputFile, outputFile, hwm) {
   });
 
   const duration = performance.now() - start;
-  const peakMem = process.memoryUsage().rss - startMem;
+  const rssDelta = process.memoryUsage().rss - startMem;
 
   return {
     hwm,
     duration: duration.toFixed(2),
-    peakMemory: (peakMem / 1024 / 1024).toFixed(2)
+    rssIncrease: (rssDelta / 1024 / 1024).toFixed(2)
   };
 }
 
@@ -40,12 +40,12 @@ async function runBenchmarks() {
     1024 * 1024    // 1MB
   ];
 
-  console.log('highWaterMark | Duration (ms) | Peak RSS (MB)');
+  console.log('highWaterMark | Duration (ms) | RSS 증가량 (MB)');
   console.log('--------------|---------------|---------------');
 
   for (const hwm of testSizes) {
     const result = await benchmarkHighWaterMark('large-file.txt', '/dev/null', hwm);
-    console.log(`${(result.hwm / 1024).toString().padEnd(13)} | ${result.duration.padStart(13)} | ${result.peakMemory.padStart(13)}`);
+    console.log(`${(result.hwm / 1024).toString().padEnd(13)} | ${result.duration.padStart(13)} | ${result.rssIncrease.padStart(13)}`);
   }
 }
 
