@@ -1,0 +1,57 @@
+/**
+ * 버퍼 상태를 모니터링하는 래퍼
+ *
+ * 실행: node 3-3-24-monitor-stream.js
+ */
+import { Transform } from 'node:stream';
+import { createReadStream, createWriteStream } from 'node:fs';
+
+// 버퍼 상태를 모니터링하는 래퍼
+function monitorStream(stream, name) {
+  const interval = setInterval(() => {
+    const readable = stream.readableLength ?? 'N/A';
+    const writable = stream.writableLength ?? 'N/A';
+    const paused = stream.isPaused?.() ?? 'N/A';
+
+    console.log(
+      `[${name}] ` +
+      `Readable: ${readable} bytes, ` +
+      `Writable: ${writable} bytes, ` +
+      `Paused: ${paused}`
+    );
+  }, 500);
+
+  stream.on('end', () => clearInterval(interval));
+  stream.on('finish', () => clearInterval(interval));
+  stream.on('close', () => clearInterval(interval));
+
+  return stream;
+}
+
+// 사용 예제
+const reader = monitorStream(
+  createReadStream('large-file.txt', { highWaterMark: 64 * 1024 }),
+  'Reader'
+);
+
+const transform = monitorStream(
+  new Transform({
+    highWaterMark: 32 * 1024,
+    transform(chunk, encoding, callback) {
+      setTimeout(() => callback(null, chunk), 100); // 느린 변환
+    }
+  }),
+  'Transform'
+);
+
+const writer = monitorStream(
+  createWriteStream('output.txt', { highWaterMark: 16 * 1024 }),
+  'Writer'
+);
+
+reader.pipe(transform).pipe(writer);
+
+// 출력 예시:
+// [Reader] Readable: 0 bytes, Writable: N/A bytes, Paused: false
+// [Transform] Readable: 16384 bytes, Writable: 32768 bytes, Paused: false
+// [Writer] Readable: N/A bytes, Writable: 8192 bytes, Paused: N/A
