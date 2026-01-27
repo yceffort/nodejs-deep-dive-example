@@ -49,9 +49,19 @@ function writeWithBackpressure(stream, data) {
   write();
 }
 
+// 잘못된 패턴: 배압 무시
+function writeWithoutBackpressure(stream, data) {
+  for (const chunk of data) {
+    stream.write(chunk); // 반환값 무시
+  }
+}
+
 // 8KB 청크 10개 생성
 const chunks = Array.from({ length: 10 }, () => Buffer.alloc(8 * 1024));
 writeWithBackpressure(slowWriter, chunks);
+
+// 참고용: 배압을 무시하는 잘못된 패턴
+// writeWithoutBackpressure(slowWriter, chunks);
 
 slowWriter.on('finish', () => {
   console.log('All chunks written');
