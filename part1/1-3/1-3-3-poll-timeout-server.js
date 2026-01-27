@@ -1,3 +1,8 @@
+/**
+ * 서버와 타이머 상호작용 확인 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-3-poll-timeout-server.js
+ */
 // examples/part1/1-3/1-3-3-poll-timeout-server.js
 const start = Date.now()
 

@@ -1,3 +1,8 @@
+/**
+ * 스레드 풀 배치 처리 동작 확인 예제
+ *
+ * 실행: node examples/part1/1-2/1-2-3-threadpool-batch.js
+ */
 const crypto = require('node:crypto')
 
 const NUM_REQUESTS = 8

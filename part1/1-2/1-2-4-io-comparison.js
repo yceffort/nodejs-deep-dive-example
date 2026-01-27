@@ -1,3 +1,8 @@
+/**
+ * 커널 비동기와 스레드 풀 작업을 동시에 비교하는 예제
+ *
+ * 실행: node examples/part1/1-2/1-2-4-io-comparison.js
+ */
 const https = require('node:https')
 const fs = require('node:fs')
 const crypto = require('node:crypto')

@@ -1,3 +1,8 @@
+/**
+ * 스레드 풀 고갈이 DNS 조회 지연으로 이어지는 상황을 보여주는 예제
+ *
+ * 실행: node examples/part1/1-2/1-2-5-starvation-demo.js
+ */
 const https = require('node:https')
 const crypto = require('node:crypto')
 const dns = require('node:dns')

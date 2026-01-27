@@ -1,3 +1,8 @@
+/**
+ * dns.resolve4와 dns.lookup 처리 방식 비교 예제
+ *
+ * 실행: node examples/part1/1-2/1-2-2-dns-comparison.js
+ */
 const dns = require('node:dns')
 
 const COUNT = 50

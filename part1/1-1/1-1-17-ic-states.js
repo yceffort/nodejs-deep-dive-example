@@ -1,9 +1,11 @@
-// IC 상태와 최적화/디옵티마이제이션 추적 예제
-//
-// 실행: node --trace-opt --trace-deopt examples/part1/1-1/1-1-5-ic-states.js
-//
-// --trace-opt: 함수가 최적화될 때 로그 출력
-// --trace-deopt: 디옵티마이제이션 발생 시 로그 출력
+/**
+ * IC 상태와 최적화/디옵티마이제이션 추적 예제
+ *
+ * 실행: node --trace-opt --trace-deopt examples/part1/1-1/1-1-17-ic-states.js
+ *
+ * --trace-opt: 함수가 최적화될 때 로그 출력
+ * --trace-deopt: 디옵티마이제이션 발생 시 로그 출력
+ */
 
 // ========================================
 // 1. Monomorphic 케이스 - 최적화가 잘 되는 경우

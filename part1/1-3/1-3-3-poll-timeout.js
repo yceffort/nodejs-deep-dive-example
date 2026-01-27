@@ -1,3 +1,8 @@
+/**
+ * poll phase 타임아웃 계산 확인 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-3-poll-timeout.js
+ */
 // examples/part1/1-3/1-3-3-poll-timeout.js
 const start = Date.now()
 const elapsed = () => `${Date.now() - start}ms`

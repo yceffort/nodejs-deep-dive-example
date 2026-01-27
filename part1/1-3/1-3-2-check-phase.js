@@ -1,3 +1,8 @@
+/**
+ * check phase 동작 확인 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-2-check-phase.js
+ */
 // examples/part1/1-3/1-3-2-check-phase.js
 const fs = require('fs')
 

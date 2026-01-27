@@ -1,6 +1,8 @@
-// Eager 디옵티마이제이션 예제
-//
-// 실행: node --trace-opt --trace-deopt examples/part1/1-1/1-1-3-deopt-eager.js
+/**
+ * Eager 디옵티마이제이션 예제
+ *
+ * 실행: node --trace-opt --trace-deopt examples/part1/1-1/1-1-11-eager-deopt.js
+ */
 
 function calculate(x) {
   return x * 2 + 1

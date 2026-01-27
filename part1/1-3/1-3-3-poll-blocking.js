@@ -1,3 +1,8 @@
+/**
+ * poll phase 대기 상태 확인 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-3-poll-blocking.js
+ */
 // examples/part1/1-3/1-3-3-poll-blocking.js
 const http = require('http')
 

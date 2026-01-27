@@ -1,3 +1,8 @@
+/**
+ * 이벤트 루프 블로킹 데모
+ *
+ * 실행: node examples/part1/1-3/1-3-1-blocking-demo.js
+ */
 // examples/part1/1-3/1-3-1-blocking-demo.js
 const start = Date.now()
 

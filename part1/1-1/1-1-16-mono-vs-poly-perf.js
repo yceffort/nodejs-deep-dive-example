@@ -1,6 +1,8 @@
-// Monomorphic vs Polymorphic 성능 비교
-//
-// 실행: node examples/part1/1-1/1-1-4-mono-vs-poly-perf.js
+/**
+ * Monomorphic vs Polymorphic 성능 비교
+ *
+ * 실행: node examples/part1/1-1/1-1-16-mono-vs-poly-perf.js
+ */
 
 // 같은 히든 클래스를 공유하는 객체들 (Monomorphic)
 function createPointMono(x, y) {

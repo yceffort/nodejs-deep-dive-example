@@ -1,3 +1,8 @@
+/**
+ * unref 실전 사용 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-4-unref-practical.js
+ */
 // examples/part1/1-3/1-3-4-unref-practical.js
 const http = require('http')
 

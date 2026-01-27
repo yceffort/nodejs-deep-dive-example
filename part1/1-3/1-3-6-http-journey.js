@@ -1,3 +1,8 @@
+/**
+ * 파일을 읽어 응답하는 HTTP 요청 흐름 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-6-http-journey.js
+ */
 // examples/part1/1-3/1-3-6-http-journey.js
 const http = require('http')
 const fs = require('fs')

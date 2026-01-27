@@ -1,3 +1,8 @@
+/**
+ * timer.unref로 종료 허용 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-4-unref.js
+ */
 // examples/part1/1-3/1-3-4-unref.js
 const timer = setTimeout(() => {
   console.log('이 메시지는 출력되지 않음')

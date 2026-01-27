@@ -1,3 +1,8 @@
+/**
+ * 메인/워커 스레드가 스레드 풀을 공유하는지 확인하는 예제
+ *
+ * 실행: UV_THREADPOOL_SIZE=2 node examples/part1/1-2/1-2-3-shared-threadpool-main.js
+ */
 const { Worker } = require('node:worker_threads')
 const crypto = require('node:crypto')
 const path = require('node:path')

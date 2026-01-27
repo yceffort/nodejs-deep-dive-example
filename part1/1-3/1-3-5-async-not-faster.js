@@ -1,3 +1,8 @@
+/**
+ * CPU 바운드 작업은 비동기로 빨라지지 않음을 보여주는 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-5-async-not-faster.js
+ */
 // examples/part1/1-3/1-3-5-async-not-faster.js
 function fibonacci(n) {
   if (n <= 1) return n

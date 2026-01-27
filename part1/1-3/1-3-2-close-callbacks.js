@@ -1,3 +1,8 @@
+/**
+ * close 이벤트 처리 단계 확인 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-2-close-callbacks.js
+ */
 // examples/part1/1-3/1-3-2-close-callbacks.js
 const net = require('net')
 

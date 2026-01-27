@@ -1,6 +1,8 @@
-// Map vs Object 동적 키 관리 성능 비교
-//
-// 실행: node examples/part1/1-1/1-1-5-map-vs-object.js
+/**
+ * Map vs Object 동적 키 관리 성능 비교
+ *
+ * 실행: node examples/part1/1-1/1-1-19-map-vs-object.js
+ */
 
 const ITERATIONS = 100_000;
 

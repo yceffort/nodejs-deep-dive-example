@@ -1,3 +1,8 @@
+/**
+ * 활성 핸들로 계속 실행되는 서버 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-4-ref-count-server.js
+ */
 // examples/part1/1-3/1-3-4-ref-count-server.js
 const http = require('http')
 

@@ -1,3 +1,8 @@
+/**
+ * 이벤트 루프 지연 모니터링 예제
+ *
+ * 실행: node examples/part1/1-2/1-2-5-event-loop-monitor.js
+ */
 const { monitorEventLoopDelay } = require('node:perf_hooks')
 
 const histogram = monitorEventLoopDelay({ resolution: 10 })

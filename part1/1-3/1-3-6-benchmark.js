@@ -1,3 +1,8 @@
+/**
+ * 비동기/동기 서버 성능 비교 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-6-benchmark.js async (또는 sync)
+ */
 // examples/part1/1-3/1-3-6-benchmark.js
 // 동기 vs 비동기 I/O의 차이를 명확히 보여주는 벤치마크
 const http = require('http')

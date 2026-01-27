@@ -1,3 +1,8 @@
+/**
+ * beforeExit와 exit 이벤트 흐름 확인 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-4-lifecycle.js
+ */
 // examples/part1/1-3/1-3-4-lifecycle.js
 console.log('1. 스크립트 시작')
 

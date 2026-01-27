@@ -1,3 +1,8 @@
+/**
+ * 스레드 풀 포화가 다른 작업에 미치는 영향을 확인하는 예제
+ *
+ * 실행: node examples/part1/1-2/1-2-4-threadpool-saturation.js
+ */
 const crypto = require('node:crypto')
 const dns = require('node:dns')
 const fs = require('node:fs')

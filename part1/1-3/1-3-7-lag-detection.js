@@ -1,3 +1,8 @@
+/**
+ * 이벤트 루프 지연 감지 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-7-lag-detection.js
+ */
 // examples/part1/1-3/1-3-7-lag-detection.js
 const http = require('http')
 

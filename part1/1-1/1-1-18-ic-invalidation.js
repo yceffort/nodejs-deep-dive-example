@@ -1,9 +1,11 @@
-// 인라인 캐싱 무효화 패턴 확인 예제
-//
-// 실행: node --allow-natives-syntax examples/part1/1-1/1-1-4-ic-invalidation.js
-//
-// V8 내부 함수 %HaveSameMap()을 사용하여 두 객체가
-// 같은 히든 클래스(Map)를 공유하는지 확인한다.
+/**
+ * 인라인 캐싱 무효화 패턴 확인 예제
+ *
+ * 실행: node --allow-natives-syntax examples/part1/1-1/1-1-18-ic-invalidation.js
+ *
+ * V8 내부 함수 %HaveSameMap()을 사용하여 두 객체가
+ * 같은 히든 클래스(Map)를 공유하는지 확인한다.
+ */
 
 console.log('='.repeat(60))
 console.log('패턴 1: 객체 생성 순서 불일치')

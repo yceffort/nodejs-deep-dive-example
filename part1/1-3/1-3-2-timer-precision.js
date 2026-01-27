@@ -1,3 +1,8 @@
+/**
+ * 타이머 정밀도 측정 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-2-timer-precision.js
+ */
 // examples/part1/1-3/1-3-2-timer-precision.js
 const start = Date.now()
 

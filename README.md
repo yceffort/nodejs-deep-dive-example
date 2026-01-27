@@ -96,7 +96,7 @@ Codespace 내부에서 예제 파일을 실행한다.
 
 ```bash
 cd /workspaces/nodejs-deep-dive
-node examples/part1/1-1/1-1-4-mono-vs-poly-perf.js
+node examples/part1/1-1/1-1-16-mono-vs-poly-perf.js
 ```
 
 실행 결과는 다음과 같이 출력된다.
@@ -117,7 +117,7 @@ V8 엔진의 내부 동작을 확인하려면 다양한 플래그를 사용한�
 Ignition 인터프리터가 생성하는 바이트코드를 확인한다.
 
 ```bash
-node --print-bytecode examples/part1/1-1/1-1-1-bytecode-example.js
+node --print-bytecode examples/part1/1-1/1-1-15-bytecode-example.js
 ```
 
 **최적화 및 디옵티마이제이션 추적**
@@ -125,7 +125,7 @@ node --print-bytecode examples/part1/1-1/1-1-1-bytecode-example.js
 TurboFan의 최적화 과정과 디옵티마이제이션 발생을 추적한다.
 
 ```bash
-node --trace-opt --trace-deopt examples/part1/1-1/1-1-3-deopt-lazy.js
+node --trace-opt --trace-deopt examples/part1/1-1/1-1-12-lazy-deopt.js
 ```
 
 **인라인 캐시 추적**
@@ -133,7 +133,7 @@ node --trace-opt --trace-deopt examples/part1/1-1/1-1-3-deopt-lazy.js
 IC(Inline Cache)의 상태 변화를 추적한다.
 
 ```bash
-node --trace-ic examples/part1/1-1/1-1-4-ic-invalidation.js
+node --trace-ic examples/part1/1-1/1-1-18-ic-invalidation.js
 ```
 
 **V8 네이티브 문법 사용**
@@ -141,7 +141,7 @@ node --trace-ic examples/part1/1-1/1-1-4-ic-invalidation.js
 일부 예제는 `%HaveSameMap()`과 같은 V8 내부 함수를 사용한다. 이러한 예제를 실행하려면 `--allow-natives-syntax` 플래그가 필요하다.
 
 ```bash
-node --allow-natives-syntax examples/part1/1-1/1-1-4-ic-invalidation.js
+node --allow-natives-syntax examples/part1/1-1/1-1-18-ic-invalidation.js
 ```
 
 ## Codespace 관리
@@ -171,13 +171,25 @@ examples/
 │   └── bench.sh              # 로컬 Docker 실행용 스크립트
 ├── part1/
 │   └── 1-1/
-│       ├── 1-1-1-bytecode-example.js
-│       ├── 1-1-3-deopt-eager.js
-│       ├── 1-1-3-deopt-lazy.js
-│       ├── 1-1-4-ic-invalidation.js
-│       ├── 1-1-4-mono-vs-poly-perf.js
-│       ├── 1-1-5-ic-states.js
-│       └── 1-1-5-map-vs-object.js
+│       ├── 1-1-1-dynamic-typing.js
+│       ├── 1-1-2-ast-simple-function.js
+│       ├── 1-1-3-lazy-parsing.js
+│       ├── 1-1-4-inlining-constant-folding.js
+│       ├── 1-1-5-escape-analysis.js
+│       ├── 1-1-6-rest-parameters.js
+│       ├── 1-1-7-range-analysis.js
+│       ├── 1-1-8-speculative-optimization.js
+│       ├── 1-1-9-feedback-vector.js
+│       ├── 1-1-10-deopt-trigger.js
+│       ├── 1-1-11-eager-deopt.js
+│       ├── 1-1-12-lazy-deopt.js
+│       ├── 1-1-13-hidden-class-sharing.js
+│       ├── 1-1-14-transition-chain.js
+│       ├── 1-1-15-bytecode-example.js
+│       ├── 1-1-16-mono-vs-poly-perf.js
+│       ├── 1-1-17-ic-states.js
+│       ├── 1-1-18-ic-invalidation.js
+│       └── 1-1-19-map-vs-object.js
 ├── part2/
 │   └── ...
 └── ...
@@ -187,9 +199,9 @@ examples/
 
 예제 파일명은 `{파트번호}-{장번호}-{순번}-{설명}.js` 형식을 따른다.
 
-- `1-1-1-bytecode-example.js`: 파트1, 1장, 1번 예제, 바이트코드 관련
-- `1-1-3-deopt-lazy.js`: 파트1, 1장, 3번 예제, lazy 디옵티마이제이션 관련
-- `1-1-4-mono-vs-poly-perf.js`: 파트1, 1장, 4번 예제, Monomorphic vs Polymorphic 성능 비교
+- `1-1-1-dynamic-typing.js`: 파트1, 1장, 1번 예제, 동적 타입 소개
+- `1-1-11-eager-deopt.js`: 파트1, 1장, 11번 예제, eager 디옵티마이제이션 관련
+- `1-1-16-mono-vs-poly-perf.js`: 파트1, 1장, 16번 예제, Monomorphic vs Polymorphic 성능 비교
 
 파일명만으로 어떤 장의 어떤 주제를 다루는 예제인지 파악할 수 있도록 구성했다.
 
@@ -198,7 +210,7 @@ examples/
 GitHub Codespaces 대신 로컬 환경에서 실행하고 싶다면 Docker를 사용할 수 있다. `scripts/bench.sh` 스크립트는 Rancher Desktop이나 Docker Desktop 환경에서 Alpine Linux 컨테이너를 통해 예제를 실행한다.
 
 ```bash
-./examples/scripts/bench.sh examples/part1/1-1/1-1-4-mono-vs-poly-perf.js
+./examples/scripts/bench.sh examples/part1/1-1/1-1-16-mono-vs-poly-perf.js
 ```
 
 단, Apple Silicon(M1/M2/M3) Mac에서는 x86_64 에뮬레이션으로 인해 벤치마크 수치가 불안정하게 나올 수 있다. 정확한 성능 측정이 필요하다면 GitHub Codespaces 사용을 권장한다.

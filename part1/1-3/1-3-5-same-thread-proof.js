@@ -1,3 +1,8 @@
+/**
+ * 이벤트 루프와 JS 실행이 같은 스레드임을 확인하는 예제
+ *
+ * 실행: node examples/part1/1-3/1-3-5-same-thread-proof.js
+ */
 // examples/part1/1-3/1-3-5-same-thread-proof.js
 const start = Date.now()
 

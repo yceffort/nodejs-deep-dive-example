@@ -1,10 +1,12 @@
-// Lazy 디옵티마이제이션 예제
-// V8 공식 테스트 케이스 (deopt-lazy-shape-mutation.js) 기반
-//
-// 실행: node --allow-natives-syntax --trace-deopt examples/part1/1-1/1-1-3-deopt-lazy.js
-//
-// 주의: % 앞에 세미콜론이 없으면 JavaScript가 모듈로(%) 연산자로 해석한다.
-// 예: f() 다음 줄에 %Func()가 오면 f() % Func()로 파싱됨
+/**
+ * Lazy 디옵티마이제이션 예제
+ * V8 공식 테스트 케이스(deopt-lazy-shape-mutation.js) 기반
+ *
+ * 실행: node --allow-natives-syntax --trace-deopt examples/part1/1-1/1-1-12-lazy-deopt.js
+ *
+ * 주의: % 앞에 세미콜론이 없으면 JavaScript가 모듈로(%) 연산자로 해석한다.
+ * 예: f() 다음 줄에 %Func()가 오면 f() % Func()로 파싱됨
+ */
 
 globalThis.b = false;
 
