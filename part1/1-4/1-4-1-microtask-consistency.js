@@ -4,7 +4,7 @@ function fetchData(useCache) {
     // 캐시가 있으면 동기적으로 반환?
     return Promise.resolve({ data: 'cached' })
   }
-  // 캐시가 없으면 비동기 fetch (Node.js에서는 시뮬레이션)
+  // 캐시가 없으면 비동기 처리 (Node.js에서는 시뮬레이션)
   return new Promise(resolve => {
     setTimeout(() => resolve({ data: 'fetched' }), 100)
   })
