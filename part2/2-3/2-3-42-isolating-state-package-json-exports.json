@@ -1,0 +1,9 @@
+{
+  "name": "my-package",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  }
+}

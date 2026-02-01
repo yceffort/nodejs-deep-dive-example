@@ -1,8 +1,8 @@
 /**
- * 배압 이벤트를 로깅하는 계측 도구
- *
- * 실행: node 3-3-13-backpressure-instrumentation.js
+ * 예제 3.3.13 배압 이벤트 계측
+ * 실행: node examples/part3/3-3/3-3-13-backpressure-instrumentation.js
  */
+
 import { pipeline } from 'node:stream/promises';
 import { Readable, Transform, Writable } from 'node:stream';
 
@@ -50,8 +50,6 @@ const destination = new Writable({
 });
 
 await pipeline(source, transform, destination);
-
-console.log('Pipeline completed');
 
 // 출력 예시:
 // [Transform] PAUSED by backpressure

@@ -6,9 +6,9 @@
 const buffer = new ArrayBuffer(16); // 16바이트 할당
 
 // ArrayBuffer의 내용에 직접 접근 불가
-console.log('buffer.byteLength:', buffer.byteLength); // 16 (크기만 확인 가능)
+console.log(buffer.byteLength); // 16 (크기만 확인 가능)
 
 // 뷰를 통해서만 데이터 접근 가능
 const view = new Uint8Array(buffer);
 view[0] = 42;
-console.log('Uint8Array를 통해 view[0]:', view[0]); // 42
+console.log(view[0]); // 42

@@ -43,15 +43,3 @@ function processVector() {
   pool.release(vec);
   return result;
 }
-
-// 테스트
-console.log('객체 풀링 테스트');
-console.log('초기 풀 크기:', pool.pool.length);
-
-const results = [];
-for (let i = 0; i < 100; i++) {
-  results.push(processVector());
-}
-
-console.log('100회 처리 후 풀 크기:', pool.pool.length);
-console.log('결과 샘플:', results.slice(0, 3));

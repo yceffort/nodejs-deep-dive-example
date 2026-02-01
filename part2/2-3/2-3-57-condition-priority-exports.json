@@ -1,0 +1,12 @@
+{
+  "exports": {
+    ".": {
+      "node": {
+        "import": "./dist/node.mjs",
+        "require": "./dist/node.cjs"
+      },
+      "browser": "./dist/browser.mjs",
+      "default": "./dist/index.mjs"
+    }
+  }
+}

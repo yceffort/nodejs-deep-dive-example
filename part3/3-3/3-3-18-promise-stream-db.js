@@ -1,11 +1,10 @@
 /**
- * 비동기 제너레이터를 Readable로 변환
- *
- * 실행: node 3-3-18-promise-stream-db.js
+ * 예제 3.3.18 비동기 제너레이터 스트림화
+ * 실행: node examples/part3/3-3/3-3-18-promise-stream-db.js
  */
-import { Readable } from 'node:stream';
+
+import { Readable, Writable } from 'node:stream';
 import { createWriteStream } from 'node:fs';
-import { Transform } from 'node:stream';
 
 // Promise 기반 데이터 소스
 async function* fetchDataFromDB() {
@@ -20,6 +19,8 @@ async function* fetchDataFromDB() {
 const dbStream = Readable.from(fetchDataFromDB(), { objectMode: true });
 
 // JSON Lines 형식으로 변환하는 Transform
+import { Transform } from 'node:stream';
+
 const jsonLinesTransform = new Transform({
   objectMode: true,
   transform(obj, encoding, callback) {

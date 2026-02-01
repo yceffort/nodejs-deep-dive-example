@@ -1,0 +1,9 @@
+{
+  "name": "my-utils",
+  "exports": {
+    ".": {
+      "require": "./dist/index.cjs",
+      "import": "./dist/index.mjs"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "my-package",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./types/index.d.ts",
+        "default": "./wrapper.mjs"
+      },
+      "require": {
+        "types": "./types/index.d.ts",
+        "default": "./src/index.cjs"
+      }
+    }
+  }
+}

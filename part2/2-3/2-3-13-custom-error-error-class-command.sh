@@ -1,0 +1,1 @@
+NODE_DEBUG=module node app.mjs

@@ -3,8 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-30-length-prefix-parser.js
  */
 
-/**
- * 간단한 길이 접두사 프로토콜:
+/*** 간단한 길이 접두사 프로토콜:
  * [4바이트 길이(빅 엔디안)] [페이로드]
  */
 class LengthPrefixParser {
@@ -43,37 +42,3 @@ class LengthPrefixParser {
     }
   }
 }
-
-// 테스트
-const parser = new LengthPrefixParser((message) => {
-  console.log('받은 메시지:', message.toString('utf8'));
-});
-
-// 메시지 생성 함수
-function createMessage(text) {
-  const payload = Buffer.from(text, 'utf8');
-  const header = Buffer.alloc(4);
-  header.writeUInt32BE(payload.length, 0);
-  return Buffer.concat([header, payload]);
-}
-
-// 시나리오 1: 정상적인 전송
-console.log('=== 시나리오 1: 정상 전송 ===');
-parser.push(createMessage('Hello'));
-parser.push(createMessage('World'));
-
-// 시나리오 2: 패킷이 분할되어 오는 경우
-console.log('\n=== 시나리오 2: 분할 전송 ===');
-const fullPacket = createMessage('Split message test');
-parser.push(fullPacket.subarray(0, 5));  // 헤더 일부
-parser.push(fullPacket.subarray(5, 10)); // 헤더 나머지 + 페이로드 일부
-parser.push(fullPacket.subarray(10));    // 페이로드 나머지
-
-// 시나리오 3: 여러 패킷이 한 번에 오는 경우
-console.log('\n=== 시나리오 3: 병합 전송 ===');
-const merged = Buffer.concat([
-  createMessage('First'),
-  createMessage('Second'),
-  createMessage('Third')
-]);
-parser.push(merged);

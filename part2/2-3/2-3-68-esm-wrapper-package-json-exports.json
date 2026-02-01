@@ -1,0 +1,15 @@
+{
+  "name": "my-package",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "./src/index.cjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./wrapper.mjs",
+      "require": "./src/index.cjs"
+    }
+  },
+  "files": ["src", "types", "wrapper.mjs"]
+}

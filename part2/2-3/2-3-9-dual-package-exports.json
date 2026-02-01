@@ -1,0 +1,9 @@
+{
+  "name": "my-singleton",
+  "exports": {
+    ".": {
+      "require": "./dist/index.cjs",
+      "import": "./dist/index.mjs"
+    }
+  }
+}

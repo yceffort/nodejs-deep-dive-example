@@ -18,15 +18,3 @@ function collectWithPrealloc(totalSize) {
     }
   };
 }
-
-// 테스트
-const collector = collectWithPrealloc(100);
-
-// 시뮬레이션: 청크 단위로 데이터 수신
-collector.push(Buffer.from('Hello, '));     // 7 bytes
-collector.push(Buffer.from('World! '));     // 7 bytes
-collector.push(Buffer.from('This is a test message.')); // 23 bytes
-
-const result = collector.getResult();
-console.log('수집된 데이터:', result.subarray(0, 37).toString());
-console.log('전체 버퍼 크기:', result.length);

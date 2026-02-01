@@ -1,8 +1,8 @@
 /**
- * Promise 기반 pipeline()으로 순차 처리
- *
- * 실행: node 3-3-11-pipeline-promise.js
+ * 예제 3.3.11 Promise 기반 pipeline() 순차 처리
+ * 실행: node examples/part3/3-3/3-3-11-pipeline-promise.js
  */
+
 import { pipeline } from 'node:stream/promises';
 import { createReadStream, createWriteStream } from 'node:fs';
 

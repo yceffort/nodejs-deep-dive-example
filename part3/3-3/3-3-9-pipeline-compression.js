@@ -1,12 +1,6 @@
 /**
- * 3.3.3.2 pipeline()의 에러 처리와 정리(cleanup)
- *
- * pipeline()으로 파일 압축하기
- *
- * 실행 방법:
- * node examples/part3/3-3/3-3-9-pipeline-compression.js
- *
- * 주의: large-file.txt 파일이 필요합니다.
+ * 예제 3.3.9 pipeline()으로 파일 압축
+ * 실행: node examples/part3/3-3/3-3-9-pipeline-compression.js
  */
 
 import { pipeline } from 'node:stream/promises';

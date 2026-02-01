@@ -1,0 +1,5 @@
+MODULE 12345: looking for "my-pkg" in ["/app/node_modules", ...]
+MODULE 12345: load "/app/node_modules/my-pkg/index.cjs" for module "my-pkg"
+[singleton] 인스턴스 생성: esm-1234567890
+[singleton] 인스턴스 생성: cjs-1234567890
+같은 인스턴스? false

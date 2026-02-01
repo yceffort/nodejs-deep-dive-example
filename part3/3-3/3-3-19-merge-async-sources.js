@@ -1,9 +1,10 @@
 /**
- * 여러 비동기 소스를 병합
- *
- * 실행: node 3-3-19-merge-async-sources.js
+ * 예제 3.3.19 비동기 소스 병합
+ * 실행: node examples/part3/3-3/3-3-19-merge-async-sources.js
  */
-import { PassThrough } from 'node:stream';
+
+import { Readable, PassThrough } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 
 // 여러 비동기 소스를 병합
 async function mergeAsyncSources(sources) {

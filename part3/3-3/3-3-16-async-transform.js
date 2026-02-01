@@ -1,8 +1,8 @@
 /**
- * 비동기 작업을 포함하는 Transform
- *
- * 실행: node 3-3-16-async-transform.js
+ * 예제 3.3.16 비동기 Transform
+ * 실행: node examples/part3/3-3/3-3-16-async-transform.js
  */
+
 import { Transform } from 'node:stream';
 import { createReadStream, createWriteStream } from 'node:fs';
 

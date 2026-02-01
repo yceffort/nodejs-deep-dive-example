@@ -1,10 +1,6 @@
 /**
- * 3.3.1.1 스트림 종류와 모드 정리 - flowing/paused 모드
- *
- * flowing 모드와 paused 모드의 차이
- *
- * 실행 방법:
- * node examples/part3/3-3/3-3-2-flowing-paused-modes.js
+ * 예제 3.3.2 flowing/paused 모드 차이
+ * 실행: node examples/part3/3-3/3-3-2-flowing-paused-modes.js
  */
 
 import { Readable } from 'node:stream';

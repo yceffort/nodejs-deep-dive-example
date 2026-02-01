@@ -17,18 +17,3 @@ setInterval(() => {
     console.warn(`⚠️ 추적되지 않는 메모리: ${unaccounted}MB`);
   }
 }, 5000);
-
-// 테스트를 위해 일부 Buffer 할당
-const buffers = [];
-let count = 0;
-
-const allocInterval = setInterval(() => {
-  buffers.push(Buffer.alloc(10 * 1024 * 1024)); // 10MB씩 추가
-  count++;
-  console.log(`Buffer ${count}개 할당됨`);
-
-  if (count >= 5) {
-    clearInterval(allocInterval);
-    console.log('할당 완료. 모니터링 계속...');
-  }
-}, 2000);

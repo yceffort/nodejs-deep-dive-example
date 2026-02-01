@@ -1,8 +1,8 @@
 /**
- * 동시 스트림 메모리 제어
- *
- * 실행: node 3-3-23-concurrent-streams-memory.js
+ * 예제 3.3.23 동시 스트림 메모리 계산
+ * 실행: node examples/part3/3-3/3-3-23-concurrent-streams-memory.js
  */
+
 import { createReadStream } from 'node:fs';
 
 // 동시에 10개 파일 처리

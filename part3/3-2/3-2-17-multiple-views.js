@@ -16,5 +16,4 @@ uint8View[1] = 0x00;
 uint8View[2] = 0x00;
 uint8View[3] = 0x3F;
 
-console.log('uint8View 처음 4바이트:', [...uint8View.slice(0, 4)].map(b => '0x' + b.toString(16)));
-console.log('float32View[0]:', float32View[0]); // 0.5 (IEEE 754 부동소수점 표현)
+console.log(float32View[0]); // 0.5 (IEEE 754 부동소수점 표현)

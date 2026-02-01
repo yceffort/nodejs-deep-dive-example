@@ -1,0 +1,17 @@
+{
+  "name": "my-utils",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./string": {
+      "import": "./dist/string.mjs",
+      "require": "./dist/string.cjs"
+    },
+    "./array": {
+      "import": "./dist/array.mjs",
+      "require": "./dist/array.cjs"
+    }
+  }
+}

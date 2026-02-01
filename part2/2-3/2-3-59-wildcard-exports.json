@@ -1,0 +1,7 @@
+{
+  "exports": {
+    ".": "./dist/index.js",
+    "./*": "./dist/*.js",
+    "./utils/*": "./dist/utils/*.js"
+  }
+}

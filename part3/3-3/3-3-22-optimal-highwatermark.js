@@ -1,10 +1,9 @@
 /**
- * 파일 크기에 따라 동적 조정
- *
- * 실행: node 3-3-22-optimal-highwatermark.js
+ * 예제 3.3.22 파일 크기 기반 highWaterMark
+ * 실행: node examples/part3/3-3/3-3-22-optimal-highwatermark.js
  */
+
 import { stat } from 'node:fs/promises';
-import { createReadStream } from 'node:fs';
 
 async function getOptimalHighWaterMark(filePath) {
   const stats = await stat(filePath);
@@ -24,6 +23,4 @@ async function getOptimalHighWaterMark(filePath) {
 
 // 사용 예제
 const hwm = await getOptimalHighWaterMark('input.txt');
-console.log(`Optimal highWaterMark: ${(hwm / 1024).toFixed(0)}KB`);
-
 const reader = createReadStream('input.txt', { highWaterMark: hwm });

@@ -1,8 +1,8 @@
 /**
- * for await...of로 배압 존중하며 읽기
- *
- * 실행: node 3-3-14-for-await-backpressure.js
+ * 예제 3.3.14 for await...of 배압 존중
+ * 실행: node examples/part3/3-3/3-3-14-for-await-backpressure.js
  */
+
 import { createReadStream, createWriteStream } from 'node:fs';
 
 async function copyFileWithProcessing(input, output) {

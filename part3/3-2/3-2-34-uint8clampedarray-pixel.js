@@ -15,23 +15,7 @@ function adjustBrightness(pixelData, factor) {
   // Uint8ClampedArray이므로 255 초과 시 자동으로 255로 클램핑됨
 }
 
-// 테스트
 const pixels = new Uint8ClampedArray([100, 150, 200, 255]); // RGBA
-console.log('원본 픽셀:', pixels);
-
 adjustBrightness(pixels, 2);
-console.log('밝기 2배 후:', pixels);
-// 100*2=200 (정상)
-// 150*2=300 → 255로 클램핑
-// 200*2=400 → 255로 클램핑
-// 255 (알파, 변경 안 됨)
-
-// 일반 Uint8Array와 비교
-const regularPixels = new Uint8Array([100, 150, 200, 255]);
-console.log('\n일반 Uint8Array (오버플로우 발생):');
-console.log('원본:', [...regularPixels]);
-for (let i = 0; i < regularPixels.length - 1; i++) {
-  regularPixels[i] = regularPixels[i] * 2;
-}
-console.log('2배 후:', [...regularPixels]);
-// 300 % 256 = 44, 400 % 256 = 144 (잘못된 값!)
+console.log(pixels); // Uint8ClampedArray(4) [200, 255, 255, 255]
+// 150*2=300 → 255로 클램핑, 200*2=400 → 255로 클램핑

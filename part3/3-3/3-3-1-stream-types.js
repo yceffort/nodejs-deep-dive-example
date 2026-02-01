@@ -1,10 +1,6 @@
 /**
- * 3.3.1.1 스트림 종류와 모드 정리 - 스트림 타입 예제
- *
- * Readable, Writable, Transform의 기본 사용법
- *
- * 실행 방법:
- * node examples/part3/3-3/3-3-1-stream-types.js
+ * 예제 3.3.1 Node.js에서의 `Readable` `Writable` `Transform` 예시
+ * 실행: node examples/part3/3-3/3-3-1-stream-types.js
  */
 
 import { Readable, Writable, Transform } from 'node:stream';
@@ -26,6 +22,3 @@ const transform = new Transform({
     callback(null, chunk.toString().toUpperCase());
   }
 });
-
-// 파이프라인 구성
-readable.pipe(transform).pipe(writable);

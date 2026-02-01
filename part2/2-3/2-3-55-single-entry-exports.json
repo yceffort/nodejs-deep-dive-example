@@ -1,0 +1,4 @@
+{
+  "name": "my-package",
+  "exports": "./dist/index.js"
+}

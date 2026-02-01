@@ -1,12 +1,6 @@
 /**
- * 3.3.3.2 pipeline()의 에러 처리와 정리(cleanup)
- *
- * pipe() vs pipeline() 에러 처리 비교
- *
- * 실행 방법:
- * node examples/part3/3-3/3-3-10-pipe-vs-pipeline-error.js
- *
- * 주의: input.txt 파일이 필요합니다.
+ * 예제 3.3.10 pipe() vs pipeline() 에러 처리 비교
+ * 실행: node examples/part3/3-3/3-3-10-pipe-vs-pipeline-error.js
  */
 
 import { pipeline } from 'node:stream';

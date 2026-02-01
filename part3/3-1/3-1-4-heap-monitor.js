@@ -5,10 +5,7 @@
 
 const v8 = require('v8');
 
-let intervalCount = 0;
-const maxIntervals = 3;
-
-const intervalId = setInterval(() => {
+setInterval(() => {
   const stats = v8.getHeapStatistics();
   const usedMB = Math.round(stats.used_heap_size / 1024 / 1024);
   const totalMB = Math.round(stats.heap_size_limit / 1024 / 1024);
@@ -19,10 +16,4 @@ const intervalId = setInterval(() => {
   if (percent > 80) {
     console.warn('⚠️ 힙 사용량이 80%를 초과했습니다.');
   }
-
-  intervalCount++;
-  if (intervalCount >= maxIntervals) {
-    clearInterval(intervalId);
-    console.log('모니터링 종료');
-  }
-}, 1000);
+}, 5000);

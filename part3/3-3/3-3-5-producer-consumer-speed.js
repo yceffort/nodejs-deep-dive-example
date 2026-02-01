@@ -1,13 +1,6 @@
 /**
- * 3.3.2.1 생산자-소비자 속도 불균형
- *
- * 빠른 생산자와 느린 소비자의 배압 발생
- *
- * 실행 방법:
- * node examples/part3/3-3/3-3-5-producer-consumer-speed.js
- *
- * 주의: large-file.txt 파일이 필요합니다.
- * 테스트용 파일 생성: dd if=/dev/zero of=large-file.txt bs=1m count=10
+ * 예제 3.3.5 생산자-소비자 속도 불균형
+ * 실행: node examples/part3/3-3/3-3-5-producer-consumer-speed.js
  */
 
 import { createReadStream, createWriteStream } from 'node:fs';
@@ -29,11 +22,6 @@ const writer = createWriteStream('output.txt');
 reader.pipe(slowTransform).pipe(writer);
 
 // slowTransform의 내부 버퍼 모니터링
-const monitor = setInterval(() => {
+setInterval(() => {
   console.log(`Transform buffer: ${slowTransform.readableLength} bytes`);
 }, 500);
-
-writer.on('finish', () => {
-  clearInterval(monitor);
-  console.log('Transfer complete');
-});

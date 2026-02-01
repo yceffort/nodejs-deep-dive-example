@@ -1,10 +1,9 @@
 /**
- * 운영 환경용 메트릭 수집
- *
- * 실행: node 3-3-25-stream-metrics.js
+ * 예제 3.3.25 스트림 메트릭 수집
+ * 실행: node examples/part3/3-3/3-3-25-stream-metrics.js
  */
+
 import { EventEmitter } from 'node:events';
-import { createWriteStream } from 'node:fs';
 
 class StreamMetrics extends EventEmitter {
   constructor(stream, name) {

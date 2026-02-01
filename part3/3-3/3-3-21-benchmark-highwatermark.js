@@ -1,8 +1,8 @@
 /**
- * highWaterMark 벤치마크
- *
- * 실행: node 3-3-21-benchmark-highwatermark.js
+ * 예제 3.3.21 highWaterMark 벤치마크
+ * 실행: node examples/part3/3-3/3-3-21-benchmark-highwatermark.js
  */
+
 import { createReadStream, createWriteStream } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 

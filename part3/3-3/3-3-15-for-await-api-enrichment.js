@@ -1,8 +1,8 @@
 /**
- * 외부 API 호출과 enrichment
- *
- * 실행: node 3-3-15-for-await-api-enrichment.js
+ * 예제 3.3.15 외부 API enrichment
+ * 실행: node examples/part3/3-3/3-3-15-for-await-api-enrichment.js
  */
+
 import { Readable, Writable } from 'node:stream';
 
 // 외부 API 호출을 시뮬레이션하는 함수

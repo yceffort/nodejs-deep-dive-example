@@ -1,13 +1,12 @@
 /**
- * 개선된 로그 수집 구현
- *
- * 실행: node 3-3-27-log-collection-v2.js
+ * 예제 3.3.27 로그 수집 V2(개선된 구현)
+ * 실행: node examples/part3/3-3/3-3-27-log-collection-v2.js
  */
+
 import { createReadStream, createWriteStream } from 'node:fs';
 import { createGzip } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
-import { PassThrough } from 'node:stream';
-import { performance } from 'node:perf_hooks';
+import { PassThrough, Readable } from 'node:stream';
 
 // 개선된 구현
 async function collectLogsV2(logFiles, outputFile) {

@@ -1,10 +1,6 @@
 /**
- * 3.3.1.2 highWaterMark와 내부 버퍼 개념 - 배압 발생 시점
- *
- * highWaterMark를 초과하면 write()가 false를 반환
- *
- * 실행 방법:
- * node examples/part3/3-3/3-3-3-highwatermark-backpressure.js
+ * 예제 3.3.3 highWaterMark 배압 발생 시점
+ * 실행: node examples/part3/3-3/3-3-3-highwatermark-backpressure.js
  */
 
 import { Writable } from 'node:stream';

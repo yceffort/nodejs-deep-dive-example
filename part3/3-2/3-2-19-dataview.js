@@ -23,6 +23,4 @@ view.setFloat64(8, Date.now(), false);  // 타임스탬프
 // 데이터 읽기
 console.log('매직:', view.getUint32(0, false).toString(16)); // 4e4f4445
 console.log('버전:', view.getUint8(4));                       // 1
-console.log('플래그:', view.getUint8(5).toString(2).padStart(8, '0')); // 00000011
 console.log('길이:', view.getUint16(6, false));               // 1024
-console.log('타임스탬프:', view.getFloat64(8, false));

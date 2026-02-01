@@ -1,0 +1,9 @@
+{
+  "name": "my-package",
+  "exports": {
+    ".": {
+      "import": "./wrapper.mjs",
+      "require": "./src/index.cjs"
+    }
+  }
+}

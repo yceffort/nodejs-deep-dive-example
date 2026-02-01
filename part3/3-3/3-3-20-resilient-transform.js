@@ -1,9 +1,9 @@
 /**
- * 에러 복구 기능이 있는 Transform
- *
- * 실행: node 3-3-20-resilient-transform.js
+ * 예제 3.3.20 재시도 가능한 Transform
+ * 실행: node examples/part3/3-3/3-3-20-resilient-transform.js
  */
-import { Transform, Readable } from 'node:stream';
+
+import { Transform } from 'node:stream';
 
 // 에러 복구 기능이 있는 Transform
 class ResilientTransform extends Transform {

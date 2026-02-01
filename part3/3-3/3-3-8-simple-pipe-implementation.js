@@ -1,16 +1,9 @@
 /**
- * 3.3.3.1 pipe()가 내부적으로 pause/resume을 호출하는 방식
- *
- * pipe()의 내부 동작을 재현한 간단한 구현
- * 실제 pipe() 파일 복사는 --fs 옵션으로 실행
- *
- * 실행 방법:
- * node examples/part3/3-3/3-3-8-simple-pipe-implementation.js
- * node examples/part3/3-3/3-3-8-simple-pipe-implementation.js --fs
+ * 예제 3.3.8 pipe() 내부 동작 재현
+ * 실행: node examples/part3/3-3/3-3-8-simple-pipe-implementation.js
  */
 
 import { Readable, Writable } from 'node:stream';
-import { createReadStream, createWriteStream } from 'node:fs';
 
 // pipe()의 내부 동작을 재현한 간단한 구현
 function simplePipe(source, destination) {
@@ -59,27 +52,3 @@ simplePipe(slowReader, slowWriter);
 
 // 10개 청크 후 종료
 setTimeout(() => slowReader.push(null), 1000);
-
-// 실제 pipe() 사용 예제 (파일 기반)
-function pipeWithFiles() {
-  const reader = createReadStream('large-file.txt', { highWaterMark: 64 * 1024 });
-  const writer = createWriteStream('output.txt', { highWaterMark: 16 * 1024 });
-
-  // pipe()로 자동 배압 처리
-  reader.pipe(writer);
-
-  // 내부 상태 모니터링
-  const monitor = setInterval(() => {
-    console.log(`Reader paused: ${reader.isPaused()}, Writer buffer: ${writer.writableLength}`);
-  }, 100);
-
-  writer.on('finish', () => {
-    clearInterval(monitor);
-    console.log('Transfer complete');
-  });
-}
-
-// large-file.txt가 있는 경우에만 실행
-if (process.argv.includes('--fs')) {
-  pipeWithFiles();
-}
