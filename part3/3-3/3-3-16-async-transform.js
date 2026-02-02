@@ -4,7 +4,12 @@
  */
 
 import { Transform } from 'node:stream';
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream, writeFileSync, unlinkSync } from 'node:fs';
+
+const inputUrl = new URL('./input.txt', import.meta.url);
+const outputUrl = new URL('./output.txt', import.meta.url);
+
+writeFileSync(inputUrl, 'async\ntransform\nexample\n');
 
 // 비동기 작업을 포함하는 Transform
 class AsyncTransform extends Transform {
@@ -36,11 +41,13 @@ class AsyncTransform extends Transform {
 
 // 사용 예제
 const transform = new AsyncTransform();
-const reader = createReadStream('input.txt');
-const writer = createWriteStream('output.txt');
+const reader = createReadStream(inputUrl);
+const writer = createWriteStream(outputUrl);
 
 reader.pipe(transform).pipe(writer);
 
 writer.on('finish', () => {
   console.log('Async transformation complete');
+  unlinkSync(inputUrl);
+  unlinkSync(outputUrl);
 });

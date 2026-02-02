@@ -3,7 +3,12 @@
  * 실행: node examples/part3/3-3/3-3-14-for-await-backpressure.js
  */
 
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream, writeFileSync, unlinkSync } from 'node:fs';
+
+const inputUrl = new URL('./input.txt', import.meta.url);
+const outputUrl = new URL('./output.txt', import.meta.url);
+
+writeFileSync(inputUrl, 'hello\nworld\n');
 
 async function copyFileWithProcessing(input, output) {
   const reader = createReadStream(input);
@@ -25,6 +30,9 @@ async function copyFileWithProcessing(input, output) {
   writer.end();
   await new Promise(resolve => writer.once('finish', resolve));
   console.log('File copied and processed');
+
+  unlinkSync(input);
+  unlinkSync(output);
 }
 
-copyFileWithProcessing('input.txt', 'output.txt');
+copyFileWithProcessing(inputUrl, outputUrl);

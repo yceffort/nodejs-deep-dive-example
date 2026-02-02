@@ -3,8 +3,13 @@
  * 실행: node examples/part3/3-3/3-3-21-benchmark-highwatermark.js
  */
 
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream, writeFileSync, unlinkSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
+
+const inputUrl = new URL('./large-file.txt', import.meta.url);
+const outputUrl = new URL('./output.txt', import.meta.url);
+
+writeFileSync(inputUrl, Buffer.alloc(512 * 1024, 2));
 
 // 다양한 highWaterMark로 성능 측정
 async function benchmarkHighWaterMark(inputFile, outputFile, hwm) {
@@ -44,9 +49,16 @@ async function runBenchmarks() {
   console.log('--------------|---------------|---------------');
 
   for (const hwm of testSizes) {
-    const result = await benchmarkHighWaterMark('large-file.txt', '/dev/null', hwm);
+    const result = await benchmarkHighWaterMark(inputUrl, outputUrl, hwm);
     console.log(`${(result.hwm / 1024).toString().padEnd(13)} | ${result.duration.padStart(13)} | ${result.rssIncrease.padStart(13)}`);
   }
 }
 
-runBenchmarks();
+runBenchmarks().finally(() => {
+  try {
+    unlinkSync(inputUrl);
+  } catch {}
+  try {
+    unlinkSync(outputUrl);
+  } catch {}
+});

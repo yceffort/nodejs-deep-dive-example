@@ -3,8 +3,13 @@
  * 실행: node examples/part3/3-3/3-3-5-producer-consumer-speed.js
  */
 
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream, writeFileSync, unlinkSync } from 'node:fs';
 import { Transform } from 'node:stream';
+
+const inputUrl = new URL('./large-file.txt', import.meta.url);
+const outputUrl = new URL('./output.txt', import.meta.url);
+
+writeFileSync(inputUrl, Buffer.alloc(256 * 1024, 1));
 
 // 느린 변환 작업을 시뮬레이션하는 Transform 스트림
 const slowTransform = new Transform({
@@ -16,12 +21,18 @@ const slowTransform = new Transform({
 });
 
 // 빠른 읽기 + 느린 쓰기
-const reader = createReadStream('large-file.txt', { highWaterMark: 64 * 1024 }); // 64KB 청크
-const writer = createWriteStream('output.txt');
+const reader = createReadStream(inputUrl, { highWaterMark: 64 * 1024 }); // 64KB 청크
+const writer = createWriteStream(outputUrl);
 
 reader.pipe(slowTransform).pipe(writer);
 
 // slowTransform의 내부 버퍼 모니터링
-setInterval(() => {
+const monitorId = setInterval(() => {
   console.log(`Transform buffer: ${slowTransform.readableLength} bytes`);
 }, 500);
+
+writer.on('finish', () => {
+  clearInterval(monitorId);
+  unlinkSync(inputUrl);
+  unlinkSync(outputUrl);
+});

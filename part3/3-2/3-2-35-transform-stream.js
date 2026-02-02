@@ -4,6 +4,7 @@
  */
 
 const fs = require('fs');
+const path = require('path');
 const { Transform } = require('stream');
 
 // XOR 암호화 변환 스트림
@@ -30,6 +31,25 @@ const key = Buffer.from('secret-key');
 const xor = new XorTransform(key);
 
 // 대용량 파일 스트리밍 암호화
-fs.createReadStream('large-video.mp4')
-  .pipe(xor)
-  .pipe(fs.createWriteStream('encrypted.bin'));
+const inputPath = path.join(__dirname, 'large-video.mp4');
+const outputPath = path.join(__dirname, 'encrypted.bin');
+
+fs.writeFileSync(inputPath, Buffer.alloc(512 * 1024, 3));
+
+const reader = fs.createReadStream(inputPath);
+const writer = fs.createWriteStream(outputPath);
+
+reader.on('error', (err) => {
+  console.error('읽기 오류:', err.message);
+});
+
+writer.on('error', (err) => {
+  console.error('쓰기 오류:', err.message);
+});
+
+writer.on('finish', () => {
+  fs.unlinkSync(inputPath);
+  fs.unlinkSync(outputPath);
+});
+
+reader.pipe(xor).pipe(writer);

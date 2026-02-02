@@ -3,7 +3,11 @@
  * 실행: node examples/part3/3-3/3-3-22-optimal-highwatermark.js
  */
 
+import { createReadStream, writeFileSync, unlinkSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
+
+const inputUrl = new URL('./input.txt', import.meta.url);
+writeFileSync(inputUrl, Buffer.alloc(32 * 1024, 1));
 
 async function getOptimalHighWaterMark(filePath) {
   const stats = await stat(filePath);
@@ -22,5 +26,11 @@ async function getOptimalHighWaterMark(filePath) {
 }
 
 // 사용 예제
-const hwm = await getOptimalHighWaterMark('input.txt');
-const reader = createReadStream('input.txt', { highWaterMark: hwm });
+const hwm = await getOptimalHighWaterMark(inputUrl);
+const reader = createReadStream(inputUrl, { highWaterMark: hwm });
+
+reader.on('data', () => {});
+reader.on('end', () => {
+  console.log(`선택된 highWaterMark: ${(hwm / 1024).toFixed(0)}KB`);
+  unlinkSync(inputUrl);
+});

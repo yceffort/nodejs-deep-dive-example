@@ -3,8 +3,8 @@
  * 실행: node examples/part3/3-3/3-3-18-promise-stream-db.js
  */
 
-import { Readable, Writable } from 'node:stream';
-import { createWriteStream } from 'node:fs';
+import { Readable, Writable, Transform } from 'node:stream';
+import { createWriteStream, unlinkSync } from 'node:fs';
 
 // Promise 기반 데이터 소스
 async function* fetchDataFromDB() {
@@ -18,9 +18,6 @@ async function* fetchDataFromDB() {
 // 비동기 제너레이터를 Readable로 변환
 const dbStream = Readable.from(fetchDataFromDB(), { objectMode: true });
 
-// JSON Lines 형식으로 변환하는 Transform
-import { Transform } from 'node:stream';
-
 const jsonLinesTransform = new Transform({
   objectMode: true,
   transform(obj, encoding, callback) {
@@ -29,7 +26,8 @@ const jsonLinesTransform = new Transform({
 });
 
 // 파일로 저장
-const fileWriter = createWriteStream('output.jsonl');
+const outputUrl = new URL('./output.jsonl', import.meta.url);
+const fileWriter = createWriteStream(outputUrl);
 
 // 파이프라인 구성
 dbStream
@@ -38,4 +36,5 @@ dbStream
 
 fileWriter.on('finish', () => {
   console.log('Database export complete');
+  unlinkSync(outputUrl);
 });

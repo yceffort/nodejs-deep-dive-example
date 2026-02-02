@@ -4,6 +4,7 @@
  */
 
 import { EventEmitter } from 'node:events';
+import { createWriteStream, unlinkSync } from 'node:fs';
 
 class StreamMetrics extends EventEmitter {
   constructor(stream, name) {
@@ -50,10 +51,10 @@ class StreamMetrics extends EventEmitter {
 }
 
 // 사용 예제
-const writerMetrics = new StreamMetrics(
-  createWriteStream('output.txt'),
-  'Writer'
-);
+const outputUrl = new URL('./output.txt', import.meta.url);
+const writer = createWriteStream(outputUrl);
+
+const writerMetrics = new StreamMetrics(writer, 'Writer');
 
 writerMetrics.on('metrics', (metrics) => {
   // Prometheus, Datadog, CloudWatch 등으로 전송
@@ -64,3 +65,23 @@ writerMetrics.on('backpressure', (metrics) => {
   console.warn('Backpressure detected!', metrics);
   // 알림 전송 또는 로깅
 });
+
+const payload = Buffer.alloc(64 * 1024, 1);
+let writes = 0;
+
+function writeLoop() {
+  while (writes < 20) {
+    writes += 1;
+    if (!writer.write(payload)) {
+      writer.once('drain', writeLoop);
+      return;
+    }
+  }
+  writer.end();
+}
+
+writer.on('close', () => {
+  unlinkSync(outputUrl);
+});
+
+writeLoop();

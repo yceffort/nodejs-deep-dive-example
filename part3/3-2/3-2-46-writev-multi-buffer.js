@@ -4,9 +4,11 @@
  */
 
 const fs = require('fs');
+const path = require('path');
 
 // writev로 여러 버퍼를 복사 없이 쓰기
-const fd = fs.openSync('output.bin', 'w');
+const outputPath = path.join(__dirname, 'output.bin');
+const fd = fs.openSync(outputPath, 'w');
 const buffers = [
   Buffer.from('Header: '),
   Buffer.from('value\n'),
@@ -16,3 +18,4 @@ const buffers = [
 // 세 버퍼를 하나로 합치지 않고 순차적으로 기록
 fs.writevSync(fd, buffers);
 fs.closeSync(fd);
+fs.unlinkSync(outputPath);

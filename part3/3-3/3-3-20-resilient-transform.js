@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-3/3-3-20-resilient-transform.js
  */
 
-import { Transform } from 'node:stream';
+import { Readable, Transform } from 'node:stream';
 
 // 에러 복구 기능이 있는 Transform
 class ResilientTransform extends Transform {

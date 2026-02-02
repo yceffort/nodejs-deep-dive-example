@@ -4,7 +4,7 @@
  */
 
 import { Transform } from 'node:stream';
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream, writeFileSync, unlinkSync } from 'node:fs';
 
 // 버퍼 상태를 모니터링하는 래퍼
 function monitorStream(stream, name) {
@@ -29,8 +29,13 @@ function monitorStream(stream, name) {
 }
 
 // 사용 예제
+const inputUrl = new URL('./large-file.txt', import.meta.url);
+const outputUrl = new URL('./output.txt', import.meta.url);
+
+writeFileSync(inputUrl, Buffer.alloc(256 * 1024, 1));
+
 const reader = monitorStream(
-  createReadStream('large-file.txt', { highWaterMark: 64 * 1024 }),
+  createReadStream(inputUrl, { highWaterMark: 64 * 1024 }),
   'Reader'
 );
 
@@ -45,11 +50,16 @@ const transform = monitorStream(
 );
 
 const writer = monitorStream(
-  createWriteStream('output.txt', { highWaterMark: 16 * 1024 }),
+  createWriteStream(outputUrl, { highWaterMark: 16 * 1024 }),
   'Writer'
 );
 
 reader.pipe(transform).pipe(writer);
+
+writer.on('finish', () => {
+  unlinkSync(inputUrl);
+  unlinkSync(outputUrl);
+});
 
 // 출력 예시:
 // [Reader] Readable: 0 bytes, Writable: N/A bytes, Paused: false
