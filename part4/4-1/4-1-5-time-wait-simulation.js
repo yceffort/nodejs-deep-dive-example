@@ -1,5 +1,5 @@
 /**
- * 예제 4.5 TIME_WAIT 누적 패턴의 축소 재현
+ * 예제 4.1.5 TIME_WAIT 누적 패턴의 축소 재현
  * 실행: node examples/part4/4-1/4-1-5-time-wait-simulation.js
  */
 

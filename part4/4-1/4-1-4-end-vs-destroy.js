@@ -1,5 +1,5 @@
 /**
- * 예제 4.4 `socket.end()`와 `socket.destroy()` 종료 차이
+ * 예제 4.1.4 `socket.end()`와 `socket.destroy()` 종료 차이
  * 실행: node examples/part4/4-1/4-1-4-end-vs-destroy.js
  */
 

@@ -1,5 +1,5 @@
 /**
- * 예제 4.7 `unref()`로 이벤트 루프 참조 해제
+ * 예제 4.1.7 `unref()`로 이벤트 루프 참조 해제
  * 실행: node examples/part4/4-1/4-1-7-server-unref.js
  */
 

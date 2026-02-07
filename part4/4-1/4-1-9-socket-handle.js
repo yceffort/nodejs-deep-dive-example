@@ -1,5 +1,5 @@
 /**
- * 예제 4.9 `_handle`로 네이티브 소켓 정보 확인
+ * 예제 4.1.9 `_handle`로 네이티브 소켓 정보 확인
  * 실행: node examples/part4/4-1/4-1-9-socket-handle.js
  */
 

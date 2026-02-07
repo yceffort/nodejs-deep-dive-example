@@ -1,5 +1,5 @@
 /**
- * 예제 4.10 `drain` 이벤트를 감싼 쓰기 헬퍼
+ * 예제 4.1.10 `drain` 이벤트를 감싼 쓰기 헬퍼
  * 실행: node examples/part4/4-1/4-1-10-write-helper.js
  */
 

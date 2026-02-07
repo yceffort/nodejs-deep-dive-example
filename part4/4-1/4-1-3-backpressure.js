@@ -1,5 +1,5 @@
 /**
- * 예제 4.3 `drain` 이벤트 기반 백프레셔 처리
+ * 예제 4.1.3 `drain` 이벤트 기반 백프레셔 처리
  * 실행: node examples/part4/4-1/4-1-3-backpressure.js
  */
 

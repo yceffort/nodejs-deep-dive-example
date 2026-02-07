@@ -1,5 +1,5 @@
 /**
- * 예제 4.8 `net.Socket`의 Duplex Stream 파이프 처리
+ * 예제 4.1.8 `net.Socket`의 Duplex Stream 파이프 처리
  * 실행: node examples/part4/4-1/4-1-8-socket-duplex-pipe.js
  */
 
@@ -31,6 +31,16 @@ const server = net.createServer((socket) => {
   // 서버 -> 클라이언트 스트림
   const fileStream = fs.createReadStream(dataPath);
   fileStream.pipe(socket);
+
+  socket.on('error', (err) => {
+    if (err.code !== 'EPIPE') {
+      console.error('소켓 에러:', err.code);
+    }
+  });
+
+  socket.on('close', () => {
+    fileStream.destroy();
+  });
 
   // 클라이언트 -> 서버 스트림
   const writeStream = fs.createWriteStream(receivedPath);

@@ -1,5 +1,5 @@
 /**
- * 예제 4.6 `createServer()`와 `listen()` 기본 호출 흐름
+ * 예제 4.1.6 `createServer()`와 `listen()` 기본 호출 흐름
  * 실행: node examples/part4/4-1/4-1-6-server-listen.js
  */
 
