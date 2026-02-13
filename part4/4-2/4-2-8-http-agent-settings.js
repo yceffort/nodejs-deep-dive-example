@@ -1,0 +1,27 @@
+/**
+ * 예제 4.2.8 기본 Agent 설정과 커스텀 Agent 비교
+ * 실행: node examples/part4/4-2/4-2-8-http-agent-settings.js
+ */
+
+const http = require('http');
+
+// 기본 Agent 설정 확인
+console.log('기본 Agent 설정:');
+console.log('- keepAlive:', http.globalAgent.keepAlive);
+console.log('- maxSockets:', http.globalAgent.maxSockets);
+console.log('- maxFreeSockets:', http.globalAgent.maxFreeSockets);
+
+// 커스텀 Agent 생성
+const customAgent = new http.Agent({
+  keepAlive: true,           // Keep-Alive 활성화
+  keepAliveMsecs: 1000,      // Keep-Alive 초기 지연 (TCP 레벨)
+  maxSockets: 5,             // 호스트당 최대 동시 연결 수
+  maxFreeSockets: 2,         // 유휴 상태로 유지할 최대 연결 수
+  timeout: 60000,            // 소켓 타임아웃
+  scheduling: 'lifo'         // 'fifo' 또는 'lifo' (마지막 사용 연결 우선)
+});
+
+console.log('\n커스텀 Agent 설정:');
+console.log('- keepAlive:', customAgent.keepAlive);
+console.log('- maxSockets:', customAgent.maxSockets);
+console.log('- scheduling:', customAgent.scheduling);
