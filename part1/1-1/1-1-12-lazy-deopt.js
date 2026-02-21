@@ -1,31 +1,33 @@
 /**
  * Lazy 디옵티마이제이션 예제
- * V8 공식 테스트 케이스(deopt-lazy-shape-mutation.js) 기반
  *
- * 실행: node --allow-natives-syntax --trace-deopt examples/part1/1-1/1-1-12-lazy-deopt.js
+ * --no-turbo-inlining 플래그로 인라인을 비활성화하여
+ * f()가 change_o()의 내부를 파악하지 못하게 한다.
+ * 이 상태에서 change_o()가 globalThis.o의 shape를 변경하면
+ * f()에 lazy 디옵티마이제이션이 발생한다.
  *
- * 주의: % 앞에 세미콜론이 없으면 JavaScript가 모듈로(%) 연산자로 해석한다.
- * 예: f() 다음 줄에 %Func()가 오면 f() % Func()로 파싱됨
+ * 실행: node --no-turbo-inlining --trace-deopt examples/part1/1-1/1-1-12-lazy-deopt.js
  */
 
+globalThis.o = { x: 1 };
 globalThis.b = false;
 
 function change_o() {
   if (globalThis.b) globalThis.o = { y: 1, x: 0 }; // 객체 shape 변경
 }
-%NeverOptimizeFunction(change_o);
-
-globalThis.o = { x: 1 };
 
 function f() {
   change_o();
   return globalThis.o.x;
 }
 
-%PrepareFunctionForOptimization(f);
-f();
-f();
-%OptimizeFunctionOnNextCall(f);
+// 반복 호출로 f()와 change_o()를 자연스럽게 TurboFan 최적화 대상으로 만든다
+function warmup() {
+  for (let i = 0; i < 500_000; i++) {
+    f();
+  }
+}
+warmup();
 
 // f가 최적화된 상태에서 b를 true로 변경
 // f() 내부에서 change_o()가 globalThis.o의 shape를 변경
