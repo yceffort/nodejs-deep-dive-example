@@ -4,9 +4,9 @@
  * 실행: node examples/part1/1-3/1-3-5-immediate-vs-timeout-io.js
  */
 // examples/part1/1-3/1-3-5-immediate-vs-timeout-io.js
-const fs = require('fs')
+import fs from 'fs'
 
-fs.readFile(__filename, () => {
+fs.readFile(import.meta.filename, () => {
   setTimeout(() => console.log('timeout'), 0)
   setImmediate(() => console.log('immediate'))
 })

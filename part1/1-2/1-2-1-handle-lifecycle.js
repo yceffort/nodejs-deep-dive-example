@@ -3,7 +3,7 @@
  *
  * 실행: node examples/part1/1-2/1-2-1-handle-lifecycle.js
  */
-const net = require('node:net')
+import net from 'node:net'
 
 function status(server) {
   return `listening: ${server.listening}, _handle: ${server._handle ? '활성' : 'null'}`

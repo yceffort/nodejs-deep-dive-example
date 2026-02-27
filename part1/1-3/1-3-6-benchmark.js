@@ -5,7 +5,7 @@
  */
 // examples/part1/1-3/1-3-6-benchmark.js
 // 동기 vs 비동기 I/O의 차이를 명확히 보여주는 벤치마크
-const http = require('http')
+import http from 'http'
 
 const MODE = process.argv[2] || 'async'
 const PORT = 3000

@@ -4,11 +4,11 @@
  * 실행: node examples/part1/1-3/1-3-2-poll-phase.js
  */
 // examples/part1/1-3/1-3-2-poll-phase.js
-const fs = require('fs')
+import fs from 'fs'
 
 console.log('1. 스크립트 시작')
 
-fs.readFile(__filename, () => {
+fs.readFile(import.meta.filename, () => {
   console.log('2. 파일 읽기 완료 (poll phase)')
 
   setTimeout(() => {

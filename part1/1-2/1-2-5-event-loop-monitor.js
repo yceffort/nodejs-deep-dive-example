@@ -3,7 +3,7 @@
  *
  * 실행: node examples/part1/1-2/1-2-5-event-loop-monitor.js
  */
-const { monitorEventLoopDelay } = require('node:perf_hooks')
+import { monitorEventLoopDelay } from 'node:perf_hooks'
 
 const histogram = monitorEventLoopDelay({ resolution: 10 })
 histogram.enable()

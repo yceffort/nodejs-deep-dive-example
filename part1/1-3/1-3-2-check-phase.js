@@ -4,9 +4,9 @@
  * 실행: node examples/part1/1-3/1-3-2-check-phase.js
  */
 // examples/part1/1-3/1-3-2-check-phase.js
-const fs = require('fs')
+import fs from 'fs'
 
-fs.readFile(__filename, () => {
+fs.readFile(import.meta.filename, () => {
   // I/O 콜백 (poll phase)
   console.log('1. 파일 읽기 완료')
 

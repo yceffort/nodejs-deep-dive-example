@@ -3,9 +3,9 @@
  *
  * 실행: UV_THREADPOOL_SIZE=2 node examples/part1/1-2/1-2-3-shared-threadpool-main.js
  */
-const { Worker } = require('node:worker_threads')
-const crypto = require('node:crypto')
-const path = require('node:path')
+import { Worker } from 'node:worker_threads'
+import crypto from 'node:crypto'
+import path from 'node:path'
 
 // 스레드 풀 크기를 2로 제한 (이미 시작된 경우 효과 없음)
 // 실행 시 UV_THREADPOOL_SIZE=2 node shared-threadpool-main.js 로 실행
@@ -31,7 +31,7 @@ for (let i = 1; i <= ITERATIONS; i++) {
 }
 
 // 워커 스레드 생성
-const worker = new Worker(path.join(__dirname, '1-2-3-shared-threadpool-worker.js'))
+const worker = new Worker(path.join(import.meta.dirname, '1-2-3-shared-threadpool-worker.js'))
 
 worker.on('message', (msg) => {
   console.log(msg)

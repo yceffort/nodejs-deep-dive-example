@@ -4,7 +4,7 @@
  * 실행: node examples/part1/1-3/1-3-2-close-callbacks.js
  */
 // examples/part1/1-3/1-3-2-close-callbacks.js
-const net = require('net')
+import net from 'net'
 
 const server = net.createServer((socket) => {
   console.log('클라이언트 연결됨')

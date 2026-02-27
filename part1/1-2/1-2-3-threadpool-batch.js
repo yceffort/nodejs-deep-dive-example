@@ -3,7 +3,7 @@
  *
  * 실행: node examples/part1/1-2/1-2-3-threadpool-batch.js
  */
-const crypto = require('node:crypto')
+import crypto from 'node:crypto'
 
 const NUM_REQUESTS = 8
 const start = Date.now()

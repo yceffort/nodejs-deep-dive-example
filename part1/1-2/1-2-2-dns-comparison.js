@@ -3,7 +3,7 @@
  *
  * 실행: node examples/part1/1-2/1-2-2-dns-comparison.js
  */
-const dns = require('node:dns')
+import dns from 'node:dns'
 
 const COUNT = 50
 

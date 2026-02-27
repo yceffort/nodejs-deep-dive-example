@@ -4,7 +4,7 @@
  * 실행: node examples/part1/1-3/1-3-4-unref-practical.js
  */
 // examples/part1/1-3/1-3-4-unref-practical.js
-const http = require('http')
+import http from 'http'
 
 // 정기적인 헬스 체크 타이머 (프로세스 종료를 막지 않음)
 const healthCheck = setInterval(() => {

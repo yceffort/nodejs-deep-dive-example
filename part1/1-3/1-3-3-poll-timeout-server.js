@@ -12,7 +12,7 @@ setTimeout(() => {
 }, 500)
 
 // poll phase에서 연결을 기다리는 서버
-const http = require('http')
+import http from 'http'
 const server = http.createServer()
 
 server.listen(0, () => {

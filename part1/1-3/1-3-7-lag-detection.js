@@ -4,7 +4,7 @@
  * 실행: node examples/part1/1-3/1-3-7-lag-detection.js
  */
 // examples/part1/1-3/1-3-7-lag-detection.js
-const http = require('http')
+import http from 'http'
 
 // 이벤트 루프 지연 모니터링
 let lastCheck = Date.now()

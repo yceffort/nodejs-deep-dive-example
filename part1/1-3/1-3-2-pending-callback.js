@@ -4,7 +4,7 @@
  * 실행: node examples/part1/1-3/1-3-2-pending-callback.js
  */
 // examples/part1/1-3/1-3-2-pending-callback.js
-const net = require('net')
+import net from 'net'
 
 const client = net.connect({ port: 59999 }, () => {
   console.log('연결됨')

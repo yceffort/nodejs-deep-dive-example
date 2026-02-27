@@ -3,9 +3,9 @@
  *
  * 실행: node examples/part1/1-2/1-2-4-threadpool-saturation.js
  */
-const crypto = require('node:crypto')
-const dns = require('node:dns')
-const fs = require('node:fs')
+import crypto from 'node:crypto'
+import dns from 'node:dns'
+import fs from 'node:fs'
 
 console.log('스레드 풀 포화 테스트\n')
 console.log('스레드 풀 크기:', process.env.UV_THREADPOOL_SIZE || '4 (기본값)')

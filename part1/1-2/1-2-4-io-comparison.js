@@ -3,10 +3,10 @@
  *
  * 실행: node examples/part1/1-2/1-2-4-io-comparison.js
  */
-const https = require('node:https')
-const fs = require('node:fs')
-const crypto = require('node:crypto')
-const dns = require('node:dns')
+import https from 'node:https'
+import fs from 'node:fs'
+import crypto from 'node:crypto'
+import dns from 'node:dns'
 
 console.log('I/O 처리 방식 비교\n')
 console.log('스레드 풀 크기:', process.env.UV_THREADPOOL_SIZE || '4 (기본값)')

@@ -4,8 +4,8 @@
  * 실행: node examples/part1/1-3/1-3-6-blocking-server.js
  */
 // examples/part1/1-3/1-3-6-blocking-server.js
-const http = require('http')
-const fs = require('fs')
+import http from 'http'
+import fs from 'fs'
 
 const server = http.createServer((req, res) => {
   // 문제: 동기적 파일 읽기

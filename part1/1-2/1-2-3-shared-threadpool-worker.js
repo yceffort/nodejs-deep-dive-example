@@ -3,8 +3,8 @@
  *
  * 실행: node examples/part1/1-2/1-2-3-shared-threadpool-main.js
  */
-const { parentPort } = require('node:worker_threads')
-const crypto = require('node:crypto')
+import { parentPort } from 'node:worker_threads'
+import crypto from 'node:crypto'
 
 const ITERATIONS = 4
 
