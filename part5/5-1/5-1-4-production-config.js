@@ -13,10 +13,11 @@
  *   echo '<h1>Hello</h1>' > examples/part5/5-1/public/index.html
  */
 
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
 
-const BASE = __dirname;
+const BASE = import.meta.dirname;
 
 // 1) 설정 파일 읽기 — 허용됨
 try {
@@ -57,7 +58,7 @@ try {
 
 // 5) 자식 프로세스 생성 시도 — 차단됨
 try {
-  require('node:child_process').execSync('whoami');
+  execSync('whoami');
 } catch (err) {
   console.log(`[보안] child_process 차단: ${err.code}`);
 }

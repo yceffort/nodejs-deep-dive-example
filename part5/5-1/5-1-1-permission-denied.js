@@ -3,8 +3,8 @@
  * 실행: node --permission examples/part5/5-1/5-1-1-permission-denied.js
  */
 
-const fs = require('node:fs');
-const { execSync } = require('node:child_process');
+import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 
 // 1) 파일 시스템 읽기 시도
 try {

@@ -3,12 +3,12 @@
  * 실행: node --permission --allow-fs-read=./examples/part5/5-1/data examples/part5/5-1/5-1-3-permission-has.js
  */
 
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 // 캐시 디렉토리 경로
 const cacheDir = path.resolve('./cache');
-const dataDir = path.join(__dirname, 'data');
+const dataDir = path.join(import.meta.dirname, 'data');
 
 function loadConfig() {
   // 파일 읽기 권한 확인

@@ -7,10 +7,10 @@
  *   echo '{"status":"ok"}' > examples/part5/5-1/data/config.json
  */
 
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 
-const dataDir = path.join(__dirname, 'data');
+const dataDir = path.join(import.meta.dirname, 'data');
 
 // 1) 허용된 경로: ./data/config.json 읽기
 try {
