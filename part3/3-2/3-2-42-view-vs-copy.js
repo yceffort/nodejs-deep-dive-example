@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-42-view-vs-copy.js
  */
 
-const fs = require('fs');
+import fs from 'fs';
 
 // 나쁜 예: 작은 뷰가 큰 버퍼를 붙잡음
 function extractHeaderBad(filename) {

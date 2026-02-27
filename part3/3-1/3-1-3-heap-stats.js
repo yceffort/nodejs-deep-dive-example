@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-1/3-1-3-heap-stats.js
  */
 
-const v8 = require('v8');
+import v8 from 'v8';
 
 const stats = v8.getHeapStatistics();
 console.log('전체 힙 크기:', Math.round(stats.total_heap_size / 1024 / 1024), 'MB');

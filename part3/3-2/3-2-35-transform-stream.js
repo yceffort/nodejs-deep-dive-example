@@ -3,9 +3,9 @@
  * 실행: node examples/part3/3-2/3-2-35-transform-stream.js
  */
 
-const fs = require('fs');
-const path = require('path');
-const { Transform } = require('stream');
+import fs from 'fs';
+import path from 'path';
+import { Transform } from 'stream';
 
 // XOR 암호화 변환 스트림
 class XorTransform extends Transform {
@@ -31,8 +31,8 @@ const key = Buffer.from('secret-key');
 const xor = new XorTransform(key);
 
 // 대용량 파일 스트리밍 암호화
-const inputPath = path.join(__dirname, 'large-video.mp4');
-const outputPath = path.join(__dirname, 'encrypted.bin');
+const inputPath = path.join(import.meta.dirname, 'large-video.mp4');
+const outputPath = path.join(import.meta.dirname, 'encrypted.bin');
 
 fs.writeFileSync(inputPath, Buffer.alloc(512 * 1024, 3));
 

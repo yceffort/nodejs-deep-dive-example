@@ -3,11 +3,11 @@
  * 실행: node examples/part3/3-2/3-2-28-streaming-hash.js
  */
 
-const crypto = require('crypto');
-const fs = require('fs');
-const path = require('path');
+import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 
-const filePath = path.join(__dirname, 'large-file.bin');
+const filePath = path.join(import.meta.dirname, 'large-file.bin');
 fs.writeFileSync(filePath, Buffer.alloc(1024 * 1024, 7));
 
 let finished = 0;

@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-31-tcp-protocol-example.js
  */
 
-const net = require('net');
+import net from 'net';
 
 class LengthPrefixParser {
   constructor(onMessage) {

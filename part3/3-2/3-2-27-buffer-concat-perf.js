@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-27-buffer-concat-perf.js
  */
 
-const { performance } = require('perf_hooks');
+import { performance } from 'perf_hooks';
 
 function measureConcat(chunkCount, chunkSize) {
   const chunks = [];

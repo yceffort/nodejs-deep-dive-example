@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-13-alloc-benchmark.js
  */
 
-const { performance } = require('perf_hooks');
+import { performance } from 'perf_hooks';
 
 function benchmark(name, fn, iterations = 10000) {
   const start = performance.now();

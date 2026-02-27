@@ -3,11 +3,11 @@
  * 실행: node examples/part3/3-2/3-2-26-file-io-buffer.js
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
-const configPath = path.join(__dirname, 'config.json');
-const largeFilePath = path.join(__dirname, 'large-file.bin');
+const configPath = path.join(import.meta.dirname, 'config.json');
+const largeFilePath = path.join(import.meta.dirname, 'large-file.bin');
 
 fs.writeFileSync(configPath, JSON.stringify({ env: 'dev', version: 1 }, null, 2));
 fs.writeFileSync(largeFilePath, Buffer.alloc(512 * 1024, 1));

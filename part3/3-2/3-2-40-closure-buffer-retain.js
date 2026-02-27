@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-40-closure-buffer-retain.js
  */
 
-const EventEmitter = require('events');
+import EventEmitter from 'events';
 
 const emitter = new EventEmitter();
 

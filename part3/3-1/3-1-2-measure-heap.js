@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-1/3-1-2-measure-heap.js
  */
 
-const v8 = require('v8');
+import v8 from 'v8';
 
 const measurements = [];
 const startTime = Date.now();

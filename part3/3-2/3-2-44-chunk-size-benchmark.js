@@ -3,8 +3,8 @@
  * 실행: node examples/part3/3-2/3-2-44-chunk-size-benchmark.js
  */
 
-const fs = require('fs');
-const { performance } = require('perf_hooks');
+import fs from 'fs';
+import { performance } from 'perf_hooks';
 
 async function measureChunkSize(filename, highWaterMark) {
   return new Promise((resolve) => {

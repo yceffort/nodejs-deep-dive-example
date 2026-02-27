@@ -3,7 +3,7 @@
  * 실행: node --expose-gc examples/part3/3-1/3-1-5-young-gen.js
  */
 
-const v8 = require('v8');
+import v8 from 'v8';
 
 function getYoungGenInfo() {
   const heapSpaces = v8.getHeapSpaceStatistics();

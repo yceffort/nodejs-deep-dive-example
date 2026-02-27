@@ -3,11 +3,11 @@
  * 실행: node examples/part3/3-2/3-2-46-writev-multi-buffer.js
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
 // writev로 여러 버퍼를 복사 없이 쓰기
-const outputPath = path.join(__dirname, 'output.bin');
+const outputPath = path.join(import.meta.dirname, 'output.bin');
 const fd = fs.openSync(outputPath, 'w');
 const buffers = [
   Buffer.from('Header: '),

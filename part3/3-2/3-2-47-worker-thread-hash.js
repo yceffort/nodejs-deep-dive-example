@@ -3,14 +3,14 @@
  * 실행: node examples/part3/3-2/3-2-47-worker-thread-hash.js
  */
 
-const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
-const crypto = require('crypto');
+import { Worker, isMainThread, parentPort, workerData } from 'worker_threads';
+import crypto from 'crypto';
 
 if (isMainThread) {
   // 메인 스레드: Worker에 작업 위임
   function hashInWorker(buffer) {
     return new Promise((resolve, reject) => {
-      const worker = new Worker(__filename, {
+      const worker = new Worker(import.meta.filename, {
         workerData: buffer
       });
 

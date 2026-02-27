@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-36-gc-native-memory-release.js
  */
 
-const v8 = require('v8');
+import v8 from 'v8';
 
 function showMemory(label) {
   const mem = process.memoryUsage();

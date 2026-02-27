@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-1/3-1-8-heap-monitor.js
  */
 
-const v8 = require('v8');
+import v8 from 'v8';
 
 setInterval(() => {
   const stats = v8.getHeapStatistics();

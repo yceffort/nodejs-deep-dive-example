@@ -3,8 +3,8 @@
  * 실행: node examples/part3/3-2/3-2-33-subarray-header.js
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
 // PNG 파일 시그니처 확인 (처음 8바이트)
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
@@ -15,7 +15,7 @@ function isPng(buffer) {
 }
 
 // 10MB 파일에서 시그니처만 확인
-const filePath = path.join(__dirname, 'image.png');
+const filePath = path.join(import.meta.dirname, 'image.png');
 const dummy = Buffer.concat([PNG_SIGNATURE, Buffer.alloc(1024, 0)]);
 fs.writeFileSync(filePath, dummy);
 

@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-1/3-1-7-large-object-space.js
  */
 
-const v8 = require('v8');
+import v8 from 'v8';
 
 function getLargeObjectSpaceKB() {
   const spaces = v8.getHeapSpaceStatistics();

@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-43-backpressure-stream-copy.js
  */
 
-const fs = require('fs');
+import fs from 'fs';
 
 // 나쁜 예: 배압 무시
 function copyFileBad(src, dest) {

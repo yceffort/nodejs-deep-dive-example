@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-9-heap-vs-external.js
  */
 
-const v8 = require('v8');
+import v8 from 'v8';
 
 function showMemory(label) {
   const heap = v8.getHeapStatistics();

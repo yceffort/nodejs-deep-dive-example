@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-45-copy-minimization.js
  */
 
-const net = require('net');
+import net from 'net';
 
 // 나쁜 예: 불필요한 복사
 function sendDataBad(socket, data) {
