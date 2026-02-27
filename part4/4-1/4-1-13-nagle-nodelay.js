@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-13-nagle-nodelay.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer((socket) => {
   // Nagle 알고리즘 비활성화

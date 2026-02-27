@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-6-hol-blocking-server.js
  */
 
-const http = require('http');
+import http from 'http';
 
 const server = http.createServer((req, res) => {
   const url = req.url;

@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-27-binary-protocol.js
  */
 
-const net = require('net');
+import net from 'net';
 
 // 메시지 인코딩: [4바이트 길이][페이로드]
 function encodeMessage(payload) {

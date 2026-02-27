@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-15-keepalive-timeout.js
  */
 
-const net = require('net');
+import net from 'net';
 const connections = new Set();
 
 const server = net.createServer((socket) => {

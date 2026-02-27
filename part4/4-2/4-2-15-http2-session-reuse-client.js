@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-15-http2-session-reuse-client.js (예제 4.2.14 서버를 먼저 실행)
  */
 
-const http2 = require('http2');
+import http2 from 'http2';
 
 // HTTP/2 클라이언트 세션
 const session = http2.connect('http://localhost:8443');

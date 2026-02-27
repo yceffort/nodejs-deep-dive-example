@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-5/4-5-1-sec-websocket-accept.js
  */
 
-const crypto = require('crypto');
+import crypto from 'crypto';
 
 const MAGIC_STRING = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
 

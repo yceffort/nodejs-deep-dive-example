@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-14-keepalive-basic.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer((socket) => {
   // Keep-Alive 활성화

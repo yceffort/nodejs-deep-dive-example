@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-12-http2-server-push-server.js
  */
 
-const http2 = require('http2');
+import http2 from 'http2';
 
 const server = http2.createServer();
 

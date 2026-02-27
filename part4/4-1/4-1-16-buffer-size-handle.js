@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-16-buffer-size-handle.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer((socket) => {
   // 버퍼 크기 확인

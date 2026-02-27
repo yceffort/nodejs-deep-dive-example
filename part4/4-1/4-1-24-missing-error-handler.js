@@ -3,10 +3,10 @@
  * 실행: node examples/part4/4-1/4-1-24-missing-error-handler.js
  */
 
-const { spawn } = require('child_process');
+import { spawn } from 'child_process';
 
 // 에러 핸들러가 없는 자식 프로세스를 실행
-const script = "require('net').connect({ host: '127.0.0.1', port: 9999 });";
+const script = "import('net').then(m => m.default.connect({ host: '127.0.0.1', port: 9999 }));";
 const child = spawn(process.execPath, ['-e', script], { stdio: 'inherit' });
 
 child.on('exit', (code, signal) => {

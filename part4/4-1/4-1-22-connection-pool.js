@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-22-connection-pool.js
  */
 
-const net = require('net');
+import net from 'net';
 
 class ConnectionPool {
   constructor({ host, port, maxConnections }) {

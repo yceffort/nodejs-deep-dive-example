@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-9-socket-handle.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer((socket) => {
   // 연결을 만든 뒤 즉시 종료

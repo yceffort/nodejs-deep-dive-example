@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-23-socket-errors.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const handleError = (label, err) => {
   switch (err.code) {

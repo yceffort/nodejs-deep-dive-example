@@ -3,13 +3,13 @@
  * 실행: node examples/part4/4-1/4-1-8-socket-duplex-pipe.js
  */
 
-const net = require('net');
-const fs = require('fs');
-const path = require('path');
+import net from 'net';
+import fs from 'fs';
+import path from 'path';
 
-const dataPath = path.join(__dirname, 'data.txt');
-const receivedPath = path.join(__dirname, 'received.txt');
-const clientReceivedPath = path.join(__dirname, 'client-received.txt');
+const dataPath = path.join(import.meta.dirname, 'data.txt');
+const receivedPath = path.join(import.meta.dirname, 'received.txt');
+const clientReceivedPath = path.join(import.meta.dirname, 'client-received.txt');
 
 fs.writeFileSync(dataPath, 'Server -> Client\n');
 

@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-8-http-agent-settings.js
  */
 
-const http = require('http');
+import http from 'http';
 
 // 기본 Agent 설정 확인
 console.log('기본 Agent 설정:');

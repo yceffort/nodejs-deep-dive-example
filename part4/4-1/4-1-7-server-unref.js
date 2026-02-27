@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-7-server-unref.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer();
 server.listen(0, '127.0.0.1', () => {

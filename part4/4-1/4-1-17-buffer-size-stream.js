@@ -3,11 +3,11 @@
  * 실행: node examples/part4/4-1/4-1-17-buffer-size-stream.js
  */
 
-const net = require('net');
-const fs = require('fs');
-const path = require('path');
+import net from 'net';
+import fs from 'fs';
+import path from 'path';
 
-const filePath = path.join(__dirname, 'large-file.dat');
+const filePath = path.join(import.meta.dirname, 'large-file.dat');
 fs.writeFileSync(filePath, Buffer.alloc(512 * 1024, 'a'));
 
 const server = net.createServer((socket) => {

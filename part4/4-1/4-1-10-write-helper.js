@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-10-write-helper.js
  */
 
-const net = require('net');
+import net from 'net';
 
 function writeData(socket, data, totalChunks) {
   let sent = 0;

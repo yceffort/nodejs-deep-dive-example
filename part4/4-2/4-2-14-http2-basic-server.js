@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-14-http2-basic-server.js
  */
 
-const http2 = require('http2');
+import http2 from 'http2';
 
 // HTTP/2 서버 생성 (학습용 h2c)
 const server = http2.createServer();

@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-25-graceful-shutdown.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const connections = new Set();
 

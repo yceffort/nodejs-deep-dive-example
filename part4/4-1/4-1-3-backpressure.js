@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-3-backpressure.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer((socket) => {
   const chunk = Buffer.alloc(32 * 1024, 'a');

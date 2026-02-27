@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-1-http10-connection-close.js
  */
 
-const http = require('http');
+import http from 'http';
 
 const server = http.createServer((req, res) => {
   // HTTP/1.0 동작을 시뮬레이션: 응답 후 연결 즉시 종료

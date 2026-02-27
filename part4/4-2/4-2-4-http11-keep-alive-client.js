@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-4-http11-keep-alive-client.js (예제 4.2.3 서버를 먼저 실행)
  */
 
-const http = require('http');
+import http from 'http';
 
 // HTTP Agent를 사용하여 연결 재사용
 const agent = new http.Agent({

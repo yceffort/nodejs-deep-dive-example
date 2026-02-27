@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-3-http11-keep-alive-server.js
  */
 
-const http = require('http');
+import http from 'http';
 
 const server = http.createServer((req, res) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);

@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-21-weakmap-connections.js
  */
 
-const net = require('net');
+import net from 'net';
 const connections = new WeakMap();
 
 const server = net.createServer((socket) => {

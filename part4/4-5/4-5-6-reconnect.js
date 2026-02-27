@@ -4,7 +4,7 @@
  * 사전 설치: npm install ws
  */
 
-const WebSocket = require('ws');
+import WebSocket from 'ws';
 
 class ReconnectingWebSocket {
   constructor(url, options = {}) {

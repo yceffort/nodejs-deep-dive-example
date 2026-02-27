@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-2-http10-connection-logging.js
  */
 
-const http = require('http');
+import http from 'http';
 
 const server = http.createServer((req, res) => {
   const start = Date.now();

@@ -4,7 +4,7 @@
  * 사전 설치: npm install ws
  */
 
-const { WebSocketServer } = require('ws');
+import { WebSocketServer } from 'ws';
 
 const wss = new WebSocketServer({ port: 8080 });
 

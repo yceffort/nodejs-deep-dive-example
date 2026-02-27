@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-20-memory-leak-good.js
  */
 
-const net = require('net');
+import net from 'net';
 const connections = new Map();
 
 // 올바른 예: 연결 종료 시 정리

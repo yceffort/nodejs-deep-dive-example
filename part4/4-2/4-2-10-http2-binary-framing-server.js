@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-10-http2-binary-framing-server.js
  */
 
-const http2 = require('http2');
+import http2 from 'http2';
 
 // 학습용 h2c 서버 (브라우저 환경에서는 TLS 사용이 일반적)
 const server = http2.createServer();

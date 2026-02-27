@@ -4,7 +4,7 @@
  * 사전 설치: npm install ws
  */
 
-const { WebSocketServer, WebSocket } = require('ws');
+import { WebSocketServer, WebSocket } from 'ws';
 
 // 서버: 5초마다 Ping 전송
 const wss = new WebSocketServer({ port: 8080 });

@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-19-memory-leak-bad.js
  */
 
-const net = require('net');
+import net from 'net';
 
 // 잘못된 예: 메모리 누수 발생
 const connections = new Map();

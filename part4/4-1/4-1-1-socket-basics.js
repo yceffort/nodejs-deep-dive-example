@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-1-socket-basics.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer((socket) => {
   // Socket은 Duplex Stream이자 파일 디스크립터의 추상화

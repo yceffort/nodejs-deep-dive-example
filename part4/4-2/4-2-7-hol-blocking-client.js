@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-7-hol-blocking-client.js (예제 4.2.6 서버를 먼저 실행)
  */
 
-const http = require('http');
+import http from 'http';
 
 const agent = new http.Agent({
   keepAlive: true,

@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-11-echo-server.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer((socket) => {
   console.log(`클라이언트 연결: ${socket.remoteAddress}:${socket.remotePort}`);

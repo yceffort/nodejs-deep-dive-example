@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-5-time-wait-simulation.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const TOTAL_CONNECTIONS = 200;
 let closed = 0;

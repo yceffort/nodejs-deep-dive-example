@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-2-connect-errors.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer((socket) => {
   // 간단한 응답 후 정상 종료

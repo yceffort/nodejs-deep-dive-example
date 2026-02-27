@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-2/4-2-13-hpack-header-compression-client.js (예제 4.2.10 서버를 먼저 실행)
  */
 
-const http2 = require('http2');
+import http2 from 'http2';
 
 const client = http2.connect('http://localhost:8443');
 

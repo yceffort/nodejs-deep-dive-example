@@ -3,7 +3,7 @@
  * 실행: node examples/part4/4-1/4-1-6-server-listen.js
  */
 
-const net = require('net');
+import net from 'net';
 
 const server = net.createServer((socket) => {
   // 새 연결 처리
