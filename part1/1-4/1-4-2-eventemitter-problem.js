@@ -4,7 +4,7 @@
  */
 // examples/part1/1-4/1-4-2-eventemitter-problem.js
 // EventEmitter 패턴 - nextTick 없이는 동작하지 않는다
-const EventEmitter = require('events')
+import EventEmitter from 'events'
 
 class Server extends EventEmitter {
   constructor() {

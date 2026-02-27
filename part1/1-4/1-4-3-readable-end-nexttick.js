@@ -3,7 +3,7 @@
  * 실행: node examples/part1/1-4/1-4-3-readable-end-nexttick.js
  */
 // examples/part1/1-4/1-4-3-readable-end-nexttick.js
-const EventEmitter = require('events')
+import EventEmitter from 'events'
 
 class SimpleReadable extends EventEmitter {
   end() {

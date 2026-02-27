@@ -1,5 +1,5 @@
 // examples/part1/1-4/1-4-5-starvation-benchmark.js
-const fs = require('fs')
+import fs from 'fs'
 
 const iterations = 100000
 
@@ -7,7 +7,7 @@ function benchmark(name, scheduleFn) {
   return new Promise(resolve => {
     const start = Date.now()
 
-    fs.readFile(__filename, () => {
+    fs.readFile(import.meta.filename, () => {
       const ioTime = Date.now() - start
       console.log(`${name}: I/O 완료까지 ${ioTime}ms`)
       resolve()

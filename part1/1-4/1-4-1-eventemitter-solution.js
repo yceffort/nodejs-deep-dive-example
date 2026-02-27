@@ -1,5 +1,5 @@
 // examples/part1/1-4/1-4-1-eventemitter-solution.js
-const EventEmitter = require('events')
+import EventEmitter from 'events'
 
 class MyEmitter extends EventEmitter {
   constructor() {

@@ -1,5 +1,5 @@
 // examples/part1/1-4/1-4-3-error-timing-solution.js
-const EventEmitter = require('events')
+import EventEmitter from 'events'
 
 class DataLoader extends EventEmitter {
   constructor(url) {

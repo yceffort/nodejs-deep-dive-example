@@ -1,8 +1,8 @@
 // examples/part1/1-4/1-4-5-starvation-nexttick.js
-const fs = require('fs')
+import fs from 'fs'
 
 // I/O 작업 시작
-fs.readFile(__filename, () => {
+fs.readFile(import.meta.filename, () => {
   console.log('파일 읽기 완료!')
 })
 

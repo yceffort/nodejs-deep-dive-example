@@ -1,5 +1,5 @@
 // examples/part1/1-4/1-4-4-order-matters.js
-const EventEmitter = require('events')
+import EventEmitter from 'events'
 
 class DataStream extends EventEmitter {
   constructor() {

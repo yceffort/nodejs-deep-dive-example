@@ -4,7 +4,7 @@
  */
 // examples/part1/1-4/1-4-2-nexttick-priority.js
 // 현재 Node.js 동작: nextTick이 Promise보다 먼저
-const EventEmitter = require('events')
+import EventEmitter from 'events'
 
 class ReadableStream extends EventEmitter {
   constructor() {

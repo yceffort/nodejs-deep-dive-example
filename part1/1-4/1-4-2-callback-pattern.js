@@ -4,8 +4,8 @@
  */
 // examples/part1/1-4/1-4-2-callback-pattern.js
 // 초기 Node.js 스타일의 코드
-const fs = require('fs')
-fs.readFile(__filename, function(err, data) {
+import fs from 'fs'
+fs.readFile(import.meta.filename, function(err, data) {
   if (err) {
     // 에러 처리
     return

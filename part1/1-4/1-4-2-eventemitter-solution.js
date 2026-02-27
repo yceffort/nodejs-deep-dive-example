@@ -4,7 +4,7 @@
  */
 // examples/part1/1-4/1-4-2-eventemitter-solution.js
 // 해결책: nextTick으로 이벤트 발생을 미룬다
-const EventEmitter = require('events')
+import EventEmitter from 'events'
 
 class Server extends EventEmitter {
   constructor() {

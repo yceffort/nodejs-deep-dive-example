@@ -1,7 +1,7 @@
 // examples/part1/1-4/1-4-5-no-starvation-setimmediate.js
-const fs = require('fs')
+import fs from 'fs'
 
-fs.readFile(__filename, () => {
+fs.readFile(import.meta.filename, () => {
   console.log('파일 읽기 완료!')
 })
 
