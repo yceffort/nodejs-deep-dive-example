@@ -1,7 +1,7 @@
 /**
  * SharedArrayBuffer와 Atomics.compareExchange로 뮤텍스를 구현하는 예제
  *
- * 실행: node examples/part6/6-4/6-4-9-shared-mutex.js
+ * 실행: node examples/part6/6-4/6-4-10-shared-mutex.js
  */
 import { Worker, isMainThread, workerData } from 'node:worker_threads';
 

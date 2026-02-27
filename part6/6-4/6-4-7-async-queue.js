@@ -1,7 +1,7 @@
 /**
  * 큐 기반 순차 처리로 작업 순서를 보장하는 예제
  *
- * 실행: node examples/part6/6-4/6-4-6-async-queue.js
+ * 실행: node examples/part6/6-4/6-4-7-async-queue.js
  */
 
 class AsyncQueue {

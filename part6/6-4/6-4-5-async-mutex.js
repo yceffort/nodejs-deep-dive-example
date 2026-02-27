@@ -1,7 +1,7 @@
 /**
  * async Mutex를 구현하여 read-modify-write 경쟁 조건을 해결하는 예제
  *
- * 실행: node examples/part6/6-4/6-4-4-async-mutex.js
+ * 실행: node examples/part6/6-4/6-4-5-async-mutex.js
  */
 
 class Mutex {

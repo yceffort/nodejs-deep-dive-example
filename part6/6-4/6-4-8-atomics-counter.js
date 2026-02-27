@@ -2,7 +2,7 @@
  * SharedArrayBuffer에서 Atomics 없이 카운터를 증가시키면
  * 데이터 레이스가 발생하는 것을 보여주는 예제
  *
- * 실행: node examples/part6/6-4/6-4-7-atomics-counter.js
+ * 실행: node examples/part6/6-4/6-4-8-atomics-counter.js
  */
 import { Worker, isMainThread, workerData } from 'node:worker_threads';
 

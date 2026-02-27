@@ -1,7 +1,7 @@
 /**
  * Semaphore를 구현하여 동시 실행 수를 제한하는 예제
  *
- * 실행: node examples/part6/6-4/6-4-5-semaphore.js
+ * 실행: node examples/part6/6-4/6-4-6-semaphore.js
  */
 
 class Semaphore {

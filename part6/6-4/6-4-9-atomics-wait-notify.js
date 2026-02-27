@@ -1,7 +1,7 @@
 /**
  * Atomics.wait()과 Atomics.notify()를 사용한 워커 간 동기화 예제
  *
- * 실행: node examples/part6/6-4/6-4-8-atomics-wait-notify.js
+ * 실행: node examples/part6/6-4/6-4-9-atomics-wait-notify.js
  */
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 
