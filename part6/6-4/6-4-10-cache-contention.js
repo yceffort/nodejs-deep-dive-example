@@ -2,7 +2,7 @@
  * Cache line contention 벤치마크:
  * 같은 캐시 라인에 집중된 원자적 연산 vs 분산된 원자적 연산의 성능 차이를 측정한다
  *
- * 실행: node examples/part6/6-4/6-4-11-cache-contention.js
+ * 실행: node examples/part6/6-4/6-4-10-cache-contention.js
  */
 import { Worker, isMainThread, workerData } from 'node:worker_threads';
 

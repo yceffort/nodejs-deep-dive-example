@@ -1,7 +1,7 @@
 /**
  * Sharding 패턴: 워커별 전용 영역에서 독립적으로 연산하고 최종 집계하는 예제
  *
- * 실행: node examples/part6/6-4/6-4-12-sharding.js
+ * 실행: node examples/part6/6-4/6-4-11-sharding.js
  */
 import { Worker, isMainThread, workerData } from 'node:worker_threads';
 
