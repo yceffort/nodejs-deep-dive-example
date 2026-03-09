@@ -15,12 +15,12 @@ fs.readFile(import.meta.filename, () => {
     console.log('2. setImmediate 실행')
 
     setImmediate(() => {
-      console.log('4. 중첩 setImmediate')
+      console.log('A. 중첩 setImmediate')
     })
   })
 
   setTimeout(() => {
     // 다음 timers phase
-    console.log('3. setTimeout 실행')
+    console.log('B. setTimeout 실행')
   }, 0)
 })
