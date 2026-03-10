@@ -33,10 +33,11 @@ function gracefulShutdown(err, origin) {
   });
 
   // 3단계: 유예 시간 초과 시 강제 종료
+  const SHUTDOWN_TIMEOUT = 3000;
   const timer = setTimeout(() => {
     console.error('유예 시간 초과 — 강제 종료');
     process.exit(1);
-  }, 5000);
+  }, SHUTDOWN_TIMEOUT);
   timer.unref(); // 타이머가 프로세스를 붙잡지 않도록
 }
 
