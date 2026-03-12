@@ -1,11 +1,11 @@
 /**
- * 예제 5.4 프로덕션 환경 최소 권한 실행 예시
+ * 예제 5.1.6 프로덕션 환경 최소 권한 실행 예시
  * 실행:
  *   node --permission \
  *     --allow-fs-read=./examples/part5/5-1/config \
  *     --allow-fs-read=./examples/part5/5-1/public \
  *     --allow-fs-write=./examples/part5/5-1/logs \
- *     examples/part5/5-1/5-1-4-production-config.js
+ *     examples/part5/5-1/5-1-6-production-config.js
  *
  * 실행 전 디렉토리 준비:
  *   mkdir -p examples/part5/5-1/config examples/part5/5-1/public examples/part5/5-1/logs
