@@ -32,15 +32,17 @@ async function captureProfile() {
   await session.post('Profiler.start')
 
   setTimeout(async () => {
-    const { profile } = await session.post('Profiler.stop')
-    await session.post('Profiler.disable')
-    session.disconnect()
+    try {
+      const { profile } = await session.post('Profiler.stop')
+      await session.post('Profiler.disable')
+      session.disconnect()
 
-    const filename = `cpu-${Date.now()}.cpuprofile`
-    await writeFile(filename, JSON.stringify(profile))
-    console.log(`[프로파일러] 수집 완료: ${filename}`)
-
-    isProfiling = false
+      const filename = `cpu-${Date.now()}.cpuprofile`
+      await writeFile(filename, JSON.stringify(profile))
+      console.log(`[프로파일러] 수집 완료: ${filename}`)
+    } finally {
+      isProfiling = false
+    }
   }, PROFILE_DURATION_MS)
 }
 

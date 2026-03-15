@@ -23,7 +23,7 @@ function buildResponse(userId) {
 }
 
 const server = createServer((req, res) => {
-  const userId = req.url.slice(1) || 'default'
+  const userId = req.url.slice(1) || 'default' // 프로파일링 시나리오용 단순화
   const body = buildResponse(userId)
   res.writeHead(200, { 'Content-Type': 'application/json' })
   res.end(body)
