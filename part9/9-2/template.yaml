@@ -43,6 +43,16 @@ Resources:
       Runtime: nodejs22.x
       Timeout: 5
 
+  ResourceInfoFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nodejs-deep-dive-ch9-2-resource-info
+      Description: |
+        9.2.5.1 / 9.2.5.3 검증용 — Lambda 메모리 설정에 따른
+        V8 heap_size_limit, process.constrainedMemory 등 자원 인식 결과 출력.
+      CodeUri: ./
+      Handler: 9-2-5-resource-info.handler
+
 Outputs:
   InitTraceFnArn:
     Description: 9.2.2 init-trace 함수 ARN
@@ -56,3 +66,6 @@ Outputs:
   LeakCallbackFnArn:
     Description: 9.2.3 leak-callback 함수 ARN
     Value: !GetAtt LeakCallbackFn.Arn
+  ResourceInfoFnArn:
+    Description: 9.2.5 resource-info 함수 ARN
+    Value: !GetAtt ResourceInfoFn.Arn
