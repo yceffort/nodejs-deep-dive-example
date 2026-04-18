@@ -24,9 +24,12 @@ setInterval(() => {
 export async function handler() {
   invocationCount++
   const active = getActiveResourcesInfo()
-  return {
+  const payload = {
     invocationCount,
     activeResources: active,
     distinctTypes: [...new Set(active)].sort(),
   }
+  // CloudWatch에 그대로 보이게 하기 위해 응답 외에 한 줄 로그도 남긴다.
+  console.log('handle-probe:', JSON.stringify(payload))
+  return payload
 }
