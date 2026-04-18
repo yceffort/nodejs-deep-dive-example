@@ -1,0 +1,15 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "nodejs-deep-dive-ch9-2"
+region = "ap-northeast-2"
+resolve_s3 = true
+s3_prefix = "nodejs-deep-dive-ch9-2"
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = false
+disable_rollback = false
+
+[default.sync.parameters]
+stack_name = "nodejs-deep-dive-ch9-2"
+region = "ap-northeast-2"
+watch = false

@@ -1,0 +1,35 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: |
+  Node.js Deep Dive 9.2 "서버리스 환경의 Node.js" 본문 검증용 SAM 프로젝트.
+  Init Duration, callbackWaitsForEmptyEventLoop, Warm Start 동작 등을
+  실제 AWS Lambda에 배포해 관찰하기 위한 함수 모음.
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures:
+      - arm64
+    MemorySize: 512
+    Timeout: 10
+    LoggingConfig:
+      LogFormat: JSON
+      ApplicationLogLevel: INFO
+      SystemLogLevel: WARN
+
+Resources:
+  InitTraceFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nodejs-deep-dive-ch9-2-init-trace
+      Description: 9.2.2 Cold Start 단계별 시간 측정 핸들러
+      CodeUri: ./
+      Handler: 9-2-2-init-trace.handler
+
+Outputs:
+  InitTraceFnArn:
+    Description: 9.2.2 init-trace 함수 ARN
+    Value: !GetAtt InitTraceFn.Arn
+  InitTraceFnLogGroup:
+    Description: 9.2.2 init-trace 함수 CloudWatch Log Group
+    Value: !Sub /aws/lambda/${InitTraceFn}
