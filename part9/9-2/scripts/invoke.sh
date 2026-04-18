@@ -8,4 +8,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 FUNCTION="${1:-InitTraceFn}"
-sam remote invoke "$FUNCTION" --stack-name nodejs-deep-dive-ch9-2
+sam remote invoke "$FUNCTION" --stack-name nodejs-deep-dive-ch9-2 --region ap-northeast-2

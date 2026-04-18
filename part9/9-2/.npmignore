@@ -1,0 +1,5 @@
+README.md
+samconfig.toml
+scripts/
+.aws-sam/
+.gitignore

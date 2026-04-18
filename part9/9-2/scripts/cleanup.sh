@@ -4,4 +4,4 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-sam delete --stack-name nodejs-deep-dive-ch9-2 --no-prompts
+sam delete --stack-name nodejs-deep-dive-ch9-2 --region ap-northeast-2 --no-prompts

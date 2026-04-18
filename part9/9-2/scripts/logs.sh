@@ -9,4 +9,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 FUNCTION="${1:-InitTraceFn}"
-sam logs --name "$FUNCTION" --stack-name nodejs-deep-dive-ch9-2 --tail
+sam logs --name "$FUNCTION" --stack-name nodejs-deep-dive-ch9-2 --region ap-northeast-2 --tail

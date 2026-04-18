@@ -10,6 +10,7 @@ FUNCTION_NAME="${1:-nodejs-deep-dive-ch9-2-init-trace}"
 
 aws lambda update-function-configuration \
   --function-name "$FUNCTION_NAME" \
+  --region ap-northeast-2 \
   --environment "Variables={REFRESH=$(date +%s)}" \
   --output text \
   --query 'LastUpdateStatus'

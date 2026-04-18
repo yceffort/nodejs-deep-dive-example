@@ -47,7 +47,7 @@ brew install awscli aws-sam-cli node
 ```bash
 aws --version       # aws-cli/2.x ...
 sam --version       # SAM CLI, version 1.x
-node --version      # v22.x 이상이면 OK (로컬에서 npm install용)
+node --version      # v24.x 이상이면 OK (로컬에서 npm install용)
 ```
 
 ### 2.3 자격 증명 등록
@@ -160,9 +160,9 @@ bash scripts/cleanup.sh
 
 ## 7. Lambda 런타임 버전 안내
 
-이 프로젝트는 `nodejs22.x` 관리형 런타임을 사용한다. 책 본문은 Node.js 24.13.0을 기준으로 작성되었지만, AWS Lambda 관리형 런타임은 일반적으로 Node.js LTS 버전을 LTS 진입 후 수개월 뒤에 채택하므로 시점에 따라 24.x 런타임이 아직 제공되지 않을 수 있다. 본문에서 측정하는 항목(Init Duration, REPORT 형식, libuv·V8 초기화 비용)은 Node.js 마이너 버전 차이에 거의 영향받지 않으므로, `nodejs22.x`에서 관찰한 결과가 책의 설명과 일관되게 나타난다.
+이 프로젝트는 `nodejs24.x` 관리형 런타임을 사용한다. 책 본문이 기준으로 삼는 Node.js 24.13.0과 동일한 메이저 라인이라 검증 결과를 본문에 그대로 인용할 수 있다. AWS Lambda가 `nodejs24.x`를 정식 지원함은 [Lambda 런타임 공식 문서](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)에서 확인할 수 있다.
 
-24.x를 강제로 쓰고 싶다면 컨테이너 이미지 기반 Lambda(`PackageType: Image`)로 전환해 자체 빌드한 Node 24 베이스 이미지를 사용하면 된다. 이는 검증 정확도와 설정 복잡도의 트레이드오프이며, 이 프로젝트의 기본은 단순함을 우선해 관리형 런타임을 쓴다.
+만약 더 이전 LTS(`nodejs22.x` 등)에서 동작 차이를 비교하고 싶다면 `template.yaml`의 `Runtime` 한 줄만 바꿔서 다시 배포하면 된다.
 
 ---
 
