@@ -22,6 +22,27 @@ Resources:
       CodeUri: ./
       Handler: 9-2-2-init-trace.handler
 
+  HandleProbeFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nodejs-deep-dive-ch9-2-handle-probe
+      Description: 9.2.3.4 활성 핸들 진단 데모 (async + leak)
+      CodeUri: ./
+      Handler: 9-2-3-handle-probe.handler
+
+  LeakCallbackFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nodejs-deep-dive-ch9-2-leak-callback
+      Description: |
+        9.2.3.2 callback 핸들러 + leak로 인한 timeout 시연.
+        Lambda Node.js 24.x 런타임은 callback 핸들러를 제거했으므로
+        이 함수만 nodejs22.x로 강제한다.
+      CodeUri: ./
+      Handler: 9-2-3-leak-callback.handler
+      Runtime: nodejs22.x
+      Timeout: 5
+
 Outputs:
   InitTraceFnArn:
     Description: 9.2.2 init-trace 함수 ARN
@@ -29,3 +50,9 @@ Outputs:
   InitTraceFnLogGroup:
     Description: 9.2.2 init-trace 함수 CloudWatch Log Group
     Value: !Sub /aws/lambda/${InitTraceFn}
+  HandleProbeFnArn:
+    Description: 9.2.3 handle-probe 함수 ARN
+    Value: !GetAtt HandleProbeFn.Arn
+  LeakCallbackFnArn:
+    Description: 9.2.3 leak-callback 함수 ARN
+    Value: !GetAtt LeakCallbackFn.Arn
