@@ -10,10 +10,13 @@
 
 `template.yaml`이 정의하는 Lambda 함수와 본문 매핑은 다음과 같다.
 
-| 함수 ID         | 함수 이름                                | 본문 절       | 검증 내용                                |
-| ------------- | ------------------------------------ | ---------- | ------------------------------------ |
-| `InitTraceFn` | `nodejs-deep-dive-ch9-2-init-trace`  | 9.2.2 Cold Start | `Init Duration`과 단계별 import 비용 측정 |
-| (추후 추가)    | —                                    | 9.2.3 ~    | 본문 작성 시 함수 추가 예정             |
+| 함수 ID            | 함수 이름                                       | 본문 절               | 런타임          | 검증 내용                                                       |
+| ---------------- | ------------------------------------------- | ------------------ | ------------ | ----------------------------------------------------------- |
+| `InitTraceFn`    | `nodejs-deep-dive-ch9-2-init-trace`          | 9.2.2 Cold Start    | `nodejs24.x` | `Init Duration`과 단계별 import 비용 측정                     |
+| `HandleProbeFn`  | `nodejs-deep-dive-ch9-2-handle-probe`        | 9.2.3.4 활성 핸들 진단 | `nodejs24.x` | `getActiveResourcesInfo()` 출력으로 frozen handle 관찰     |
+| `LeakCallbackFn` | `nodejs-deep-dive-ch9-2-leak-callback`       | 9.2.3.2 callback timeout | `nodejs22.x`* | callback 핸들러 + leak로 인한 timeout 시연                   |
+
+> \* `LeakCallbackFn`만 `nodejs22.x`로 강제. AWS Lambda Node.js 24.x 런타임은 callback 스타일 핸들러를 제거했기 때문이다.
 
 ---
 
@@ -61,7 +64,7 @@ aws configure
 ```
 AWS Access Key ID [None]:     <2.1에서 메모한 Access Key ID>
 AWS Secret Access Key [None]: <2.1에서 메모한 Secret access key>
-Default region name [None]:   ap-northeast-2
+Default region name [None]:   ap-northeast-2     # 서울
 Default output format [None]: json
 ```
 
@@ -83,7 +86,7 @@ npm install
 bash scripts/deploy.sh
 ```
 
-내부적으로 `sam build`(번들링과 의존성 설치)와 `sam deploy`(CloudFormation 스택 배포)가 차례로 실행된다. 첫 배포 시 `samconfig.toml`에 정의된 기본값(스택 이름 `nodejs-deep-dive-ch9-2`, 리전 `ap-northeast-2`)이 사용된다.
+내부적으로 `sam build`(번들링과 의존성 설치)와 `sam deploy`(CloudFormation 스택 배포)가 차례로 실행된다. 첫 배포 시 `samconfig.toml`에 정의된 기본값(스택 이름 `nodejs-deep-dive-ch9-2`, 리전 `ap-northeast-2`(서울))이 사용된다.
 
 다른 리전에 배포하고 싶다면 `samconfig.toml`의 `region` 값을 바꾸거나 한 번만 다음과 같이 실행한다.
 
@@ -175,7 +178,10 @@ examples/part9/9-2/
 ├── samconfig.toml             # 배포 기본값 (스택명, 리전)
 ├── package.json               # 핸들러 의존성
 ├── .gitignore
+├── .npmignore                 # 패키지 슬림화 (scripts/, README 등 제외)
 ├── 9-2-2-init-trace.js        # 9.2.2 Cold Start 단계 측정
+├── 9-2-3-handle-probe.js      # 9.2.3.4 활성 핸들 진단
+├── 9-2-3-leak-callback.js     # 9.2.3.2 callback timeout 시연
 └── scripts/
     ├── deploy.sh              # sam build && sam deploy
     ├── invoke.sh              # sam remote invoke
@@ -184,4 +190,4 @@ examples/part9/9-2/
     └── cleanup.sh             # sam delete
 ```
 
-9.2.3, 9.2.4 등 다음 절을 작성하면서 핸들러 파일과 `template.yaml`의 함수 정의가 점진적으로 추가된다.
+9.2.4 등 다음 절을 작성하면서 핸들러 파일과 `template.yaml`의 함수 정의가 점진적으로 추가된다.
