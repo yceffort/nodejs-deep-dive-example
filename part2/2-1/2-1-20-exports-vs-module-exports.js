@@ -30,5 +30,5 @@ test(original)
 console.log('original 객체:', original)  // { old: 'object' } - 변하지 않음
 
 console.log('\n=== 결론 ===')
-console.log('exports를 재할당하면 module.exports와의 연결이 끊어집니다.')
-console.log('require()가 반환하는 것은 항상 module.exports입니다.')
+console.log('exports를 재할당하면 module.exports와의 연결이 끊어진다.')
+console.log('require()가 반환하는 것은 항상 module.exports다.')
