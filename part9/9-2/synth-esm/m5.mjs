@@ -1,0 +1,18 @@
+export const NAME = 'module-5'
+export const VALUE = 5
+export const TABLE = [5, 5*2, 5*3, 5*4, 5*5]
+
+export class Helper {
+  constructor() { this.id = 5 }
+  doSomething(input) { return `${NAME}:${input}` }
+  combine(a, b) { return a + b + VALUE }
+  describe() { return { name: NAME, value: VALUE, table: TABLE } }
+}
+
+export function compute(x) {
+  let r = x
+  for (let k = 0; k < 5; k++) r = r * VALUE + k
+  return r
+}
+
+export default new Helper()

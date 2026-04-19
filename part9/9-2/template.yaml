@@ -30,6 +30,38 @@ Resources:
       CodeUri: ./
       Handler: 9-2-3-handle-probe.handler
 
+  InitBenchEsmFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nodejs-deep-dive-ch9-2-init-bench-esm
+      Description: 9.2.2.2 ESM 정적 import 기반 Cold Start 벤치마크 (실제 패키지)
+      CodeUri: ./
+      Handler: 9-2-2-init-bench-esm.handler
+
+  InitBenchCjsFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nodejs-deep-dive-ch9-2-init-bench-cjs
+      Description: 9.2.2.2 CJS require 기반 Cold Start 벤치마크 (실제 패키지)
+      CodeUri: ./
+      Handler: 9-2-2-init-bench-cjs.handler
+
+  InitPureEsmFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nodejs-deep-dive-ch9-2-init-pure-esm
+      Description: 9.2.2.2 합성 모듈 50개 ESM 정적 import — 순수 모듈 시스템 오버헤드 측정
+      CodeUri: ./
+      Handler: 9-2-2-init-pure-esm.handler
+
+  InitPureCjsFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: nodejs-deep-dive-ch9-2-init-pure-cjs
+      Description: 9.2.2.2 합성 모듈 50개 CJS require — 순수 모듈 시스템 오버헤드 측정
+      CodeUri: ./
+      Handler: 9-2-2-init-pure-cjs.handler
+
   LeakCallbackFn:
     Type: AWS::Serverless::Function
     Properties:
