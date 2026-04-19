@@ -1,6 +1,10 @@
 /**
  * 예제 2.2.60 배럴 파일과 순환 참조
  * 실행: node examples/part2/2-2/2-2-60-barrel-circular-index.mjs
+ *
+ * ⚠️ 이 파일은 개념을 설명하기 위한 의사코드다. node로 직접 실행되지 않는다.
+ * @kind PSEUDOCODE
+ * @demo 배럴 파일에서의 순환 참조를 보여주는 의사코드
  */
 // examples/part2/2-2/2-2-60-barrel-circular-index.mjs
 // models/index.mjs (배럴 파일)

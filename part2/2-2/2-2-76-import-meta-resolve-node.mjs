@@ -4,7 +4,7 @@
  */
 // examples/part2/2-2/2-2-76-import-meta-resolve-node.mjs
 // 2-2-76-import-meta-resolve-node.mjs
-console.log(import.meta.resolve('./2-2-76-import-meta-resolve-node-utils.js'))
+console.log(import.meta.resolve('./2-2-76-import-meta-resolve-node-utils.cjs'))
 // 'file:///Users/dev/project/src/utils.js'
 
 console.log(import.meta.resolve('lodash'))

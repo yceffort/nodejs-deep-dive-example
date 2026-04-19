@@ -1,6 +1,10 @@
 /**
  * 예제 2.2.70 CommonJS에서 비동기 import 처리
  * 실행: node examples/part2/2-2/2-2-70-commonjs-import-cjs-module.mjs
+ *
+ * ⚠️ 이 파일은 의도적으로 에러를 시연한다. node로 직접 실행하면 해당 에러가 발생한다.
+ * @kind INTENTIONAL_ERROR
+ * @demo CommonJS에서 비동기 import 처리 비교 (TLA SyntaxError)
  */
 // examples/part2/2-2/2-2-70-commonjs-import-cjs-module.mjs
 // 2-2-70-commonjs-import-cjs-module.mjs

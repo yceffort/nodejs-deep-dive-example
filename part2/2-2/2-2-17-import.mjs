@@ -1,6 +1,10 @@
 /**
  * 예제 2.2.17 import 문의 문법 제약
  * 실행: node examples/part2/2-2/2-2-17-import.mjs
+ *
+ * ⚠️ 이 파일은 의도적으로 에러를 시연한다. node로 직접 실행하면 해당 에러가 발생한다.
+ * @kind INTENTIONAL_ERROR
+ * @demo 유효/무효한 import 문 비교 (SyntaxError 시연)
  */
 // examples/part2/2-2/2-2-17-import.mjs
 // ✅ 유효한 import 문
