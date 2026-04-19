@@ -85,5 +85,5 @@ console.log('delete 후 - obj1과 obj2가 같은 Map 공유:', %HaveSameMap(obj1
 
 console.log('\n' + '='.repeat(60))
 console.log('결론: 세 가지 패턴 모두 히든 클래스 분기를 발생시켜')
-console.log('      인라인 캐싱 효율을 떨어뜨립니다.')
+console.log('      인라인 캐싱 효율을 떨어뜨린다.')
 console.log('='.repeat(60))
