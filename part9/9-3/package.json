@@ -1,0 +1,13 @@
+{
+  "name": "nodejs-deep-dive-ch9-3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node.js Deep Dive Ch9.3 'Edge Runtime' V8 Isolate startup benchmark",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "isolated-vm": "^6.1.2"
+  }
+}
