@@ -10,11 +10,11 @@
 
 `template.yaml`이 정의하는 Lambda 함수와 본문 매핑은 다음과 같다.
 
-| 함수 ID            | 함수 이름                                       | 본문 절               | 런타임          | 검증 내용                                                       |
-| ---------------- | ------------------------------------------- | ------------------ | ------------ | ----------------------------------------------------------- |
-| `InitTraceFn`    | `nodejs-deep-dive-ch9-2-init-trace`          | 9.2.2 Cold Start    | `nodejs24.x` | `Init Duration`과 단계별 import 비용 측정                     |
-| `HandleProbeFn`  | `nodejs-deep-dive-ch9-2-handle-probe`        | 9.2.3.4 활성 핸들 진단 | `nodejs24.x` | `getActiveResourcesInfo()` 출력으로 frozen handle 관찰     |
-| `LeakCallbackFn` | `nodejs-deep-dive-ch9-2-leak-callback`       | 9.2.3.2 callback timeout | `nodejs22.x`* | callback 핸들러 + leak로 인한 timeout 시연                   |
+| 함수 ID          | 함수 이름                              | 본문 절                  | 런타임         | 검증 내용                                              |
+| ---------------- | -------------------------------------- | ------------------------ | -------------- | ------------------------------------------------------ |
+| `InitTraceFn`    | `nodejs-deep-dive-ch9-2-init-trace`    | 9.2.2 Cold Start         | `nodejs24.x`   | `Init Duration`과 단계별 import 비용 측정              |
+| `HandleProbeFn`  | `nodejs-deep-dive-ch9-2-handle-probe`  | 9.2.3.4 활성 핸들 진단   | `nodejs24.x`   | `getActiveResourcesInfo()` 출력으로 frozen handle 관찰 |
+| `LeakCallbackFn` | `nodejs-deep-dive-ch9-2-leak-callback` | 9.2.3.2 callback timeout | `nodejs22.x`\* | callback 핸들러 + leak로 인한 timeout 시연             |
 
 > \* `LeakCallbackFn`만 `nodejs22.x`로 강제. AWS Lambda Node.js 24.x 런타임은 callback 스타일 핸들러를 제거했기 때문이다.
 
