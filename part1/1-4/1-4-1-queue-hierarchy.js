@@ -1,5 +1,4 @@
 // examples/part1/1-4/1-4-1-queue-hierarchy.js
-import fs from 'fs'
 
 // Phase 큐에 콜백 등록
 setTimeout(() => console.log('1. setTimeout (timers phase)'), 0)
