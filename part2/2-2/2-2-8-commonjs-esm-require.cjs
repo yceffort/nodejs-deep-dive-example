@@ -4,7 +4,12 @@
  */
 // examples/part2/2-2/2-2-8-commonjs-esm-require.cjs
 // CommonJS 파일에서
-const esmModule = require('./2-2-8-commonjs-esm-require-esm-module.cjs')  // 실험적 기능
+const esmModule = require('./2-2-8-commonjs-esm-require-esm-module.mjs')
+console.log(esmModule.name)  // sync-esm
 
 // 하지만 Top-Level Await를 쓰는 ESM은 불가능
-const asyncModule = require('./2-2-8-commonjs-esm-require-async-module.cjs')  // ERR_REQUIRE_ASYNC_MODULE
+try {
+  require('./2-2-8-commonjs-esm-require-async-module.mjs')
+} catch (error) {
+  console.log(error.code)  // ERR_REQUIRE_ASYNC_MODULE
+}
