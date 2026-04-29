@@ -20,9 +20,7 @@ const server = net.createServer((socket) => {
   });
 
   socket.on('error', (err) => {
-    if (err.code === 'ECONNRESET') {
-      console.log('Keep-Alive 프로브 실패로 연결 끊김');
-    }
+    console.log('소켓 에러:', err.code);
   });
 
   socket.on('close', () => {
