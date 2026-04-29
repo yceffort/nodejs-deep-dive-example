@@ -5,7 +5,7 @@
 
 import http2 from 'http2';
 
-// HTTP/2 서버 생성 (학습용 h2c)
+// HTTP/2 서버 생성 (학습용 h2c, 브라우저 대상 프로덕션용 아님)
 const server = http2.createServer();
 
 server.on('stream', (stream, headers) => {
