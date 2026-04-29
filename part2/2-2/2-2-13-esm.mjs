@@ -8,8 +8,8 @@
  */
 // examples/part2/2-2/2-2-13-esm.mjs
 // CommonJS - 확장자 생략 가능
-const utils = require('./2-2-13-esm-utils.cjs')        // ./utils.js를 찾음
-const config = require('./2-2-13-esm-config.cjs')      // ./config.json 또는 ./config/index.js를 찾음
+const utils = require('./2-2-13-esm-utils')        // .js/.json/.node 등을 순서대로 시도
+const config = require('./2-2-13-esm-config')      // .json 또는 ./config/index.js 같은 후보를 탐색
 
 // ESM - 확장자 필수
 import utils from './2-2-13-esm-utils.cjs'          // 확장자 필수

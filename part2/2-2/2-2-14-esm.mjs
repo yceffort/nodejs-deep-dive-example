@@ -8,9 +8,9 @@
  */
 // examples/part2/2-2/2-2-14-esm.mjs
 // CommonJS - 디렉터리 import 시 index.js 자동 탐색
-require('./2-2-14-esm-utils.cjs')           // -> ./utils/index.js 찾음 (성공)
-require('./2-2-14-esm-components.cjs')      // -> ./components/index.js 찾음 (성공)
+require('./utils')                    // -> ./utils/index.js 탐색 (성공)
+require('./components')               // -> ./components/index.js 탐색 (성공)
 
 // ESM - 디렉터리 import 불가
-import './2-2-14-esm-utils.cjs'             // ERR_MODULE_NOT_FOUND (실패)
+import './utils'                     // ERR_UNSUPPORTED_DIR_IMPORT (실패)
 import './utils/index.js'    // 명시해야 함 (성공)
