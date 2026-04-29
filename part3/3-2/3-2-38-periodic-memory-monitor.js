@@ -14,8 +14,9 @@ function monitorMemory(intervalMs = 1000) {
       time: `${elapsed}s`,
       heapUsed: `${Math.round(mem.heapUsed / 1024 / 1024)}MB`,
       external: `${Math.round(mem.external / 1024 / 1024)}MB`,
+      arrayBuffers: `${Math.round(mem.arrayBuffers / 1024 / 1024)}MB`,
       rss: `${Math.round(mem.rss / 1024 / 1024)}MB`,
-      // RSS에서 힙과 외부 메모리를 뺀 "기타" 영역
+      // RSS에서 힙과 external 추정치를 뺀 "기타" 영역
       other: `${Math.round((mem.rss - mem.heapUsed - mem.external) / 1024 / 1024)}MB`
     };
 
