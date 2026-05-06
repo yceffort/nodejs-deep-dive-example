@@ -26,7 +26,7 @@ try {
   console.log('어댑터 해석 시도:', e.message)
 }
 
-// package.json의 exports 맵 해석 — 실제 의존성 기준
+// package.json의 exports 맵 해석: 실제 의존성 기준
 // (여기서는 이미 설치된 lodash를 사용해 서브패스 해석을 시연)
 const lodashFp = import.meta.resolve('lodash/fp.js')
 console.log('lodash 서브패스:', lodashFp)

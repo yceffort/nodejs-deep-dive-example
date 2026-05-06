@@ -2,7 +2,7 @@
  * 예제 2.2.35 객체 바인딩의 속성 변경
  * 실행: node examples/part2/2-2/2-2-35-object-binding-mutation-app.mjs
  *
- * ⚠️ 이 파일은 의도적으로 에러를 시연한다. node로 직접 실행하면 해당 에러가 발생한다.
+ * 주의: 이 파일은 의도적으로 에러를 시연한다. node로 직접 실행하면 해당 에러가 발생한다.
  * @kind INTENTIONAL_ERROR
  * @demo import한 객체 바인딩 재할당 시 TypeError 시연
  */

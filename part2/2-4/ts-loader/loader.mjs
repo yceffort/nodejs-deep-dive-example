@@ -60,18 +60,26 @@ export async function load(url, context, nextLoad) {
   const source = await readFile(filePath, 'utf8')
 
   let loader = 'ts'
-  if (url.endsWith('.tsx')) loader = 'tsx'
+  let format = 'esm'
+  let nodeFormat = 'module'
+
+  if (url.endsWith('.tsx')) {
+    loader = 'tsx'
+  } else if (url.endsWith('.cts')) {
+    format = 'cjs'
+    nodeFormat = 'commonjs'
+  }
 
   const result = await transform(source, {
     loader,
-    format: 'esm',
+    format,
     sourcemap: 'inline',
     sourcefile: filePath,
     target: 'node20'
   })
 
   return {
-    format: 'module',
+    format: nodeFormat,
     source: result.code,
     shortCircuit: true
   }
