@@ -19,7 +19,7 @@ const server = net.createServer((socket) => {
     }
 
     if (!canWrite) {
-      // 내부 버퍼가 가득 참 (highWaterMark 초과)
+      // 내부 버퍼가 기준에 도달함 (highWaterMark 이상)
       console.log('버퍼가 가득 찼습니다. 전송 일시 중지');
       socket.once('drain', () => {
         console.log('버퍼가 비워졌습니다. 전송 재개');

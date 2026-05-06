@@ -10,13 +10,12 @@ const connections = new Set();
 const server = net.createServer((socket) => {
   connections.add(socket);
 
-  socket.on('end', () => {
+  socket.once('close', () => {
     connections.delete(socket);
   });
 
   socket.on('error', (err) => {
     console.error('소켓 에러:', err.message);
-    connections.delete(socket);
   });
 });
 

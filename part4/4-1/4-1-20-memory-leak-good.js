@@ -22,10 +22,9 @@ const server = net.createServer((socket) => {
     console.log(`[${id}] 수신:`, data.toString().trim());
   });
 
-  socket.on('end', cleanup);
+  socket.once('close', cleanup);
   socket.on('error', (err) => {
     console.error(`[${id}] 에러:`, err.message);
-    cleanup();
   });
 });
 

@@ -1,5 +1,5 @@
 /**
- * 예제 4.1.17 `socket.bufferSize` 변화와 백프레셔 처리
+ * 예제 4.1.17 `socket.writableLength` 변화와 백프레셔 처리
  * 실행: node examples/part4/4-1/4-1-17-buffer-size-stream.js
  */
 
@@ -15,7 +15,7 @@ const server = net.createServer((socket) => {
 
   stream.on('data', (chunk) => {
     const canWrite = socket.write(chunk);
-    console.log(`버퍼 크기: ${socket.bufferSize}바이트`);
+    console.log(`쓰기 대기 바이트: ${socket.writableLength}`);
 
     if (!canWrite) {
       console.log('버퍼 가득 찼음, 스트림 일시 정지');

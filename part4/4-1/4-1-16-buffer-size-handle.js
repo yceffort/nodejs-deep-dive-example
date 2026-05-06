@@ -7,8 +7,8 @@ import net from 'net';
 
 const server = net.createServer((socket) => {
   // 버퍼 크기 확인
-  console.log('기본 송신 버퍼:', socket.bufferSize);
-  console.log('기본 수신 버퍼:', socket.bufferSize);
+  console.log('쓰기 대기 바이트:', socket.writableLength);
+  console.log('읽기 대기 바이트:', socket.readableLength);
 
   // 내부 API (권장하지 않음)
   if (socket._handle?.setRecvBufferSize && socket._handle?.setSendBufferSize) {
