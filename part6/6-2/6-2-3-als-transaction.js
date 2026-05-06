@@ -40,14 +40,14 @@ async function withTransaction(callback) {
   }
 }
 
-// 쿼리 실행 — 현재 트랜잭션을 자동으로 사용
+// 쿼리 실행: 현재 트랜잭션을 자동으로 사용
 function query(sql) {
   const tx = txContext.getStore()
   if (!tx) throw new Error('트랜잭션 밖에서 호출됨')
   tx.query(sql)
 }
 
-// 비즈니스 로직 — 트랜잭션 객체를 매개변수로 받지 않는다
+// 비즈니스 로직: 트랜잭션 객체를 매개변수로 받지 않는다
 async function createOrder(userId, productId) {
   query(`INSERT INTO orders (user_id, product_id) VALUES (${userId}, '${productId}')`)
   await updateInventory(productId)
@@ -64,7 +64,7 @@ async function createPaymentRecord(userId, amount) {
   query(`INSERT INTO payments (user_id, amount) VALUES (${userId}, ${amount})`)
 }
 
-// 두 주문이 동시에 처리 — 각각 독립된 트랜잭션
+// 두 주문이 동시에 처리: 각각 독립된 트랜잭션
 console.log('주문 A 시작')
 withTransaction(() => createOrder(1, 'prod-A'))
 

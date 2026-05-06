@@ -18,7 +18,7 @@ async function readIfExists(label) {
     await fs.access(filePath);
     console.log(`[${label}] 파일 존재 확인됨`);
   } catch {
-    console.log(`[${label}] 파일 없음 — 종료`);
+    console.log(`[${label}] 파일 없음: 종료`);
     return;
   }
 
@@ -51,7 +51,7 @@ try {
   console.log(`읽기 성공: "${data}"`);
 } catch (err) {
   if (err.code === 'ENOENT') {
-    console.log('파일 없음 — 정상 처리');
+    console.log('파일 없음: 정상 처리');
   } else {
     throw err;
   }

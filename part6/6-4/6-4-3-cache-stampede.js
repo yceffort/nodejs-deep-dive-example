@@ -21,7 +21,7 @@ async function getWithoutProtection(key) {
   const cached = cache.get(key);
   if (cached) return cached;
 
-  // 캐시 미스 — DB 조회
+  // 캐시 미스: DB 조회
   const value = await fetchFromDB(key);
   cache.set(key, value);
   return value;
@@ -36,7 +36,7 @@ const results1 = await Promise.all(
 );
 
 console.log(`결과: 모두 동일한 값? ${new Set(results1).size === 1}`);
-console.log(`DB 쿼리 횟수: ${dbQueryCount}\n`); // 10 — 동일한 쿼리가 10번 실행됨
+console.log(`DB 쿼리 횟수: ${dbQueryCount}\n`); // 10: 동일한 쿼리가 10번 실행됨
 
 // 해결: 진행 중인 요청을 공유한다
 cache.clear();
@@ -68,4 +68,4 @@ const results2 = await Promise.all(
 );
 
 console.log(`결과: 모두 동일한 값? ${new Set(results2).size === 1}`);
-console.log(`DB 쿼리 횟수: ${dbQueryCount}`); // 1 — 쿼리 한 번만 실행됨
+console.log(`DB 쿼리 횟수: ${dbQueryCount}`); // 1: 쿼리 한 번만 실행됨

@@ -21,6 +21,7 @@ if (isMainThread) {
 
     console.log('워커가 돌려준 복사본:', JSON.stringify(modified));
     // → { "value": 99, "items": [10, 20, 30, 99] }
+    worker.terminate();
   });
 } else {
   parentPort.on('message', (received) => {

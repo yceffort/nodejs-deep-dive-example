@@ -11,5 +11,5 @@ process.on('message', (msg, server) => {
     server.close()
     process.disconnect()
   })
-  console.log(`자식(PID ${process.pid}): 포트 ${msg.port}에서 리스닝 — nc localhost ${msg.port}로 테스트`)
+  console.log(`자식(PID ${process.pid}): 포트 ${msg.port}에서 리스닝. nc localhost ${msg.port}로 테스트`)
 })

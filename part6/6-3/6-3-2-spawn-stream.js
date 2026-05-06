@@ -1,5 +1,5 @@
 /**
- * 예제 6.14: spawn()의 스트림 기반 출력 처리
+ * 예제 6.3.3: spawn()의 스트림 기반 출력 처리
  *
  * spawn()은 ChildProcess를 반환하며 stdout/stderr는 Readable 스트림이다.
  * 출력을 chunk 단위로 수신하므로 exec()의 maxBuffer 제한 없이

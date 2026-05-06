@@ -28,7 +28,7 @@ if (isMainThread) {
     // 집계
     let total = 0;
     if (mode === 'sharded') {
-      // 각 워커의 결과를 합산한다 — 이 집계는 메인 스레드에서 한 번만 수행
+      // 각 워커의 결과를 합산한다: 이 집계는 메인 스레드에서 한 번만 수행
       for (let i = 0; i < WORKERS; i++) {
         total += view[i]; // 워커가 끝난 뒤이므로 일반 읽기로 충분하다
       }
@@ -58,7 +58,7 @@ if (isMainThread) {
   const view = new Int32Array(shared);
 
   if (mode === 'sharded') {
-    // 자기 전용 인덱스에 일반 쓰기 — 다른 워커와 공유하지 않으므로 Atomics 불필요
+    // 자기 전용 인덱스에 일반 쓰기: 다른 워커와 공유하지 않으므로 Atomics 불필요
     let count = 0;
     for (let i = 0; i < iterations; i++) {
       count++;

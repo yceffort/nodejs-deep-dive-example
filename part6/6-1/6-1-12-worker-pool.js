@@ -29,37 +29,60 @@ else {
     #queue = [];
     #idle = new Set();
     #pending = new Map(); // worker → { resolve, reject }
+    #workerFile;
+    #closing = false;
 
     constructor(workerFile, poolSize) {
+      this.#workerFile = workerFile;
       for (let i = 0; i < poolSize; i++) {
-        this.#createWorker(workerFile);
+        this.#createWorker();
       }
     }
 
-    #createWorker(workerFile) {
-      const worker = new Worker(workerFile);
+    #createWorker() {
+      const worker = new Worker(this.#workerFile);
 
       worker.on('message', (result) => {
-        const { resolve } = this.#pending.get(worker);
+        const pending = this.#pending.get(worker);
+        if (!pending) return;
         this.#pending.delete(worker);
         this.#idle.add(worker);
-        resolve(result);
+        pending.resolve(result);
         this.#dispatch();
       });
 
       worker.on('error', (err) => {
-        const { reject } = this.#pending.get(worker);
-        this.#pending.delete(worker);
-        this.#idle.add(worker);
-        reject(err);
-        this.#dispatch();
+        this.#replaceWorker(worker, err);
+      });
+
+      worker.on('exit', (code) => {
+        if (!this.#closing && code !== 0) {
+          this.#replaceWorker(worker, new Error(`Worker stopped with exit code ${code}`));
+        }
       });
 
       this.#workers.push(worker);
       this.#idle.add(worker);
     }
 
+    #replaceWorker(worker, err) {
+      if (!this.#workers.includes(worker)) return;
+
+      const pending = this.#pending.get(worker);
+      this.#pending.delete(worker);
+      this.#idle.delete(worker);
+      this.#workers = this.#workers.filter((w) => w !== worker);
+
+      pending?.reject(err);
+
+      if (!this.#closing) {
+        this.#createWorker();
+        this.#dispatch();
+      }
+    }
+
     #dispatch() {
+      if (this.#closing) return;
       if (this.#queue.length === 0 || this.#idle.size === 0) return;
       const [worker] = this.#idle;
       this.#idle.delete(worker);
@@ -69,6 +92,10 @@ else {
     }
 
     run(data) {
+      if (this.#closing) {
+        return Promise.reject(new Error('WorkerPool is terminating'));
+      }
+
       return new Promise((resolve, reject) => {
         this.#queue.push({ data, resolve, reject });
         this.#dispatch();
@@ -76,6 +103,18 @@ else {
     }
 
     terminate() {
+      this.#closing = true;
+      const closingError = new Error('WorkerPool is terminating');
+
+      for (const { reject } of this.#queue.splice(0)) {
+        reject(closingError);
+      }
+      for (const { reject } of this.#pending.values()) {
+        reject(closingError);
+      }
+      this.#pending.clear();
+      this.#idle.clear();
+
       return Promise.all(this.#workers.map((w) => w.terminate()));
     }
   }

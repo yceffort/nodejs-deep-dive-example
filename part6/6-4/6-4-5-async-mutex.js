@@ -34,7 +34,7 @@ async function saveInventoryToDB(value) {
   );
 }
 
-// Mutex 없이 — 경쟁 조건 발생
+// Mutex 없이: 경쟁 조건 발생
 async function purchaseUnsafe(orderId) {
   const stock = await checkInventoryFromDB();
   if (stock <= 0) return false;
@@ -43,7 +43,7 @@ async function purchaseUnsafe(orderId) {
   return true;
 }
 
-// Mutex 사용 — 경쟁 조건 해결
+// Mutex 사용: 경쟁 조건 해결
 const mutex = new Mutex();
 
 async function purchaseSafe(orderId) {
@@ -51,7 +51,7 @@ async function purchaseSafe(orderId) {
   try {
     const stock = await checkInventoryFromDB();
     if (stock <= 0) {
-      console.log(`[safe] 주문 ${orderId} 거부 — 재고 부족`);
+      console.log(`[safe] 주문 ${orderId} 거부: 재고 부족`);
       return false;
     }
     await saveInventoryToDB(stock - 1);
@@ -66,10 +66,10 @@ console.log('=== Mutex 없이 ===');
 inventory = 1;
 const unsafeResults = await Promise.all([purchaseUnsafe('A'), purchaseUnsafe('B')]);
 console.log('결과:', unsafeResults, '\n');
-// [true, true] — 재고 1개인데 2건 성공
+// [true, true]: 재고 1개인데 2건 성공
 
 console.log('=== Mutex 사용 ===');
 inventory = 1;
 const safeResults = await Promise.all([purchaseSafe('A'), purchaseSafe('B')]);
 console.log('결과:', safeResults);
-// [true, false] — 첫 번째만 성공, 두 번째는 재고 부족
+// [true, false]: 첫 번째만 성공, 두 번째는 재고 부족

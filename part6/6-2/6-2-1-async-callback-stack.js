@@ -15,7 +15,7 @@ function processData(data) {
 }
 
 function readAndProcess() {
-  readFile('invalid.json', 'utf8', (err, data) => {
+  readFile(new URL('./invalid.json', import.meta.url), 'utf8', (err, data) => {
     if (err) throw err
     processData(data)
   })

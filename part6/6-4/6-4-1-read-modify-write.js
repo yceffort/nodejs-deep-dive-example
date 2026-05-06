@@ -22,7 +22,7 @@ async function purchase(orderId) {
   console.log(`[주문 ${orderId}] 재고 확인: ${stock}개`);
 
   if (stock <= 0) {
-    console.log(`[주문 ${orderId}] 재고 부족 — 주문 거부`);
+    console.log(`[주문 ${orderId}] 재고 부족: 주문 거부`);
     return false;
   }
 
@@ -35,5 +35,5 @@ async function purchase(orderId) {
 // 두 주문이 동시에 들어온다
 const results = await Promise.all([purchase('A'), purchase('B')]);
 
-console.log('\n결과:', results); // [true, true] — 재고 1개인데 2건 모두 성공
-console.log('최종 재고:', inventory); // 0 — 하나는 음수여야 정상이지만 덮어쓰기가 발생
+console.log('\n결과:', results); // [true, true]: 재고 1개인데 2건 모두 성공
+console.log('최종 재고:', inventory); // 0: 하나는 음수여야 정상이지만 덮어쓰기가 발생

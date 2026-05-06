@@ -43,7 +43,7 @@ async function callExternalAPI(id) {
   return `result-${id}`;
 }
 
-// 제한 없이 — 10개 요청이 동시에 실행된다
+// 제한 없이: 10개 요청이 동시에 실행된다
 console.log('=== 제한 없이 ===');
 activeRequests = 0;
 maxConcurrent = 0;

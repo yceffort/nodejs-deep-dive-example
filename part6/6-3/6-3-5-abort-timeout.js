@@ -1,5 +1,5 @@
 /**
- * 예제 6.23: AbortController를 이용한 프로세스 타임아웃
+ * 예제 6.3.12: AbortController를 이용한 프로세스 타임아웃
  *
  * AbortSignal로 장시간 실행 프로세스에 타임아웃을 설정한다.
  * 1초 후 자동으로 프로세스를 종료한다.
@@ -8,7 +8,7 @@
  */
 import { spawn } from 'node:child_process'
 
-// 1초 타임아웃 — AbortSignal.timeout()으로도 가능
+// 1초 타임아웃: AbortSignal.timeout()으로도 가능
 const controller = new AbortController()
 setTimeout(() => controller.abort(), 1000)
 
@@ -20,7 +20,7 @@ child.on('error', (err) => {
 })
 
 child.on('close', (code, signal) => {
-  console.log(`종료 — code: ${code}, signal: ${signal}`)
+  console.log(`종료: code: ${code}, signal: ${signal}`)
 })
 
 console.log('1초 후 프로세스를 종료합니다...')

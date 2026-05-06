@@ -23,12 +23,13 @@ if (isMainThread) {
 
   // postMessage 호출 직후 buffer는 detach된다.
   console.log(`전송 후: byteLength=${buffer.byteLength}`);
-  // → 전송 후: byteLength=0  (메모리 접근 불가)
+  // → 전송 후: byteLength=0
 
   worker.on('message', ({ buffer: returned }) => {
     const returnedView = new Uint8Array(returned);
     console.log(`워커가 수정한 값: ${returnedView[0]}`);
     // → 워커가 수정한 값: 100
+    worker.terminate();
   });
 } else {
   parentPort.on('message', ({ buffer }) => {

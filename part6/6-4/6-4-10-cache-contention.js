@@ -16,7 +16,7 @@ if (isMainThread) {
   async function benchmark(mode) {
     // 모든 워커가 같은 인덱스를 사용하는 경우 (contended)
     // 워커별 다른 인덱스를 사용하는 경우 (uncontended)
-    // 충분한 공간을 확보한다 — 워커 수 × 캐시 라인 크기
+    // 충분한 공간을 확보한다: 워커 수 x 캐시 라인 크기
     const bufferSize = WORKERS * CACHE_LINE_INTS * 4;
     const shared = new SharedArrayBuffer(bufferSize);
     const view = new Int32Array(shared);

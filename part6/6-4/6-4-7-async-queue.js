@@ -43,7 +43,7 @@ async function writeLog(message) {
   console.log(`  기록: ${message}`);
 }
 
-// 큐 없이 — 순서가 보장되지 않는다
+// 큐 없이: 순서가 보장되지 않는다
 console.log('=== 큐 없이 ===');
 await Promise.all([
   writeLog('1번 로그'),
@@ -54,7 +54,7 @@ await Promise.all([
 ]);
 console.log('기록 순서:', log.join(' → '), '\n');
 
-// 큐 사용 — 순서가 보장된다
+// 큐 사용: 순서가 보장된다
 log.length = 0;
 const queue = new AsyncQueue();
 

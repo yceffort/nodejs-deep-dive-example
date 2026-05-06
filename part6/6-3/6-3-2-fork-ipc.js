@@ -1,5 +1,5 @@
 /**
- * 예제 6.16: fork()의 IPC 통신
+ * 예제 6.3.5: fork()의 IPC 통신
  *
  * fork()는 새로운 Node.js 프로세스를 생성하고 자동으로 IPC 채널을 연다.
  * parent.send()와 child.on('message')로 양방향 메시지를 주고받을 수 있다.

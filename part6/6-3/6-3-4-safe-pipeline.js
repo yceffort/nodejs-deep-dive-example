@@ -1,5 +1,5 @@
 /**
- * 예제 6.21: stream.pipeline()을 활용한 안전한 파이프라인
+ * 예제 6.3.10: stream.pipeline()을 활용한 안전한 파이프라인
  *
  * .pipe()와 달리 pipeline()은 에러 전파와 스트림 정리를 자동으로 처리한다.
  * head가 필요한 만큼만 읽고 종료하면, pipeline()이 에러를 잡아

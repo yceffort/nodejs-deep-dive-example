@@ -31,6 +31,7 @@ if (isMainThread) {
     console.log(`[워커] instanceof Point: ${isPoint}`);  // false
     console.log(`[워커] distance 존재: ${hasDistance}`); // false
     // 클래스 정보 없이 { x: 3, y: 4 }인 일반 객체로만 전달된다.
+    worker.terminate();
   });
 } else {
   parentPort.on('message', (received) => {

@@ -1,5 +1,5 @@
 /**
- * 예제 6.20: spawn()으로 유닉스 파이프라인 구현
+ * 예제 6.3.9: spawn()으로 유닉스 파이프라인 구현
  *
  * 셸의 git log --format='%ae' | sort | uniq -c | sort -rn 과
  * 동일한 파이프라인을 spawn() 체이닝으로 구성한다.

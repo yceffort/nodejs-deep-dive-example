@@ -19,7 +19,7 @@ function getCurrentRequestId() {
   return requestContext.getStore()?.requestId
 }
 
-// 비즈니스 로직 — user를 매개변수로 받지 않는다
+// 비즈니스 로직: user를 매개변수로 받지 않는다
 async function getOrder(orderId) {
   const user = getCurrentUser()
   console.log(`[${getCurrentRequestId()}] ${user.name}의 주문 ${orderId} 조회`)

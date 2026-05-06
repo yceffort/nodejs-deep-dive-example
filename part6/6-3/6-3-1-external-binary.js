@@ -1,5 +1,5 @@
 /**
- * 예제 6.12: child_process로 외부 바이너리(git) 실행
+ * 예제 6.3.1: child_process로 외부 바이너리(git) 실행
  *
  * Worker Threads로는 불가능한 외부 바이너리 실행을 child_process로 처리하는 예시.
  * execFile은 셸을 거치지 않고 git 바이너리를 직접 실행한다.
