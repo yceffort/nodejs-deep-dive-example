@@ -13,7 +13,7 @@ const hostFunction = vm.runInContext(
   'data.constructor.constructor',
   context
 );
-console.log(hostFunction === Function); // true — 호스트의 Function!
+console.log(hostFunction === Function); // true: 호스트의 Function!
 
 // 전체 탈출 과정 시연
 const escaped = vm.runInContext(`
