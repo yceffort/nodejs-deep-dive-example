@@ -133,7 +133,7 @@ node --trace-opt --trace-deopt examples/part1/1-1/1-1-12-lazy-deopt.js
 IC(Inline Cache)의 상태 변화를 추적한다.
 
 ```bash
-node --trace-ic examples/part1/1-1/1-1-18-ic-invalidation.js
+node --log-ic examples/part1/1-1/1-1-18-ic-invalidation.js
 ```
 
 **V8 네이티브 문법 사용**
