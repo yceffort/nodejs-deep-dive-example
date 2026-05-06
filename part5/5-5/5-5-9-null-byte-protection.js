@@ -6,12 +6,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// 1) null byte가 포함된 경로 — Node.js가 차단한다
+// 1) null byte가 포함된 경로: Node.js가 차단한다
 const maliciousPath = '/etc/passwd\0.png';
 
 console.log('[null byte injection 시도]');
 console.log('JavaScript가 보는 확장자:', path.extname(maliciousPath));
-// .png — JavaScript는 null byte를 무시하고 전체 문자열을 본다
+// .png: JavaScript는 null byte를 무시하고 전체 문자열을 본다
 
 try {
   fs.readFileSync(maliciousPath);

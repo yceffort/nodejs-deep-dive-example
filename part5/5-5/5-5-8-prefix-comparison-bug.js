@@ -38,6 +38,6 @@ console.log('  안전:', safeCheck('/app/public/images/logo.png'));
 // /app/public 과 /app/public-secret 은 접두사가 같다
 console.log('\n[접두사 겹침 공격]');
 console.log('  취약:', vulnerableCheck('/app/public-secret/credentials.json'));
-// 허용 — /app/public 으로 시작하므로 통과
+// 허용: /app/public 으로 시작하므로 통과
 console.log('  안전:', safeCheck('/app/public-secret/credentials.json'));
-// 차단 — /app/public/ 로 시작하지 않으므로 차단
+// 차단: /app/public/ 로 시작하지 않으므로 차단

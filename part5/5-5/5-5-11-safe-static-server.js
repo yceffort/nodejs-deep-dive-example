@@ -12,7 +12,14 @@ import path from 'node:path';
 const PUBLIC_DIR = path.resolve(import.meta.dirname, 'public');
 
 function safePath(baseDir, reqUrl) {
-  const decoded = decodeURIComponent(reqUrl);
+  let decoded;
+  try {
+    decoded = decodeURIComponent(reqUrl);
+  } catch {
+    return null;
+  }
+  if (decoded.includes('\0') || decoded.includes('\\')) return null;
+
   const joined = path.join(baseDir, decoded);
   const resolved = path.resolve(joined);
   const base = path.resolve(baseDir) + path.sep;
@@ -25,7 +32,13 @@ function safePath(baseDir, reqUrl) {
 
 const server = http.createServer((req, res) => {
   // URL에서 쿼리스트링과 해시를 제거하고 pathname만 추출
-  const pathname = new URL(req.url, 'http://localhost').pathname;
+  let pathname;
+  try {
+    pathname = new URL(req.url, 'http://localhost').pathname;
+  } catch {
+    res.writeHead(400);
+    return res.end('Bad Request');
+  }
 
   const filePath = safePath(PUBLIC_DIR, pathname);
   if (filePath === null) {

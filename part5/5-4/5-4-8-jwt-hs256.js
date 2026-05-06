@@ -25,6 +25,15 @@ function verifyJwt(token, secret) {
   const parts = token.split('.');
   if (parts.length !== 3) return null;
   const [header, body, signature] = parts;
+
+  let headerJson;
+  try {
+    headerJson = JSON.parse(Buffer.from(header, 'base64url').toString());
+  } catch {
+    return null;
+  }
+  if (headerJson.alg !== 'HS256' || headerJson.typ !== 'JWT') return null;
+
   const signingInput = header + '.' + body;
   const expected = base64url(
     crypto.createHmac('sha256', secret).update(signingInput).digest()
@@ -33,11 +42,15 @@ function verifyJwt(token, secret) {
   const expBuf = Buffer.from(expected, 'base64url');
   if (sigBuf.length !== expBuf.length) return null;
   if (!crypto.timingSafeEqual(sigBuf, expBuf)) return null;
-  return JSON.parse(Buffer.from(body, 'base64url').toString());
+  try {
+    return JSON.parse(Buffer.from(body, 'base64url').toString());
+  } catch {
+    return null;
+  }
 }
 
 // 서명 생성
-const secret = crypto.randomBytes(32).toString('hex');
+const secret = crypto.randomBytes(32);
 const token = signJwt(
   { sub: '1234567890', name: 'John Doe', iat: 1516239022 },
   secret,

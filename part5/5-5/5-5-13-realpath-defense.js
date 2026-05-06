@@ -9,12 +9,19 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 async function safePathWithSymlinkCheck(baseDir, reqUrl) {
-  const decoded = decodeURIComponent(reqUrl);
+  let decoded;
+  try {
+    decoded = decodeURIComponent(reqUrl);
+  } catch {
+    return null;
+  }
+  if (decoded.includes('\0') || decoded.includes('\\')) return null;
+
   const joined = path.join(baseDir, decoded);
   const resolved = path.resolve(joined);
   const base = path.resolve(baseDir) + path.sep;
 
-  // 1차 검증: 문자열 수준 — 명백한 경로 순회를 빠르게 차단
+  // 1차 검증: 문자열 수준: 명백한 경로 순회를 빠르게 차단
   if (!resolved.startsWith(base) && resolved !== path.resolve(baseDir)) {
     return null;
   }

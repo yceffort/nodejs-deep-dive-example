@@ -31,7 +31,7 @@ console.log(render({ name: 'Alice' })); // "Hello, Alice!"
 Object.prototype.outputFunctionName = 'x;return process.version//';
 
 const malicious = compileTemplate('Hello!');
-console.log(malicious({})); // v24.13.0 등 — 임의 코드 실행 성공
+console.log(malicious({})); // v24.13.0 등: 임의 코드 실행 성공
 
 // 정리
 delete Object.prototype.outputFunctionName;

@@ -8,9 +8,9 @@ import path from 'node:path';
 // 1) 백슬래시 처리의 차이
 console.log('[백슬래시 처리]');
 console.log('posix:', path.posix.join('/app/public', '..\\..\\etc\\passwd'));
-// /app/public/..\..\etc\passwd — 백슬래시는 파일명의 일부
+// /app/public/..\..\etc\passwd: 백슬래시는 파일명의 일부
 console.log('win32:', path.win32.join('/app/public', '..\\..\\etc\\passwd'));
-// \etc\passwd — 백슬래시를 경로 구분자로 인식하여 순회 성립
+// \etc\passwd: 백슬래시를 경로 구분자로 인식하여 순회 성립
 
 // 2) Windows에서는 /도 경로 구분자
 console.log('\n[Windows에서 슬래시]');

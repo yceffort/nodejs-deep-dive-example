@@ -32,9 +32,9 @@ console.log(config);
 // __proto__ 공격 시도: 필터링되어 무시된다
 const malicious = JSON.parse('{"__proto__": {"isAdmin": true}}');
 safeMerge({}, malicious);
-console.log({}.isAdmin); // undefined — 오염되지 않았다
+console.log({}.isAdmin); // undefined: 오염되지 않았다
 
 // constructor.prototype 공격 시도: 역시 필터링된다
 const malicious2 = JSON.parse('{"constructor": {"prototype": {"role": "admin"}}}');
 safeMerge({}, malicious2);
-console.log({}.role); // undefined — 오염되지 않았다
+console.log({}.role); // undefined: 오염되지 않았다

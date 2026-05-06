@@ -19,4 +19,4 @@ console.log(path.join(BASE, '/../../../etc/passwd'));
 console.log(path.join(BASE, '/images/../../../etc/passwd'));
 // /etc/passwd
 
-// 에러도 경고도 없다 — join은 경로를 결합하고 정규화할 뿐이다
+// 에러도 경고도 없다: join은 경로를 결합하고 정규화할 뿐이다

@@ -24,4 +24,4 @@ try {
 // 일반 객체의 속성 추가는 영향을 받지 않는다
 const obj = {};
 obj.name = 'test';
-console.log('일반 객체 속성:', obj.name); // "test" — 정상 동작
+console.log('일반 객체 속성:', obj.name); // "test": 정상 동작

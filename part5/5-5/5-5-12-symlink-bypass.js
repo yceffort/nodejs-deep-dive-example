@@ -22,10 +22,10 @@ function safePath(baseDir, reqUrl) {
   return resolved;
 }
 
-// 심볼릭 링크 경로 — safePath 검증을 통과한다
+// 심볼릭 링크 경로: safePath 검증을 통과한다
 const result = safePath(PUBLIC_DIR, '/uploads/innocent.txt');
 console.log(result);
-// /app/public/uploads/innocent.txt — 기준 디렉토리 안이므로 허용
+// /app/public/uploads/innocent.txt: 기준 디렉토리 안이므로 허용
 
 // 그러나 실제로 fs.readFile이 읽는 파일은 /etc/passwd다
 // (ln -s /etc/passwd /app/public/uploads/innocent.txt 가 설정된 경우)

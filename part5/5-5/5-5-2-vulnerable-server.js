@@ -4,7 +4,7 @@
  * 실행: node examples/part5/5-5/5-5-2-vulnerable-server.js
  * 테스트: curl http://localhost:3000/../../../etc/passwd
  *
- * ⚠️ 이 코드는 취약점 시연용이며 프로덕션에서 절대 사용하지 말 것
+ * 주의: 이 코드는 취약점 시연용이며 프로덕션에서 사용하지 말 것
  */
 import http from 'node:http';
 import fs from 'node:fs';

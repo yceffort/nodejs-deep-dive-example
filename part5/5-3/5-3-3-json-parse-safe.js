@@ -10,7 +10,7 @@ const parsed = JSON.parse('{"__proto__": {"isAdmin": true}}');
 console.log(Object.hasOwn(parsed, '__proto__')); // true
 
 const desc = Object.getOwnPropertyDescriptor(parsed, '__proto__');
-console.log('value' in desc); // true — 접근자가 아닌 데이터 속성이다
+console.log('value' in desc); // true: 접근자가 아닌 데이터 속성이다
 
 // 프로토타입은 오염되지 않았다
 console.log({}.isAdmin); // undefined

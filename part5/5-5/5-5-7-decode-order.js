@@ -14,7 +14,7 @@ const wrong1 = path.join(BASE, reqUrl);
 console.log('[정규화→디코딩]');
 console.log('  join 결과:', wrong1);
 console.log('  디코딩 후:', decodeURIComponent(wrong1));
-// /app/public/images/../../../etc/passwd — 순회 경로가 살아 있다
+// /app/public/images/../../../etc/passwd: 순회 경로가 살아 있다
 
 // 잘못된 순서 2: 디코딩 → 정규화 (검증 없이)
 const decoded = decodeURIComponent(reqUrl);
@@ -22,7 +22,7 @@ const wrong2 = path.join(BASE, decoded);
 console.log('\n[디코딩→정규화 (검증 없이)]');
 console.log('  디코딩:', decoded);
 console.log('  join 결과:', wrong2);
-// /etc/passwd — 기준 디렉토리를 벗어났다
+// /etc/passwd: 기준 디렉토리를 벗어났다
 
 // 올바른 순서: 디코딩 → 정규화 → 검증
 const correct = decodeURIComponent(reqUrl);
@@ -31,4 +31,4 @@ const isWithinBase = resolved.startsWith(BASE + path.sep) || resolved === BASE;
 console.log('\n[디코딩→정규화→검증]');
 console.log('  최종 경로:', resolved);
 console.log('  기준 디렉토리 내부:', isWithinBase);
-// false — 접근 차단
+// false: 접근 차단

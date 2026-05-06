@@ -6,6 +6,8 @@
 import crypto from 'node:crypto';
 
 function verifyGitHubWebhook(payload, signatureHeader, secret) {
+  if (typeof signatureHeader !== 'string') return false;
+
   const expected = Buffer.from(
     'sha256=' + crypto.createHmac('sha256', secret)
       .update(payload).digest('hex')

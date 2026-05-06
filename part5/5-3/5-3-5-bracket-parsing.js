@@ -31,7 +31,7 @@ console.log(parseBrackets('user[name]=alice&user[age]=30'));
 
 // 공격 페이로드: __proto__[isAdmin]=true
 parseBrackets('__proto__[isAdmin]=true');
-console.log({}.isAdmin); // "true" — 파싱 과정에서 이미 오염 발생
+console.log({}.isAdmin); // "true": 파싱 과정에서 이미 오염 발생
 
 // 정리
 delete Object.prototype.isAdmin;

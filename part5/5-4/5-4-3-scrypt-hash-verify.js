@@ -17,9 +17,16 @@ async function hashPassword(password) {
 }
 
 async function verifyPassword(password, stored) {
+  if (typeof stored !== 'string') return false;
   const [saltHex, keyHex] = stored.split(':');
+  if (!saltHex || !keyHex) return false;
+
   const salt = Buffer.from(saltHex, 'hex');
   const storedKey = Buffer.from(keyHex, 'hex');
+  if (salt.length !== SALT_LENGTH || storedKey.length !== KEY_LENGTH) {
+    return false;
+  }
+
   const derivedKey = await scrypt(password, salt, KEY_LENGTH);
   return crypto.timingSafeEqual(derivedKey, storedKey);
 }
