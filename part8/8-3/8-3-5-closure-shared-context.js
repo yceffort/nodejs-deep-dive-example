@@ -46,7 +46,7 @@ for (let i = 0; i < 10; i++) {
 gc()
 const after = process.memoryUsage().heapUsed
 console.log(`heapUsed delta: +${Math.round((after - before) / 1024 / 1024)}MB`)
-console.log(`(기대: ~80MB — hugeArray 10개가 모두 유지됨)\n`)
+console.log(`(기대: ~80MB, hugeArray 10개가 모두 유지됨)\n`)
 
 closures.length = 0
 gc()
@@ -60,4 +60,4 @@ for (let i = 0; i < 10; i++) {
 gc()
 const after2 = process.memoryUsage().heapUsed
 console.log(`heapUsed delta: +${Math.round((after2 - before2) / 1024 / 1024)}MB`)
-console.log('(기대: ~0MB — hugeArray 참조가 null로 끊어짐)')
+console.log('(기대: ~0MB, hugeArray 참조가 null로 끊어짐)')

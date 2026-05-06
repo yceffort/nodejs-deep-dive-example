@@ -1,9 +1,9 @@
 /**
  * 메모리 누수가 OOM으로 이어지는 과정을 관찰한다.
  *
- * 실행: node --max-old-space-size=100 --heapsnapshot-near-heap-limit=2 examples/part8/8-3/8-3-3-oom-progression.js
+ * 실행: node --max-old-space-size=50 --heapsnapshot-near-heap-limit=2 examples/part8/8-3/8-3-3-oom-progression.js
  *
- * --max-old-space-size=100: Old Generation 최대 크기를 100MB로 제한한다.
+ * --max-old-space-size=50: Old Generation 최대 크기를 50MB로 제한한다.
  * --heapsnapshot-near-heap-limit=2: OOM 직전에 Heap Snapshot을 최대 2개 자동 저장한다.
  *
  * GC thrashing이 시작되면 V8은 힙 한도에 도달하기 전에

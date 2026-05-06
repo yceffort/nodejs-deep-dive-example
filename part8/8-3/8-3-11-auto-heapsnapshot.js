@@ -29,7 +29,7 @@ function captureHeapSnapshot(heapMB) {
   lastCaptureTime = now
 
   console.log(
-    `[heap-monitor] heapUsed ${heapMB.toFixed(0)}MB — 스냅샷 수집 시작`,
+    `[heap-monitor] heapUsed ${heapMB.toFixed(0)}MB: 스냅샷 수집 시작`,
   )
 
   try {

@@ -48,13 +48,13 @@ function diagnose() {
 
 setInterval(diagnose, 2000)
 
-// 시나리오 1: 3초 시점 — 단발성 200ms 동기 블로킹
+// 시나리오 1: 3초 시점, 단발성 200ms 동기 블로킹
 setTimeout(() => {
   const end = Date.now() + 200
   while (Date.now() < end) {}
 }, 3000)
 
-// 시나리오 2: 6초~8초 — 짧지만 빈번한 작업 (4ms 작업을 5ms 간격으로)
+// 시나리오 2: 6초~8초, 짧지만 빈번한 작업 (4ms 작업을 5ms 간격으로)
 let ticker
 setTimeout(() => {
   ticker = setInterval(() => {
@@ -65,7 +65,7 @@ setTimeout(() => {
 
 setTimeout(() => clearInterval(ticker), 8000)
 
-// 시나리오 3: 10초~12초 — 지속적 동기 블로킹 (300ms 블로킹을 400ms 간격으로)
+// 시나리오 3: 10초~12초, 지속적 동기 블로킹 (300ms 블로킹을 400ms 간격으로)
 let heavyBlocker
 setTimeout(() => {
   heavyBlocker = setInterval(() => {

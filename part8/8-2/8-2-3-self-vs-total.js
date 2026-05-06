@@ -1,10 +1,10 @@
 /**
- * 예제 8.2.3 — Self Time과 Total Time의 차이
+ * 예제 8.2.3: Self Time과 Total Time의 차이
  *
  * heavy()는 높은 Self Time을 가지고,
  * wrapper()는 Self Time ≈ 0이지만 Total Time은 heavy()와 동일하다.
  *
- * 실행: node --cpu-prof 8-2-3-self-vs-total.js
+ * 실행: node --cpu-prof examples/part8/8-2/8-2-3-self-vs-total.js
  */
 
 function heavy() {

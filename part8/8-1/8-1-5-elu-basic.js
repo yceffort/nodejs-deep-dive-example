@@ -8,7 +8,7 @@
 
 import { performance } from 'node:perf_hooks'
 
-// 2초 대기 후 ELU 확인 — 유휴 상태
+// 2초 대기 후 ELU 확인: 유휴 상태
 setTimeout(() => {
   const elu = performance.eventLoopUtilization()
   console.log('--- 2초 유휴 후 ---')

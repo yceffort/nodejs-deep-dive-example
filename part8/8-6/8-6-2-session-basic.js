@@ -11,10 +11,10 @@ const { result } = await session.post('Runtime.evaluate', {
   expression: '1 + 2',
   returnByValue: true,
 })
-console.log('결과:', result.result.value) // 결과: 3
+console.log('결과:', result.value) // 결과: 3
 
 // 알림(notification) 수신
-session.on('Debugger.scriptParsed', (params) => {
+session.on('Debugger.scriptParsed', ({ params }) => {
   console.log('스크립트 파싱:', params.url)
 })
 await session.post('Debugger.enable')

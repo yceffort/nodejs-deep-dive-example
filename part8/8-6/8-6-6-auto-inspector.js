@@ -8,12 +8,12 @@ histogram.enable()
 const LATENCY_THRESHOLD_MS = 500
 
 setInterval(() => {
-  const p99 = histogram.percentile(99) / 1e6 // 나노초 → 밀리초
+  const p99 = histogram.percentile(99) / 1e6 // 나노초를 밀리초로 변환
 
   if (p99 > LATENCY_THRESHOLD_MS && !inspector.url()) {
     inspector.open(9230, '127.0.0.1', false)
     console.error(
-      `[ALERT] 이벤트 루프 p99=${p99.toFixed(0)}ms — Inspector 활성화: ${inspector.url()}`
+      `[ALERT] 이벤트 루프 p99=${p99.toFixed(0)}ms: Inspector 활성화: ${inspector.url()}`
     )
     // 운영 팀에 알림 (예: Slack, PagerDuty)
   }

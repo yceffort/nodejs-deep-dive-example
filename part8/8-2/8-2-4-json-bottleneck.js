@@ -1,10 +1,10 @@
 /**
- * 예제 8.2.4 — JSON 직렬화 병목 시나리오
+ * 예제 8.2.4: JSON 직렬화 병목 시나리오
  *
  * 50,000개의 히스토리 항목을 매 요청마다 JSON.stringify()로 직렬화하는 HTTP 서버.
  * --cpu-prof로 프로파일링하면 JSON.stringify가 병목으로 드러난다.
  *
- * 실행: node --cpu-prof --cpu-prof-dir=./profiles 8-2-4-json-bottleneck.js
+ * 실행: node --cpu-prof --cpu-prof-dir=./profiles examples/part8/8-2/8-2-4-json-bottleneck.js
  */
 
 import { createServer } from 'node:http'

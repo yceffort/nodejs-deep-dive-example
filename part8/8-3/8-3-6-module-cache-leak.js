@@ -73,7 +73,7 @@ for (let i = 0; i < 100_000; i++) {
 }
 console.log(`cleanStore.size (정리 전): ${cleanStore.size}`)
 
-// 만료 대기 후 정리 실행 (데모용 — 실제로는 setInterval이 처리)
+// 만료 대기 후 정리 실행 (데모용, 실제로는 setInterval이 처리)
 await new Promise((r) => setTimeout(r, 10))
 const now = Date.now()
 for (const [ip, entry] of cleanStore) {

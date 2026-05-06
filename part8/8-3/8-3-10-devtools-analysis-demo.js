@@ -38,7 +38,7 @@ const snap2 = v8.writeHeapSnapshot()
 console.log(`Snapshot 2 (after leak): ${snap2}`)
 
 console.log('\n--- Chrome DevTools에서 분석하기 ---')
-console.log('1. Chrome 브라우저에서 F12 → Memory 탭')
+console.log('1. Chrome 브라우저에서 F12, Memory 탭')
 console.log('2. "Load" 버튼으로 두 .heapsnapshot 파일을 차례로 로드')
 console.log('3. Snapshot 2를 선택하고 뷰를 "Comparison"으로 변경')
 console.log('4. Snapshot 1 대비 #Delta가 양수인 Constructor를 찾기')

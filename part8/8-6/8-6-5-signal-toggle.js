@@ -17,7 +17,7 @@ process.on('SIGUSR2', () => {
   }
 })
 
-console.log('PID:', process.pid, '— SIGUSR2로 Inspector를 토글할 수 있습니다')
+console.log('PID:', process.pid, ': SIGUSR2로 Inspector를 토글할 수 있습니다')
 
 // 프로세스가 종료되지 않도록 유지
 setInterval(() => {}, 60_000)
