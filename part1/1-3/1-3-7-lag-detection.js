@@ -15,7 +15,7 @@ setInterval(() => {
   const lag = now - lastCheck - 1000 // 1초마다 체크
 
   if (lag > LAG_THRESHOLD) {
-    console.warn(`⚠️ 이벤트 루프 지연 감지: ${lag}ms`)
+    console.warn(`주의: 이벤트 루프 지연 감지: ${lag}ms`)
   }
 
   lastCheck = now
