@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.15 외부 API enrichment
- * 실행: node examples/part3/3-3/3-3-15-for-await-api-enrichment.js
+ * 예제 3.3.12 외부 API enrichment
+ * 실행: node examples/part3/3-3/3-3-12-for-await-api-enrichment.js
  */
 
 import { Readable, Writable } from 'node:stream';

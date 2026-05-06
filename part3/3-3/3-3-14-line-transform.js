@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.17 줄 단위 Transform
- * 실행: node examples/part3/3-3/3-3-17-line-transform.js
+ * 예제 3.3.14 줄 단위 Transform
+ * 실행: node examples/part3/3-3/3-3-14-line-transform.js
  */
 
 import { Transform } from 'node:stream';

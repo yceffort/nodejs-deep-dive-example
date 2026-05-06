@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.6 배압을 존중하는 올바른 쓰기 패턴
- * 실행: node examples/part3/3-3/3-3-6-write-backpressure-pattern.js
+ * 예제 3.3.4 배압을 존중하는 올바른 쓰기 패턴
+ * 실행: node examples/part3/3-3/3-3-4-write-backpressure-pattern.js
  */
 
 import { Writable } from 'node:stream';

@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.7 배압 무시 vs 존중 버퍼 측정
- * 실행: node examples/part3/3-3/3-3-7-backpressure-memory-experiment.js
+ * 예제 3.3.5 배압 무시 vs 존중 버퍼 측정
+ * 실행: node examples/part3/3-3/3-3-5-backpressure-memory-experiment.js
  */
 
 import { Writable } from 'node:stream';

@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.26 로그 수집 V1(문제 있는 구현)
- * 실행: node examples/part3/3-3/3-3-26-log-collection-v1.js
+ * 예제 3.3.21 로그 수집 V1(문제 있는 구현)
+ * 실행: node examples/part3/3-3/3-3-21-log-collection-v1.js
  */
 
 import { createReadStream, createWriteStream } from 'node:fs';

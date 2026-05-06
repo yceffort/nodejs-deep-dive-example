@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.3 highWaterMark 배압 발생 시점
- * 실행: node examples/part3/3-3/3-3-3-highwatermark-backpressure.js
+ * 예제 3.3.1 highWaterMark 배압 발생 시점
+ * 실행: node examples/part3/3-3/3-3-1-highwatermark-backpressure.js
  */
 
 import { Writable } from 'node:stream';
@@ -21,5 +21,5 @@ for (let i = 0; i < 5; i++) {
 
 // 출력 예시:
 // Write 0: continue
-// Write 1: backpressure!  <- 16KB 도달, highWaterMark 초과
+// Write 1: backpressure!  <- 16KB 도달 (highWaterMark 이상)
 // Write 2: backpressure!

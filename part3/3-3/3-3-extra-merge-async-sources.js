@@ -1,6 +1,6 @@
 /**
  * 예제 3.3.19 비동기 소스 병합
- * 실행: node examples/part3/3-3/3-3-19-merge-async-sources.js
+ * 실행: node examples/part3/3-3/3-3-extra-merge-async-sources.js
  */
 
 import { Readable, PassThrough } from 'node:stream';

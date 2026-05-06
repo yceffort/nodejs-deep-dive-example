@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.24 스트림 버퍼 모니터링
- * 실행: node examples/part3/3-3/3-3-24-monitor-stream.js
+ * 예제 3.3.19 스트림 버퍼 모니터링
+ * 실행: node examples/part3/3-3/3-3-19-monitor-stream.js
  */
 
 import { Transform } from 'node:stream';

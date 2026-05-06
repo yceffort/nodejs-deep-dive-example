@@ -1,6 +1,6 @@
 /**
  * 예제 3.3.2 flowing/paused 모드 차이
- * 실행: node examples/part3/3-3/3-3-2-flowing-paused-modes.js
+ * 실행: node examples/part3/3-3/3-3-extra-flowing-paused-modes.js
  */
 
 import { Readable } from 'node:stream';

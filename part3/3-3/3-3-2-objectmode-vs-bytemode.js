@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.4 objectMode vs 바이트 모드
- * 실행: node examples/part3/3-3/3-3-4-objectmode-vs-bytemode.js
+ * 예제 3.3.2 objectMode vs 바이트 모드
+ * 실행: node examples/part3/3-3/3-3-2-objectmode-vs-bytemode.js
  */
 
 import { Writable } from 'node:stream';

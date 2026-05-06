@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.12 배압 전파 모니터링
- * 실행: node examples/part3/3-3/3-3-12-backpressure-propagation.js
+ * 예제 3.3.10 배압 전파 모니터링
+ * 실행: node examples/part3/3-3/3-3-10-backpressure-propagation.js
  */
 
 import { Readable, Transform, Writable } from 'node:stream';

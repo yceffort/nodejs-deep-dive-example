@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.25 스트림 메트릭 수집
- * 실행: node examples/part3/3-3/3-3-25-stream-metrics.js
+ * 예제 3.3.20 스트림 메트릭 수집
+ * 실행: node examples/part3/3-3/3-3-20-stream-metrics.js
  */
 
 import { EventEmitter } from 'node:events';

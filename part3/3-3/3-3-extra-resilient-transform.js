@@ -1,6 +1,6 @@
 /**
  * 예제 3.3.20 재시도 가능한 Transform
- * 실행: node examples/part3/3-3/3-3-20-resilient-transform.js
+ * 실행: node examples/part3/3-3/3-3-extra-resilient-transform.js
  */
 
 import { Readable, Transform } from 'node:stream';

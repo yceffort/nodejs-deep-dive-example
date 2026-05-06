@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.23 동시 스트림 메모리 계산
- * 실행: node examples/part3/3-3/3-3-23-concurrent-streams-memory.js
+ * 예제 3.3.18 동시 스트림 메모리 계산
+ * 실행: node examples/part3/3-3/3-3-18-concurrent-streams-memory.js
  */
 
 import { createReadStream, writeFileSync, unlinkSync } from 'node:fs';

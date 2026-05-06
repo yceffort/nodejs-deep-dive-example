@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.22 파일 크기 기반 highWaterMark
- * 실행: node examples/part3/3-3/3-3-22-optimal-highwatermark.js
+ * 예제 3.3.17 파일 크기 기반 highWaterMark
+ * 실행: node examples/part3/3-3/3-3-17-optimal-highwatermark.js
  */
 
 import { createReadStream, writeFileSync, unlinkSync } from 'node:fs';

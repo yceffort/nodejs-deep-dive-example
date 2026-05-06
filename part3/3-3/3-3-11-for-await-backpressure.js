@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.14 for await...of 배압 존중
- * 실행: node examples/part3/3-3/3-3-14-for-await-backpressure.js
+ * 예제 3.3.11 for await...of 배압 존중
+ * 실행: node examples/part3/3-3/3-3-11-for-await-backpressure.js
  */
 
 import { createReadStream, createWriteStream, writeFileSync, unlinkSync } from 'node:fs';

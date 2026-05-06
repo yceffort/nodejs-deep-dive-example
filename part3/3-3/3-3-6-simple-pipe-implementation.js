@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.8 pipe() 내부 동작 재현
- * 실행: node examples/part3/3-3/3-3-8-simple-pipe-implementation.js
+ * 예제 3.3.6 pipe() 내부 동작 재현
+ * 실행: node examples/part3/3-3/3-3-6-simple-pipe-implementation.js
  */
 
 import { Readable, Writable } from 'node:stream';

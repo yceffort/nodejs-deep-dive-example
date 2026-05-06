@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.18 비동기 제너레이터 스트림화
- * 실행: node examples/part3/3-3/3-3-18-promise-stream-db.js
+ * 예제 3.3.15 비동기 제너레이터 스트림화
+ * 실행: node examples/part3/3-3/3-3-15-promise-stream-db.js
  */
 
 import { Readable, Writable, Transform } from 'node:stream';

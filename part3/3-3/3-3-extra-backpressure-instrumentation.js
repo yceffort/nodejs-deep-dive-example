@@ -1,6 +1,6 @@
 /**
  * 예제 3.3.13 배압 이벤트 계측
- * 실행: node examples/part3/3-3/3-3-13-backpressure-instrumentation.js
+ * 실행: node examples/part3/3-3/3-3-extra-backpressure-instrumentation.js
  */
 
 import { pipeline } from 'node:stream/promises';

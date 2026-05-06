@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.10 pipe() vs pipeline() 에러 처리 비교
- * 실행: node examples/part3/3-3/3-3-10-pipe-vs-pipeline-error.js
+ * 예제 3.3.8 pipe() vs pipeline() 에러 처리 비교
+ * 실행: node examples/part3/3-3/3-3-8-pipe-vs-pipeline-error.js
  */
 
 import { pipeline } from 'node:stream';

@@ -1,6 +1,6 @@
 /**
  * 예제 3.3.1 Node.js에서의 `Readable` `Writable` `Transform` 예시
- * 실행: node examples/part3/3-3/3-3-1-stream-types.js
+ * 실행: node examples/part3/3-3/3-3-extra-stream-types.js
  */
 
 import { Readable, Writable, Transform } from 'node:stream';

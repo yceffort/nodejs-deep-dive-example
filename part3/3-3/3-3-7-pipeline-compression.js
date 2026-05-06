@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.9 pipeline()으로 파일 압축
- * 실행: node examples/part3/3-3/3-3-9-pipeline-compression.js
+ * 예제 3.3.7 pipeline()으로 파일 압축
+ * 실행: node examples/part3/3-3/3-3-7-pipeline-compression.js
  */
 
 import { pipeline } from 'node:stream/promises';

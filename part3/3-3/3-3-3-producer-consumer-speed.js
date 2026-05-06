@@ -1,6 +1,6 @@
 /**
- * 예제 3.3.5 생산자-소비자 속도 불균형
- * 실행: node examples/part3/3-3/3-3-5-producer-consumer-speed.js
+ * 예제 3.3.3 생산자-소비자 속도 불균형
+ * 실행: node examples/part3/3-3/3-3-3-producer-consumer-speed.js
  */
 
 import { createReadStream, createWriteStream, writeFileSync, unlinkSync } from 'node:fs';
