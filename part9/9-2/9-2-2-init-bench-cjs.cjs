@@ -1,5 +1,5 @@
 /**
- * 9.2.2.2 검증용 — CommonJS require 기반 Cold Start 벤치마크
+ * 9.2.2.2 검증용: CommonJS require 기반 Cold Start 벤치마크
  *
  * 같은 의존성을 동기 require로 로드하는 CJS 핸들러.
  * ESM 버전(9-2-2-init-bench-esm.js)과 짝을 이뤄 Init Duration 분포를 비교한다.

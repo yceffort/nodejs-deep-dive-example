@@ -16,7 +16,7 @@
 import { getActiveResourcesInfo } from 'node:process'
 
 let invocationCount = 0
-// 의도적으로 정리하지 않는 timer — frozen contamination을 만들기 위함
+// 의도적으로 정리하지 않는 timer: frozen contamination을 만들기 위함
 setInterval(() => {
   /* no-op */
 }, 60_000)

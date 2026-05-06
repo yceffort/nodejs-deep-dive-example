@@ -1,5 +1,5 @@
 /**
- * 9.2.2.2 검증용 — ESM 정적 import 기반 Cold Start 벤치마크
+ * 9.2.2.2 검증용: ESM 정적 import 기반 Cold Start 벤치마크
  *
  * 같은 의존성을 정적 import로 로드하는 ESM 핸들러.
  * CJS 버전(9-2-2-init-bench-cjs.cjs)과 짝을 이뤄 Init Duration 분포를 비교한다.

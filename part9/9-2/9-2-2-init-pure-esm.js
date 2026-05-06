@@ -1,5 +1,5 @@
 // Auto-generated handler that statically imports 50 ESM modules
-// 9.2.2.2 검증용 — 순수 ESM 모듈 시스템 오버헤드 측정
+// 9.2.2.2 검증용: 순수 ESM 모듈 시스템 오버헤드 측정
 import * as m1 from './synth-esm/m1.mjs'
 import * as m2 from './synth-esm/m2.mjs'
 import * as m3 from './synth-esm/m3.mjs'

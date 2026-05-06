@@ -13,7 +13,7 @@ cd examples/part9/9-3
 CXXFLAGS="-std=c++20" npm install
 ```
 
-## 9-3-1-isolate-startup.js — Isolate 생성 비용 측정
+## 9-3-1-isolate-startup.js: Isolate 생성 비용 측정
 
 본문 9.3.1.1의 "V8 Isolate는 약 5ms에 시작된다"(Cloudflare)는 수치가 _workerd가 이미 떠 있는 프로세스에서 추가 Isolate를 만드는 비용_을 가리킨다는 점을 로컬에서 확인하는 스크립트다. Node.js 프로세스 안에서 `isolated-vm`으로 V8 Isolate를 반복 생성해 p50/p95/p99 분포를 출력한다.
 

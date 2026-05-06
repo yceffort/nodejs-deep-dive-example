@@ -11,7 +11,7 @@
  * 본문: 9.2.3.2 (Lambda 런타임이 루프를 제어하는 방식)
  */
 setInterval(() => {
-  /* no-op — 의도적으로 닫지 않는 timer */
+  /* no-op: 의도적으로 닫지 않는 timer */
 }, 60_000)
 
 export const handler = (event, context, callback) => {

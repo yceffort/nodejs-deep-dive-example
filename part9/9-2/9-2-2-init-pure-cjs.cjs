@@ -1,5 +1,5 @@
 // Auto-generated handler that requires 50 CJS modules
-// 9.2.2.2 검증용 — 순수 CJS 모듈 시스템 오버헤드 측정
+// 9.2.2.2 검증용: 순수 CJS 모듈 시스템 오버헤드 측정
 const m1 = require('./synth-cjs/m1.cjs')
 const m2 = require('./synth-cjs/m2.cjs')
 const m3 = require('./synth-cjs/m3.cjs')

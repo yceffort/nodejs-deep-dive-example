@@ -50,7 +50,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: nodejs-deep-dive-ch9-2-init-pure-esm
-      Description: 9.2.2.2 합성 모듈 50개 ESM 정적 import — 순수 모듈 시스템 오버헤드 측정
+      Description: 9.2.2.2 합성 모듈 50개 ESM 정적 import: 순수 모듈 시스템 오버헤드 측정
       CodeUri: ./
       Handler: 9-2-2-init-pure-esm.handler
 
@@ -58,7 +58,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: nodejs-deep-dive-ch9-2-init-pure-cjs
-      Description: 9.2.2.2 합성 모듈 50개 CJS require — 순수 모듈 시스템 오버헤드 측정
+      Description: 9.2.2.2 합성 모듈 50개 CJS require: 순수 모듈 시스템 오버헤드 측정
       CodeUri: ./
       Handler: 9-2-2-init-pure-cjs.handler
 
@@ -80,7 +80,7 @@ Resources:
     Properties:
       FunctionName: nodejs-deep-dive-ch9-2-resource-info
       Description: |
-        9.2.5.1 / 9.2.5.3 검증용 — Lambda 메모리 설정에 따른
+        9.2.5.1 / 9.2.5.3 검증용: Lambda 메모리 설정에 따른
         V8 heap_size_limit, process.constrainedMemory 등 자원 인식 결과 출력.
       CodeUri: ./
       Handler: 9-2-5-resource-info.handler
