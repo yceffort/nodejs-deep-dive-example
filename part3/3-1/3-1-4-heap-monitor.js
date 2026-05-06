@@ -14,6 +14,6 @@ setInterval(() => {
   console.log(`힙 사용량: ${usedMB}MB / ${totalMB}MB (${percent}%)`);
 
   if (percent > 80) {
-    console.warn('⚠️ 힙 사용량이 80%를 초과했습니다.');
+    console.warn('주의: 힙 사용량이 80%를 초과했습니다.');
   }
 }, 5000);

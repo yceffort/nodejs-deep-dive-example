@@ -12,6 +12,6 @@ setInterval(() => {
   const percent = Math.round((stats.used_heap_size / stats.heap_size_limit) * 100);
 
   if (percent > 90) {
-    console.warn(`⚠️ 힙 사용량 경고: ${usedMB}MB / ${limitMB}MB (${percent}%)`);
+    console.warn(`주의: 힙 사용량 경고: ${usedMB}MB / ${limitMB}MB (${percent}%)`);
   }
 }, 10000);

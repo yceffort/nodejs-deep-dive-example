@@ -3,7 +3,7 @@
  * 실행: node examples/part3/3-2/3-2-14-pooling.js
  */
 
-// 풀에서 할당 (Buffer.poolSize / 2 이하, 기본 4KB 이하)
+// 풀에서 할당 (Buffer.poolSize / 2 미만, 기본 4KB 미만)
 const pooled1 = Buffer.allocUnsafe(100);
 const pooled2 = Buffer.allocUnsafe(200);
 
