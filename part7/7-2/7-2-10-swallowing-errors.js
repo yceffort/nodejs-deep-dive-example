@@ -1,5 +1,5 @@
 /**
- * 예제 7.42 에러를 삼키는 리스너 안티패턴
+ * 예제 7.2.10 에러를 삼키는 리스너 안티패턴
  *
  * 두 이벤트의 리스너가 에러를 로깅만 하고 프로세스를 종료하지 않으면,
  * 오염된 상태에서 후속 에러가 계속 발생한다.
@@ -9,7 +9,7 @@
 
 process.on('uncaughtException', (err) => {
   console.error(`[삼킨 에러] ${err.message}`);
-  // process.exit() 없음 — 프로세스를 살려둔다
+  // process.exit() 없음. 프로세스를 살려둔다
 });
 
 process.on('unhandledRejection', (reason) => {
@@ -22,7 +22,7 @@ setTimeout(() => {
   throw new Error('첫 번째 에러');
 }, 100);
 
-// 두 번째: 또 다른 동기 예외 — 프로세스가 살아있으므로 계속 발생
+// 두 번째: 또 다른 동기 예외. 프로세스가 살아있으므로 계속 발생
 setTimeout(() => {
   throw new Error('두 번째 에러');
 }, 200);

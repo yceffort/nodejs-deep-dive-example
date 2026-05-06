@@ -1,6 +1,6 @@
 /**
  * Promise.all, allSettled, race, any의 에러 처리 전략
- * 실행: node 7-1-9-promise-combinators.js
+ * 실행: node examples/part7/7-1/7-1-9-promise-combinators.js
  */
 
 const ok = (ms, val) => new Promise((resolve) => setTimeout(() => resolve(val), ms));

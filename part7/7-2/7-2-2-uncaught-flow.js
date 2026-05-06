@@ -1,5 +1,5 @@
 /**
- * 예제 7.34 try-catch의 범위와 uncaughtException
+ * 예제 7.2.2 try-catch의 범위와 uncaughtException
  *
  * 동기 호출 스택 안에서 try-catch로 잡히는 경우와,
  * setTimeout 콜백에서 호출 스택이 분리되어 uncaughtException에

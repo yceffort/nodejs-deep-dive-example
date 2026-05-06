@@ -1,7 +1,7 @@
 /**
- * 예제 7.46 에러 직후 종료 시퀀스
+ * 예제 7.2.14 에러 직후 종료 시퀀스
  *
- * 동기적 로깅 → 새 연결 거부 → 유예 시간 후 강제 종료의
+ * 동기적 로깅, 새 연결 거부, 유예 시간 후 강제 종료의
  * 세 단계 종료 시퀀스를 HTTP 서버에 적용한다.
  *
  * 실행: node examples/part7/7-2/7-2-14-graceful-shutdown.js
@@ -28,14 +28,14 @@ function gracefulShutdown(err, origin) {
 
   // 2단계: 새 연결 거부, 기존 연결은 마무리 허용
   server.close(() => {
-    console.log('서버 종료 — 프로세스 종료');
+    console.log('서버 종료: 프로세스 종료');
     process.exit(1);
   });
 
   // 3단계: 유예 시간 초과 시 강제 종료
   const SHUTDOWN_TIMEOUT = 3000;
   const timer = setTimeout(() => {
-    console.error('유예 시간 초과 — 강제 종료');
+    console.error('유예 시간 초과: 강제 종료');
     process.exit(1);
   }, SHUTDOWN_TIMEOUT);
   timer.unref(); // 타이머가 프로세스를 붙잡지 않도록

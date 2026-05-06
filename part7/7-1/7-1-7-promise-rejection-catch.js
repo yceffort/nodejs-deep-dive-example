@@ -1,6 +1,6 @@
 /**
  * Promise 거부의 전파 경로: .catch()와 async/await의 try...catch
- * 실행: node 7-1-7-promise-rejection-catch.js
+ * 실행: node examples/part7/7-1/7-1-7-promise-rejection-catch.js
  */
 import fs from 'node:fs/promises';
 
@@ -25,7 +25,7 @@ Promise.reject(new Error('원본 에러'))
     console.log(`[복구 후] ${val}`);
   });
 
-// 3. async/await + try...catch — 동기 코드와 동일한 구조로 거부를 잡는다
+// 3. async/await + try...catch: 동기 코드와 동일한 구조로 거부를 잡는다
 async function readConfig() {
   try {
     const data = await fs.readFile('/no/such/config.json', 'utf8');

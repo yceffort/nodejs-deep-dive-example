@@ -1,6 +1,6 @@
 /**
  * errorMonitor: 에러를 소비하지 않고 관찰하기
- * 실행: node 7-1-5-error-monitor.js
+ * 실행: node examples/part7/7-1/7-1-5-error-monitor.js
  */
 import { EventEmitter, errorMonitor } from 'node:events';
 

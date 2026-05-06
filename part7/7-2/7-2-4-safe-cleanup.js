@@ -1,7 +1,7 @@
 /**
- * 예제 7.36 uncaughtException 리스너의 올바른 패턴
+ * 예제 7.2.4 uncaughtException 리스너의 올바른 패턴
  *
- * 동기적 로깅 → 동기적 리소스 정리 → 프로세스 종료의
+ * 동기적 로깅, 동기적 리소스 정리, 프로세스 종료의
  * 세 단계를 보여준다.
  *
  * 실행: node examples/part7/7-2/7-2-4-safe-cleanup.js

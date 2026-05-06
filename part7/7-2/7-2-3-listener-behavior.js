@@ -1,5 +1,5 @@
 /**
- * 예제 7.35 uncaughtException 리스너 유무에 따른 동작 차이
+ * 예제 7.2.3 uncaughtException 리스너 유무에 따른 동작 차이
  *
  * --with-listener 인자 없이 실행하면 프로세스가 종료되고,
  * --with-listener와 함께 실행하면 프로세스가 계속 살아 있다.

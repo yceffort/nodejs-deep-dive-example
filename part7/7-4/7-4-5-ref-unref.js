@@ -6,14 +6,14 @@
  * unref된 핸들만 남으면 이벤트 루프가 종료되고 프로세스도 끝난다.
  */
 
-// Case 1: ref된 타이머 — 프로세스가 종료되지 않는다
-// const timer = setTimeout(() => console.log('타이머 실행'), 5000);
-// console.log('5초 동안 프로세스가 유지된다');
+// Case 1: ref된 타이머: 프로세스가 종료되지 않는다
+// const timer = setTimeout(() => console.log('타이머 실행'), 5000)
+// console.log('5초 동안 프로세스가 유지된다')
 
-// Case 2: unref된 타이머 — 다른 활성 핸들이 없으면 즉시 종료
+// Case 2: unref된 타이머: 다른 활성 핸들이 없으면 즉시 종료
 const timer = setTimeout(() => {
-  console.log('이 메시지는 출력되지 않는다');
-}, 5000);
-timer.unref();
+  console.log('이 메시지는 출력되지 않는다')
+}, 5000)
+timer.unref()
 
-console.log('unref() 호출 — 다른 활성 핸들이 없으므로 프로세스가 바로 종료된다');
+console.log('unref() 호출: 다른 활성 핸들이 없으므로 프로세스가 바로 종료된다')

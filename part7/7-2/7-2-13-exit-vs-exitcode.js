@@ -1,5 +1,5 @@
 /**
- * 예제 7.45 process.exit()과 process.exitCode의 차이
+ * 예제 7.2.13 process.exit()과 process.exitCode의 차이
  *
  * process.exit(1)은 보류 중인 비동기 작업을 기다리지 않고 즉시 종료한다.
  * process.exitCode는 이벤트 루프가 비면 해당 코드로 자연 종료한다.

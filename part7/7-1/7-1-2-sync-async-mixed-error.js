@@ -1,6 +1,6 @@
 /**
  * 동기 예외와 비동기 에러를 섞는 위험한 패턴
- * 실행: node 7-1-2-sync-async-mixed-error.js
+ * 실행: node examples/part7/7-1/7-1-2-sync-async-mixed-error.js
  */
 
 // 잘못된 설계: 같은 함수에서 throw와 콜백 에러를 모두 사용

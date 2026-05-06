@@ -1,6 +1,6 @@
 /**
  * 'error' 이벤트의 특별한 지위
- * 실행: node 7-1-4-error-event-special.js
+ * 실행: node examples/part7/7-1/7-1-4-error-event-special.js
  */
 import { EventEmitter } from 'node:events';
 

@@ -1,6 +1,6 @@
 /**
  * Promise 거부가 누락되는 흔한 실수 패턴
- * 실행: node 7-1-8-rejection-lost.js
+ * 실행: node examples/part7/7-1/7-1-8-rejection-lost.js
  */
 
 // unhandledRejection을 잡아서 프로세스 종료를 방지한다 (데모용)
@@ -8,7 +8,7 @@ process.on('unhandledRejection', (err) => {
   console.log(`[unhandledRejection] ${err.message}`);
 });
 
-// === 패턴 1: fire-and-forget — async 함수 호출 후 반환된 Promise를 무시 ===
+// === 패턴 1: fire-and-forget. async 함수 호출 후 반환된 Promise를 무시 ===
 async function sendNotification() {
   throw new Error('알림 서버 연결 실패');
 }

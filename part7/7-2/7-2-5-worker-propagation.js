@@ -1,5 +1,5 @@
 /**
- * 예제 7.37 Worker 스레드에서 메인 스레드로의 에러 전파
+ * 예제 7.2.5 Worker 스레드에서 메인 스레드로의 에러 전파
  *
  * Worker 'error' 리스너 유무에 따라 에러가 메인 스레드의
  * uncaughtException까지 전파되는지 확인한다.
@@ -26,7 +26,7 @@ if (isMainThread) {
     new Worker(import.meta.filename, {
       workerData: { scenario: 2 },
     });
-    // 'error' 리스너 미등록 → 메인 스레드의 uncaughtException으로 전파
+    // 'error' 리스너 미등록. 메인 스레드의 uncaughtException으로 전파
   }, 500);
 } else {
   setTimeout(() => {

@@ -1,5 +1,5 @@
 /**
- * 예제 7.41 async 함수와 비동기 리스너의 에러 경로
+ * 예제 7.2.9 async 함수와 비동기 리스너의 에러 경로
  *
  * async 함수 안의 throw와 EventEmitter의 비동기 리스너 안의
  * throw가 uncaughtException이 아닌 unhandledRejection으로
@@ -17,7 +17,7 @@ process.on('unhandledRejection', (reason) => {
   console.error(`[unhandledRejection] ${reason.message}`);
 });
 
-// 경우 1: async 함수의 throw → unhandledRejection
+// 경우 1: async 함수의 throw가 unhandledRejection으로 도달
 async function fetchData() {
   throw new Error('async 함수 에러');
 }

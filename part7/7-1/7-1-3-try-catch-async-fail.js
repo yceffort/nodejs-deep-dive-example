@@ -1,6 +1,6 @@
 /**
  * try...catch가 비동기 콜백의 에러를 잡지 못하는 이유
- * 실행: node 7-1-3-try-catch-async-fail.js
+ * 실행: node examples/part7/7-1/7-1-3-try-catch-async-fail.js
  */
 import fs from 'node:fs';
 

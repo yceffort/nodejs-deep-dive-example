@@ -1,5 +1,5 @@
 /**
- * 예제 7.39 unhandledRejection과 rejectionHandled의 쌍
+ * 예제 7.2.7 unhandledRejection과 rejectionHandled의 쌍
  *
  * 미처리 거부가 발생한 후 나중에 핸들러를 추가하면,
  * rejectionHandled 이벤트가 발생한다.

@@ -1,6 +1,6 @@
 /**
  * captureRejections: async 리스너의 Promise 거부를 'error' 이벤트로 변환
- * 실행: node 7-1-6-capture-rejections.js
+ * 실행: node examples/part7/7-1/7-1-6-capture-rejections.js
  */
 import { EventEmitter } from 'node:events';
 
@@ -13,7 +13,7 @@ unsafeEmitter.on('error', (err) => {
 
 unsafeEmitter.on('request', async () => {
   throw new Error('DB 연결 실패');
-  // 이 에러는 'error' 이벤트로 가지 않는다 — unhandledRejection이 된다
+  // 이 에러는 'error' 이벤트로 가지 않는다. unhandledRejection이 된다
 });
 
 process.on('unhandledRejection', (err) => {
