@@ -1,11 +1,12 @@
 /**
- * 예제 2.1.33 순환 참조 기본 예제 (a)
- * 실행: node examples/part2/2-1/2-1-33-main.js
+ * 예제 2.1.33 다른 모듈의 참조가 남아 있는 문제 (a)
+ * 실행: node examples/part2/2-1/2-1-33-a.js
  */
 // examples/part2/2-1/2-1-33-a.js
-console.log('a.js 시작')
-exports.done = false
-const b = require('./2-1-33-b')
-console.log('a.js에서 b.done:', b.done)
-exports.done = true
-console.log('a.js 끝')
+let config = require('./2-1-33-config')
+function reload() {
+  delete require.cache[require.resolve('./2-1-33-config')]
+  config = require('./2-1-33-config')  // 새 버전
+}
+
+reload()
