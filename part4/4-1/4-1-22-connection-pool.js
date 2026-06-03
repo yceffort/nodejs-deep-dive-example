@@ -1,5 +1,5 @@
 /**
- * 예제 4.1.22 연결 풀 기본 구조와 사용 흐름
+ * 예제 4.1.22 커넥션 풀 기본 구조와 사용 흐름
  * 실행: node examples/part4/4-1/4-1-22-connection-pool.js
  */
 
@@ -22,7 +22,7 @@ class ConnectionPool {
     }
 
     if (this.activeConnections.size >= this.maxConnections) {
-      throw new Error('연결 풀 한계 도달');
+      throw new Error('커넥션 풀 한계 도달');
     }
 
     const conn = await this.createConnection();

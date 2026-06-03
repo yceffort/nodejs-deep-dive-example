@@ -10,7 +10,7 @@ const configUrl = new URL('./2-2-72-import-meta-url-config.json', import.meta.ur
 const config = JSON.parse(await readFile(configUrl, 'utf-8'))
 console.log('config:', config)
 
-// 상위 디렉토리의 assets 폴더
+// 상위 디렉터리의 assets 폴더
 const assetsUrl = new URL('../assets/', import.meta.url)
 console.log('assetsUrl:', assetsUrl.href)
 

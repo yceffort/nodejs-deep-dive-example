@@ -7,7 +7,7 @@
  *     --allow-fs-write=./examples/part5/5-1/logs \
  *     examples/part5/5-1/5-1-6-production-config.js
  *
- * 실행 전 디렉토리 준비:
+ * 실행 전 디렉터리 준비:
  *   mkdir -p examples/part5/5-1/config examples/part5/5-1/public examples/part5/5-1/logs
  *   echo '{"port":3000}' > examples/part5/5-1/config/app.json
  *   echo '<h1>Hello</h1>' > examples/part5/5-1/public/index.html

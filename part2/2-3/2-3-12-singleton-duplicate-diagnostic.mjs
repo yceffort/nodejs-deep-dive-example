@@ -10,7 +10,7 @@ export function getInstance() {
   if (!instance) {
     instance = { id: instanceId }
     console.warn(`[SINGLETON] 새 인스턴스 생성: ${instanceId}`)
-    console.trace()  // 호출 스택 출력
+    console.trace()  // 콜 스택 출력
   }
   return instance
 }

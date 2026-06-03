@@ -22,7 +22,7 @@ const wrong2 = path.join(BASE, decoded);
 console.log('\n[디코딩→정규화 (검증 없이)]');
 console.log('  디코딩:', decoded);
 console.log('  join 결과:', wrong2);
-// /etc/passwd: 기준 디렉토리를 벗어났다
+// /etc/passwd: 기준 디렉터리를 벗어났다
 
 // 올바른 순서: 디코딩 → 정규화 → 검증
 const correct = decodeURIComponent(reqUrl);
@@ -30,5 +30,5 @@ const resolved = path.resolve(BASE, correct);
 const isWithinBase = resolved.startsWith(BASE + path.sep) || resolved === BASE;
 console.log('\n[디코딩→정규화→검증]');
 console.log('  최종 경로:', resolved);
-console.log('  기준 디렉토리 내부:', isWithinBase);
+console.log('  기준 디렉터리 내부:', isWithinBase);
 // false: 접근 차단

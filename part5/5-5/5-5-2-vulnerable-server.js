@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
 
   console.log(`요청: ${req.url}`);
   console.log(`변환된 경로: ${filePath}`);
-  console.log(`기준 디렉토리 내부: ${filePath.startsWith(PUBLIC_DIR)}`);
+  console.log(`기준 디렉터리 내부: ${filePath.startsWith(PUBLIC_DIR)}`);
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
@@ -33,5 +33,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(3000, () => {
   console.log('서버 시작: http://localhost:3000');
-  console.log(`기준 디렉토리: ${PUBLIC_DIR}`);
+  console.log(`기준 디렉터리: ${PUBLIC_DIR}`);
 });

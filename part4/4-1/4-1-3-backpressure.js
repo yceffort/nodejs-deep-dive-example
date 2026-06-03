@@ -1,5 +1,5 @@
 /**
- * 예제 4.1.3 `drain` 이벤트 기반 백프레셔 처리
+ * 예제 4.1.3 `drain` 이벤트 기반 배압 처리
  * 실행: node examples/part4/4-1/4-1-3-backpressure.js
  */
 
@@ -37,7 +37,7 @@ const server = net.createServer((socket) => {
 server.listen(0, '127.0.0.1', () => {
   const { port } = server.address();
   const client = net.connect({ port, host: '127.0.0.1' }, () => {
-    // 읽기를 잠시 멈춰 백프레셔를 유도
+    // 읽기를 잠시 멈춰 배압를 유도
     client.pause();
     setTimeout(() => client.resume(), 200);
   });

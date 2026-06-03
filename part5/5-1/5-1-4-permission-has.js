@@ -6,7 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-// 캐시 디렉토리 경로
+// 캐시 디렉터리 경로
 const cacheDir = path.resolve('./cache')
 const dataDir = path.join(import.meta.dirname, 'data')
 

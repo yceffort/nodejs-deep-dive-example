@@ -23,10 +23,10 @@ function safePath(baseDir, reqUrl) {
   const joined = path.join(baseDir, decoded);
   const resolved = path.resolve(joined);
 
-  // 3단계: 검증: 디렉토리 구분자를 포함한 접두사 비교
+  // 3단계: 검증: 디렉터리 구분자를 포함한 접두사 비교
   const base = path.resolve(baseDir) + path.sep;
   if (!resolved.startsWith(base) && resolved !== path.resolve(baseDir)) {
-    return null; // 기준 디렉토리 밖: 차단
+    return null; // 기준 디렉터리 밖: 차단
   }
 
   return resolved;
@@ -44,10 +44,10 @@ console.log(safePath(PUBLIC_DIR, '/../../../etc/passwd'));
 console.log(safePath(PUBLIC_DIR, '/%2e%2e/%2e%2e/etc/passwd'));
 // null
 
-// 형제 디렉토리 접근: 차단
+// 형제 디렉터리 접근: 차단
 console.log(safePath(PUBLIC_DIR, '/../public-secret/credentials.json'));
 // null
 
-// 기준 디렉토리 자체: 허용
+// 기준 디렉터리 자체: 허용
 console.log(safePath(PUBLIC_DIR, '/'));
 // /app/public

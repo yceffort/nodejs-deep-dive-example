@@ -1,15 +1,15 @@
 /**
  * 예제 7.2.2 try-catch의 범위와 uncaughtException
  *
- * 동기 호출 스택 안에서 try-catch로 잡히는 경우와,
- * setTimeout 콜백에서 호출 스택이 분리되어 uncaughtException에
+ * 동기 콜 스택 안에서 try-catch로 잡히는 경우와,
+ * setTimeout 콜백에서 콜 스택이 분리되어 uncaughtException에
  * 도달하는 경우를 비교한다.
  *
  * 실행: node examples/part7/7-2/7-2-2-uncaught-flow.js
  */
 
 function innerFunction() {
-  throw new Error('깊은 호출 스택에서 발생');
+  throw new Error('깊은 콜 스택에서 발생');
 }
 
 function middleFunction() {
@@ -20,7 +20,7 @@ function outerFunction() {
   middleFunction(); // try-catch 없음
 }
 
-// 경우 1: try-catch가 호출 스택 중간에 있으면 잡힌다
+// 경우 1: try-catch가 콜 스택 중간에 있으면 잡힌다
 try {
   outerFunction();
 } catch (err) {

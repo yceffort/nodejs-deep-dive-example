@@ -7,11 +7,11 @@ import path from 'node:path';
 
 const BASE = '/app/public';
 
-// 정상 요청: 기준 디렉토리 내부에 머문다
+// 정상 요청: 기준 디렉터리 내부에 머문다
 console.log(path.join(BASE, '/images/logo.png'));
 // /app/public/images/logo.png
 
-// 경로 순회: ..로 기준 디렉토리를 벗어난다
+// 경로 순회: ..로 기준 디렉터리를 벗어난다
 console.log(path.join(BASE, '/../../../etc/passwd'));
 // /etc/passwd
 

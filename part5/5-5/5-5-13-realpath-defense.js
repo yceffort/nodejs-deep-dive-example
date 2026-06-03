@@ -38,7 +38,7 @@ async function safePathWithSymlinkCheck(baseDir, reqUrl) {
   const realBaseSep = realBase + path.sep;
 
   if (!realPath.startsWith(realBaseSep) && realPath !== realBase) {
-    return null; // 심볼릭 링크가 기준 디렉토리 밖을 가리킨다
+    return null; // 심볼릭 링크가 기준 디렉터리 밖을 가리킨다
   }
 
   return realPath;

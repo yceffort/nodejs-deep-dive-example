@@ -2,7 +2,7 @@
  * 예제 5.1.3 --allow-fs-read로 특정 경로만 허용
  * 실행: node --permission --allow-fs-read=./examples/part5/5-1/data examples/part5/5-1/5-1-3-allow-fs-read.js
  *
- * 실행 전 data 디렉토리 준비:
+ * 실행 전 data 디렉터리 준비:
  *   mkdir -p examples/part5/5-1/data
  *   echo '{"status":"ok"}' > examples/part5/5-1/data/config.json
  */
