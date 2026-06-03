@@ -1,4 +1,4 @@
-// examples/part8/8-6/8-6-6-auto-inspector.js
+// examples/part8/8-7/8-7-6-auto-inspector.js
 import inspector from 'node:inspector'
 import { monitorEventLoopDelay } from 'node:perf_hooks'
 

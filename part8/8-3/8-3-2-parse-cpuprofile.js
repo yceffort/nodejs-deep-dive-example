@@ -1,10 +1,10 @@
 /**
- * 예제 8.2.2: .cpuprofile 파일 직접 파싱
+ * 예제 8.3.2: .cpuprofile 파일 직접 파싱
  *
  * .cpuprofile 파일의 samples 배열을 분석하여
  * CPU 시간을 가장 많이 소비한 함수 상위 5개를 출력한다.
  *
- * 실행: node examples/part8/8-2/8-2-2-parse-cpuprofile.js ./profiles/CPU.*.cpuprofile
+ * 실행: node examples/part8/8-3/8-3-2-parse-cpuprofile.js ./profiles/CPU.*.cpuprofile
  */
 
 import { readFileSync } from 'node:fs'

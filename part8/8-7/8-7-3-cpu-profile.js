@@ -1,4 +1,4 @@
-// examples/part8/8-6/8-6-3-cpu-profile.js
+// examples/part8/8-7/8-7-3-cpu-profile.js
 import { Session } from 'node:inspector/promises'
 import { writeFileSync } from 'node:fs'
 

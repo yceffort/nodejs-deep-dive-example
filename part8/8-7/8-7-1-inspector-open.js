@@ -1,4 +1,4 @@
-// examples/part8/8-6/8-6-1-inspector-open.js
+// examples/part8/8-7/8-7-1-inspector-open.js
 import inspector from 'node:inspector'
 
 // Inspector 활성화: 포트 9230, 로컬호스트만, 디버거 연결 대기 안 함

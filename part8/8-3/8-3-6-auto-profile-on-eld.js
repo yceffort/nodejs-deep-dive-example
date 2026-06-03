@@ -1,10 +1,10 @@
 /**
- * 예제 8.2.6: ELD 임계값 초과 시 자동 프로파일 수집
+ * 예제 8.3.6: ELD 임계값 초과 시 자동 프로파일 수집
  *
  * monitorEventLoopDelay()의 max가 임계값을 넘으면
  * 자동으로 10초간 CPU 프로파일을 수집한다.
  *
- * 실행: node examples/part8/8-2/8-2-6-auto-profile-on-eld.js
+ * 실행: node examples/part8/8-3/8-3-6-auto-profile-on-eld.js
  */
 
 import { monitorEventLoopDelay } from 'node:perf_hooks'

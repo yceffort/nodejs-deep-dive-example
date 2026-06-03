@@ -1,4 +1,4 @@
-// examples/part8/8-6/8-6-quiz-3.js
+// examples/part8/8-7/8-7-quiz-3.js
 import { Worker, isMainThread, parentPort } from 'node:worker_threads'
 
 if (isMainThread) {

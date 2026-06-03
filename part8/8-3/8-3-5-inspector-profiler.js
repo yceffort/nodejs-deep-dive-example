@@ -1,10 +1,10 @@
 /**
- * 예제 8.2.5: inspector 모듈을 사용한 프로그래밍 방식 프로파일링
+ * 예제 8.3.5: inspector 모듈을 사용한 프로그래밍 방식 프로파일링
  *
  * node:inspector/promises API로 특정 코드 구간만 프로파일링한다.
  * --cpu-prof 없이 프로파일링의 시작/종료를 직접 제어할 수 있다.
  *
- * 실행: node examples/part8/8-2/8-2-5-inspector-profiler.js
+ * 실행: node examples/part8/8-3/8-3-5-inspector-profiler.js
  */
 
 import { Session } from 'node:inspector/promises'

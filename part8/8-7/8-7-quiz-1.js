@@ -1,4 +1,4 @@
-// examples/part8/8-6/8-6-quiz-1.js
+// examples/part8/8-7/8-7-quiz-1.js
 console.log('1: 스크립트 시작')
 
 setTimeout(() => {

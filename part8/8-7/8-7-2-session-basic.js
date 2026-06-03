@@ -1,4 +1,4 @@
-// examples/part8/8-6/8-6-2-session-basic.js
+// examples/part8/8-7/8-7-2-session-basic.js
 import { Session } from 'node:inspector/promises'
 
 const session = new Session()

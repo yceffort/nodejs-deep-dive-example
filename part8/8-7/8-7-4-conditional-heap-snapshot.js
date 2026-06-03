@@ -1,4 +1,4 @@
-// examples/part8/8-6/8-6-4-conditional-heap-snapshot.js
+// examples/part8/8-7/8-7-4-conditional-heap-snapshot.js
 import { Session } from 'node:inspector/promises'
 import { createWriteStream } from 'node:fs'
 import v8 from 'node:v8'

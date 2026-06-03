@@ -1,4 +1,4 @@
-// examples/part8/8-6/8-6-5-signal-toggle.js
+// examples/part8/8-7/8-7-5-signal-toggle.js
 import inspector from 'node:inspector'
 
 // SIGUSR1은 Node.js가 Inspector 활성화용으로 예약하고 있으므로,
