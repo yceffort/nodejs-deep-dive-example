@@ -12,7 +12,7 @@ const server = net.createServer((socket) => {
       // 정상 종료: 남은 데이터를 모두 전송한 후 FIN 전송
       socket.end('Goodbye!\n');
     } else if (message === 'abort') {
-      // 강제 종료: 즉시 RST 전송
+      // 강제 종료: 미전송 데이터를 버리고 즉시 소켓을 닫는다(RST는 보장되지 않음)
       socket.destroy();
     } else {
       socket.write(`Echo: ${message}\n`);

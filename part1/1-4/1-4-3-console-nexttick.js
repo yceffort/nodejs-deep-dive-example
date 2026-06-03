@@ -14,7 +14,7 @@ function writeAsync(message) {
 
 function flush() {
   while (buffer.length > 0) {
-    process.stdout.write(buffer.shift() + '\\n')
+    process.stdout.write(buffer.shift() + '\n')
   }
 }
 

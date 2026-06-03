@@ -149,28 +149,43 @@ function addBufferBenchmarks() {
 }
 
 /**
- * 자료구조별 조회 성능 비교.
+ * 자료구조별 삽입/삭제(churn) 성능 비교.
  *
- * Object는 V8의 hidden class 최적화를 받고, Map은 해시 테이블 기반이다.
- * 키 개수가 적을 때와 많을 때 역전이 발생할 수 있다.
+ * 잦은 `delete`는 Object를 dictionary(slow properties) 모드로 떨어뜨려 느려지지만,
+ * Map은 삽입·삭제가 모두 균일하게 빠르다. 키 N개를 유지하는 슬라이딩 윈도우로,
+ * 매 연산마다 가장 오래된 키를 지우고 새 키를 추가한다.
  */
 function addLookupBenchmarks() {
-  const keys = Array.from({ length: 1000 }, (_, i) => `key_${i}`);
+  const N = 1000;
 
-  const obj = Object.create(null);
-  for (const k of keys) obj[k] = k.length;
+  function makeObjChurn() {
+    const obj = Object.create(null);
+    for (let i = 0; i < N; i++) obj['k' + i] = i;
+    let next = N;
+    return () => {
+      delete obj['k' + (next - N)];
+      obj['k' + next] = next;
+      return next++;
+    };
+  }
 
-  const map = new Map();
-  for (const k of keys) map.set(k, k.length);
-
-  const lookupKey = 'key_500';
+  function makeMapChurn() {
+    const map = new Map();
+    for (let i = 0; i < N; i++) map.set('k' + i, i);
+    let next = N;
+    return () => {
+      map.delete('k' + (next - N));
+      map.set('k' + next, next);
+      return next++;
+    };
+  }
 
   results.push(
     compareBench(
-      'Object vs Map lookup (1000 keys)',
-      () => obj[lookupKey],
-      () => map.get(lookupKey),
-      { category: 'lookup' },
+      'Object vs Map churn (set+delete, 1000 keys)',
+      makeObjChurn(),
+      makeMapChurn(),
+      { category: 'churn' },
     ),
   );
 }
