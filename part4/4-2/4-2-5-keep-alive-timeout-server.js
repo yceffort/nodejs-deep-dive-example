@@ -12,6 +12,7 @@ const server = http.createServer((req, res) => {
 
 // Keep-Alive 타임아웃 설정
 server.keepAliveTimeout = 5000;  // 5초 (기본값: 5000ms)
+server.keepAliveTimeoutBuffer = 1000;  // 내부 소켓 타임아웃은 6초
 server.headersTimeout = 6000;    // 헤더 타임아웃 (keepAliveTimeout보다 길어야 함)
 
 server.on('connection', (socket) => {

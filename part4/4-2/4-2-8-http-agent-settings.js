@@ -16,6 +16,7 @@ console.log('- maxFreeSockets:', http.globalAgent.maxFreeSockets);
 const customAgent = new http.Agent({
   keepAlive: true,           // new Agent()의 기본값은 false이므로 명시적으로 활성화
   keepAliveMsecs: 1000,      // Keep-Alive 초기 지연 (TCP 레벨)
+  agentKeepAliveTimeoutBuffer: 1000,  // 서버 힌트보다 조금 일찍 소켓 만료
   maxSockets: 5,             // 호스트당 최대 동시 연결 수
   maxFreeSockets: 2,         // 유휴 상태로 유지할 최대 연결 수
   timeout: 60000,            // 소켓 타임아웃

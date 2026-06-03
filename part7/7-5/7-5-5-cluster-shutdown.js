@@ -60,6 +60,18 @@ if (cluster.isPrimary) {
   process.on('SIGINT', shutdownAll)
 } else {
   // 워커
+  // 외부 리소스 (실제 환경에서는 pg.Pool, ioredis 등)
+  const pool = {
+    end() {
+      return Promise.resolve()
+    },
+  }
+  const redis = {
+    quit() {
+      return Promise.resolve()
+    },
+  }
+
   const server = http.createServer((req, res) => {
     if (req.url === '/slow') {
       setTimeout(() => res.end('완료\n'), 10_000)
@@ -70,14 +82,11 @@ if (cluster.isPrimary) {
 
   server.listen(3000)
 
-  process.on('disconnect', () => {
+  process.on('disconnect', async () => {
     // disconnect 시점에 서버 핸들은 이미 닫혀 있다
     console.log(`[워커 ${process.pid}] 리소스 정리 시작`)
-
-    // 가상의 리소스 정리 (실제 환경에서는 pool.end(), redis.quit() 등)
-    setTimeout(() => {
-      console.log(`[워커 ${process.pid}] 정리 완료`)
-      // 모든 ref된 핸들이 해제되면 이벤트 루프가 자연 종료된다
-    }, 500)
+    await Promise.allSettled([pool.end(), redis.quit()])
+    console.log(`[워커 ${process.pid}] 정리 완료`)
+    // 모든 ref된 핸들이 해제되면 이벤트 루프가 자연 종료된다
   })
 }
