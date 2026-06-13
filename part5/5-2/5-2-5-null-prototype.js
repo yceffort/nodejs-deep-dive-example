@@ -30,4 +30,4 @@ const proc = vm.runInContext(
   'config.constructor.constructor("return process")()',
   context2
 );
-console.log('탈출 성공:', proc.version); // v24.13.0
+console.log('탈출 성공:', proc.version); // v24.16.0

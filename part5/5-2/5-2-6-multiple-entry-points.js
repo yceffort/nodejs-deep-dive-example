@@ -18,7 +18,7 @@ const context = vm.createContext(sandbox);
 const escape = (expr) =>
   vm.runInContext(`${expr}.constructor('return process')().version`, context);
 
-console.log('함수 경유:', escape('callback'));             // v24.13.0
-console.log('배열 경유:', escape('items.constructor'));     // v24.13.0
-console.log('정규식 경유:', escape('pattern.constructor')); // v24.13.0
-console.log('Promise 경유:', escape('promise.constructor')); // v24.13.0
+console.log('함수 경유:', escape('callback'));             // v24.16.0
+console.log('배열 경유:', escape('items.constructor'));     // v24.16.0
+console.log('정규식 경유:', escape('pattern.constructor')); // v24.16.0
+console.log('Promise 경유:', escape('promise.constructor')); // v24.16.0

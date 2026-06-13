@@ -14,4 +14,4 @@ const version = vm.runInContext(`
   const HostFunction = hostPromise.constructor.constructor;
   HostFunction('return process')().version;
 `, context);
-console.log('Promise 경유 탈출:', version); // v24.13.0
+console.log('Promise 경유 탈출:', version); // v24.16.0
