@@ -7,5 +7,7 @@
  * @demo 중복 export로 인한 SyntaxError 시연
  */
 // examples/part2/2-2/2-2-23-export-syntaxerror.mjs
-export const value = 1
-export const value = 2  // SyntaxError: Duplicate export
+const a = 1
+const b = 2
+export { a as value }
+export { b as value } // SyntaxError: Duplicate export of 'value'
