@@ -3,4 +3,4 @@
  * 실행: node examples/part2/2-2/2-2-57-dependency-inversion-app.mjs
  */
 // examples/part2/2-2/2-2-57-dependency-inversion-app-db.mjs
-export const db = 'db'
+export const db = { query: (sql) => `[query] ${sql}` }

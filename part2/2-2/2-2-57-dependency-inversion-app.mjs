@@ -7,8 +7,10 @@
 import { createUserService, createPostService } from './2-2-57-dependency-inversion-types.mjs'
 import { db } from './2-2-57-dependency-inversion-app-db.mjs'
 
-export const userService = createUserService({ db, postService: null })
-export const postService = createPostService({ db, userService })
+const deps = { db, userService: null, postService: null }
+export const userService = createUserService(deps)
+export const postService = createPostService(deps)
 
-// 순환 의존성 해결
-userService.postService = postService
+// 두 서비스가 모두 만들어진 뒤 deps를 채워 순환 의존을 해소한다
+deps.userService = userService
+deps.postService = postService
