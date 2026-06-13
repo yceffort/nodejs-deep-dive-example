@@ -17,6 +17,8 @@
 | RAM     | 8GB                                          |
 | 플랫폼  | GitHub Codespaces (basicLinux32gb)           |
 
+> 이 책의 기준 런타임은 Node.js 24.16.0이다. 다만 위 표의 측정값은 24.13.0(V8 `13.6.233.17-node.37`) 환경에서 측정한 것으로, 24.16.0 재측정은 진행 예정이다. V8 코어 버전(`13.6.233.17`)은 24.13.0과 24.16.0이 동일하다.
+
 독자의 환경에서 동일한 코드를 실행하면 절대적인 실행 시간은 다르게 나올 수 있다. 하지만 상대적인 비율(예: "Polymorphic이 Monomorphic보다 70% 느림")은 유사하게 나타날 수 있을 것이다. 벤치마크의 목적은 절대적인 수치보다 패턴 간의 상대적 성능 차이를 이해하는 것이므로, 환경이 다르더라도 학습에는 지장이 없다.
 
 ## 사전 준비
@@ -73,7 +75,7 @@ gh codespace ssh -c <codespace-name>
 
 ### Node.js 24 설치
 
-Codespaces의 기본 Node.js 버전은 22.x이다. 이 책은 Node.js 24.13.0을 기준으로 작성되었으므로 nvm을 사용하여 해당 버전을 설치한다.
+Codespaces의 기본 Node.js 버전은 22.x이다. 이 책은 Node.js 24.16.0을 기준으로 작성되었으므로 nvm을 사용하여 해당 버전을 설치한다.
 
 ```bash
 source /usr/local/share/nvm/nvm.sh
@@ -85,7 +87,7 @@ nvm use 24
 
 ```bash
 node --version
-# v24.13.0
+# v24.16.0
 ```
 
 ## 예제 실행 방법

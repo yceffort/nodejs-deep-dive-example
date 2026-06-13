@@ -163,7 +163,7 @@ bash scripts/cleanup.sh
 
 ## 7. Lambda 런타임 버전 안내
 
-이 프로젝트는 `nodejs24.x` 관리형 런타임을 사용한다. 책 본문이 기준으로 삼는 Node.js 24.13.0과 동일한 메이저 라인이라 검증 결과를 본문에 그대로 인용할 수 있다. AWS Lambda가 `nodejs24.x`를 정식 지원함은 [Lambda 런타임 공식 문서](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)에서 확인할 수 있다.
+이 프로젝트는 `nodejs24.x` 관리형 런타임을 사용한다. 책 본문이 기준으로 삼는 Node.js 24.16.0과 동일한 메이저 라인이라 검증 결과를 본문에 그대로 인용할 수 있다. AWS Lambda가 `nodejs24.x`를 정식 지원함은 [Lambda 런타임 공식 문서](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)에서 확인할 수 있다.
 
 만약 더 이전 LTS(`nodejs22.x` 등)에서 동작 차이를 비교하고 싶다면 `template.yaml`의 `Runtime` 한 줄만 바꿔서 다시 배포하면 된다.
 
