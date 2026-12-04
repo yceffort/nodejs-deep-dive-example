@@ -12,6 +12,8 @@ function resolveBasedLookup(hostname, options, callback) {
     if (err) return callback(err)
 
     const address = addresses[Math.floor(Math.random() * addresses.length)]
+    // all: true로 호출되면 목록 형식으로 돌려준다
+    if (options.all) return callback(null, [{ address, family: 4 }])
     callback(null, address, 4)
   })
 }

@@ -10,12 +10,17 @@ import http from 'node:http'
 const cache = new Map()
 
 function cachedLookup(hostname, options, callback) {
+  // all: true로 호출되면 목록 형식으로 돌려준다
+  const done = (addr) => {
+    if (options.all) return callback(null, [{ address: addr, family: 4 }])
+    callback(null, addr, 4)
+  }
   const now = Date.now()
   const cached = cache.get(hostname)
 
   if (cached && cached.expiry > now) {
     const addr = cached.addresses[Math.floor(Math.random() * cached.addresses.length)]
-    return process.nextTick(() => callback(null, addr, 4))
+    return process.nextTick(() => done(addr))
   }
 
   dns.resolve4(hostname, { ttl: true }, (err, records) => {
@@ -33,7 +38,7 @@ function cachedLookup(hostname, options, callback) {
     })
 
     const addr = addresses[Math.floor(Math.random() * addresses.length)]
-    callback(null, addr, 4)
+    done(addr)
   })
 }
 
