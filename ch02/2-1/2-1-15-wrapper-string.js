@@ -1,0 +1,10 @@
+/**
+ * 예제 2.1.15 래퍼 문자열 직접 확인
+ * 실행: node examples/ch02/2-1/2-1-15-wrapper-string.js
+ */
+// examples/ch02/2-1/2-1-15-wrapper-string.js
+console.log(module.constructor.wrapper)
+// [
+//   '(function (exports, require, module, __filename, __dirname) { ',
+//   '\n});'
+// ]

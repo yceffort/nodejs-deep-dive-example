@@ -1,0 +1,17 @@
+/**
+ * TCP 연결 에러의 비동기 처리 확인 예제
+ *
+ * 실행: node examples/ch01/1-3/1-3-2-pending-callback.js
+ */
+// examples/ch01/1-3/1-3-2-pending-callback.js
+import net from 'net'
+
+const client = net.connect({ port: 59999 }, () => {
+  console.log('연결됨')
+})
+
+client.on('error', (err) => {
+  console.log('에러 발생:', err.code)
+})
+
+console.log('소켓 생성 완료')

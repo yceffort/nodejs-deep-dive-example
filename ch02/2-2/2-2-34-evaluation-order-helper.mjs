@@ -1,0 +1,8 @@
+/**
+ * 예제 2.2.34 모듈 평가 순서 확인
+ * 실행: node examples/ch02/2-2/2-2-34-evaluation-order-helper-app.mjs
+ */
+// examples/ch02/2-2/2-2-34-evaluation-order-helper.mjs
+// 2-2-34-evaluation-order-helper.mjs
+console.log('helper.js 평가')
+export const format = (x) => `[${x}]`

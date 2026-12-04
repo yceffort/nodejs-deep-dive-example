@@ -96,7 +96,7 @@ Codespace 내부에서 예제 파일을 실행한다.
 
 ```bash
 cd /workspaces/nodejs-deep-dive
-node examples/part1/1-1/1-1-16-mono-vs-poly-perf.js
+node examples/ch01/1-1/1-1-16-mono-vs-poly-perf.js
 ```
 
 실행 결과는 다음과 같이 출력된다.
@@ -117,7 +117,7 @@ V8 엔진의 내부 동작을 확인하려면 다양한 플래그를 사용한�
 Ignition 인터프리터가 생성하는 바이트코드를 확인한다.
 
 ```bash
-node --print-bytecode examples/part1/1-1/1-1-15-bytecode-example.js
+node --print-bytecode examples/ch01/1-1/1-1-15-bytecode-example.js
 ```
 
 **최적화 및 디옵티마이제이션 추적**
@@ -125,7 +125,7 @@ node --print-bytecode examples/part1/1-1/1-1-15-bytecode-example.js
 TurboFan의 최적화 과정과 디옵티마이제이션 발생을 추적한다.
 
 ```bash
-node --trace-opt --trace-deopt examples/part1/1-1/1-1-12-lazy-deopt.js
+node --trace-opt --trace-deopt examples/ch01/1-1/1-1-12-lazy-deopt.js
 ```
 
 **인라인 캐시 추적**
@@ -133,7 +133,7 @@ node --trace-opt --trace-deopt examples/part1/1-1/1-1-12-lazy-deopt.js
 IC(Inline Cache)의 상태 변화를 추적한다.
 
 ```bash
-node --log-ic examples/part1/1-1/1-1-18-ic-invalidation.js
+node --log-ic examples/ch01/1-1/1-1-18-ic-invalidation.js
 ```
 
 **V8 네이티브 문법 사용**
@@ -141,7 +141,7 @@ node --log-ic examples/part1/1-1/1-1-18-ic-invalidation.js
 일부 예제는 `%HaveSameMap()`과 같은 V8 내부 함수를 사용한다. 이러한 예제를 실행하려면 `--allow-natives-syntax` 플래그가 필요하다.
 
 ```bash
-node --allow-natives-syntax examples/part1/1-1/1-1-18-ic-invalidation.js
+node --allow-natives-syntax examples/ch01/1-1/1-1-18-ic-invalidation.js
 ```
 
 ## Codespace 관리
@@ -169,7 +169,7 @@ examples/
 ├── README.md
 ├── scripts/
 │   └── bench.sh              # 로컬 Docker 실행용 스크립트
-├── part1/
+├── ch01/
 │   └── 1-1/
 │       ├── 1-1-1-dynamic-typing.js
 │       ├── 1-1-2-ast-simple-function.js
@@ -190,7 +190,7 @@ examples/
 │       ├── 1-1-17-ic-states.js
 │       ├── 1-1-18-ic-invalidation.js
 │       └── 1-1-19-map-vs-object.js
-├── part2/
+├── ch02/
 │   └── ...
 └── ...
 ```
@@ -210,7 +210,7 @@ examples/
 GitHub Codespaces 대신 로컬 환경에서 실행하고 싶다면 Docker를 사용할 수 있다. `scripts/bench.sh` 스크립트는 Rancher Desktop이나 Docker Desktop 환경에서 Alpine Linux 컨테이너를 통해 예제를 실행한다.
 
 ```bash
-./examples/scripts/bench.sh examples/part1/1-1/1-1-16-mono-vs-poly-perf.js
+./examples/scripts/bench.sh examples/ch01/1-1/1-1-16-mono-vs-poly-perf.js
 ```
 
 단, Apple Silicon(M1/M2/M3) Mac에서는 x86_64 에뮬레이션으로 인해 벤치마크 수치가 불안정하게 나올 수 있다. 정확한 성능 측정이 필요하다면 GitHub Codespaces 사용을 권장한다.

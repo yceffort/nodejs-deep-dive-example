@@ -1,0 +1,18 @@
+/**
+ * 예제 1.4.11 nextTick을 활용한 해결
+ * 실행: node examples/ch01/1-4/1-4-2-eventemitter-solution.js
+ */
+// examples/ch01/1-4/1-4-2-eventemitter-solution.js
+// 해결책: nextTick으로 이벤트 발생을 미룬다
+import EventEmitter from 'events'
+
+class Server extends EventEmitter {
+  constructor() {
+    super()
+    process.nextTick(() => this.emit('ready'))
+  }
+}
+
+const server = new Server()
+server.on('ready', () => console.log('서버 준비 완료'))
+// 출력: 서버 준비 완료

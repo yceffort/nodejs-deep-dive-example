@@ -1,0 +1,9 @@
+/**
+ * 예제 2.2.36 CommonJS의 동기적 실행
+ * 실행: node examples/ch02/2-2/2-2-36-commonjs-app.cjs
+ */
+// examples/ch02/2-2/2-2-36-commonjs-app.cjs
+// 2-2-36-commonjs-app.js
+console.log('app.js 시작')
+const { log } = require('./2-2-36-commonjs-utils.cjs')  // 여기서 utils.js로 점프
+console.log('app.js 완료')

@@ -1,0 +1,14 @@
+/**
+ * 예제 2.1.9 모듈 캐싱 동작 확인 (main)
+ * 실행: node examples/ch02/2-1/2-1-9-main.js
+ */
+// examples/ch02/2-1/2-1-9-main.js
+const counter1 = require('./2-1-9-counter')
+const counter2 = require('./2-1-9-counter')
+const counter3 = require('./2-1-9-counter')
+
+counter1.increment()
+counter2.increment()
+
+console.log(counter3.getCount())  // 2
+console.log(counter1 === counter2)  // true
