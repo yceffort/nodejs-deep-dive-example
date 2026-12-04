@@ -37,7 +37,9 @@ const key = readFileSync(join(tmpDir, 'key.pem'))
 const cert = readFileSync(join(tmpDir, 'cert.pem'))
 
 const server = tls.createServer({ key, cert }, (socket) => {
-  socket.end()
+  // 서버가 바로 끊으면 종료 알림이 세션 티켓보다 먼저 전송되어 클라이언트가 티켓을 받지 못한다
+  // 연결은 클라이언트가 끊는다
+  socket.resume()
 })
 
 server.listen(0, '127.0.0.1', () => {
@@ -51,7 +53,7 @@ server.listen(0, '127.0.0.1', () => {
     console.log(`[1차 연결] 세션 재사용: ${socket1.isSessionReused()}`)
   })
 
-  socket1.on('session', (session) => {
+  socket1.once('session', (session) => {
     savedSession = session
     socket1.destroy()
 
