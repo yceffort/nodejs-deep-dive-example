@@ -12,9 +12,18 @@ import { readFileSync } from 'node:fs'
 const profile = JSON.parse(readFileSync(process.argv[2], 'utf-8'))
 const nodeMap = new Map(profile.nodes.map((n) => [n.id, n]))
 
+// 같은 함수라도 호출 경로마다 노드가 따로 있으므로, 함수(이름과 위치) 단위로 합산한다
+function label(id) {
+  const { functionName, url, lineNumber } = nodeMap.get(id).callFrame
+  const name = functionName || '(anonymous)'
+  const loc = url ? `${url}:${lineNumber + 1}` : '(native)'
+  return `${name} at ${loc}`
+}
+
 const counts = new Map()
 for (const id of profile.samples) {
-  counts.set(id, (counts.get(id) || 0) + 1)
+  const key = label(id)
+  counts.set(key, (counts.get(key) || 0) + 1)
 }
 
 const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
@@ -22,11 +31,7 @@ const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
 const totalSamples = profile.samples.length
 console.log(`총 샘플 수: ${totalSamples}\n`)
 console.log('Top 5 함수 (Self Time 기준):')
-for (const [id, count] of sorted) {
-  const node = nodeMap.get(id)
+for (const [key, count] of sorted) {
   const pct = ((count / totalSamples) * 100).toFixed(1)
-  const { functionName, url, lineNumber } = node.callFrame
-  const name = functionName || '(anonymous)'
-  const loc = url ? `${url}:${lineNumber + 1}` : '(native)'
-  console.log(`  ${pct}% (${count} samples): ${name} at ${loc}`)
+  console.log(`  ${pct}% (${count} samples): ${key}`)
 }
