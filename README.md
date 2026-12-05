@@ -92,10 +92,11 @@ node --version
 
 ### 기본 실행
 
-Codespace 내부에서 예제 파일을 실행한다.
+Codespace 내부에서 예제 파일을 실행한다. 책과 예제 파일의 실행 경로는 모두 `examples/chNN/...` 형태이므로, 이 저장소가 `examples`라는 이름으로 보이도록 링크를 만들고 그 상위 디렉토리에서 실행한다.
 
 ```bash
-cd /workspaces/nodejs-deep-dive-example
+cd /workspaces
+ln -s nodejs-deep-dive-example examples
 node examples/ch01/1-1/1-1-16-mono-vs-poly-perf.js
 ```
 
@@ -106,6 +107,15 @@ node examples/ch01/1-1/1-1-16-mono-vs-poly-perf.js
 Monomorphic (같은 히든 클래스): 117.14ms
 Polymorphic (다른 히든 클래스): 199.89ms
 성능 차이: Polymorphic이 71% 느림
+```
+
+### 외부 패키지가 필요한 예제
+
+4.5절의 WebSocket 예제는 `ws` 패키지를 사용한다. 저장소 루트에서 한 번 설치한다.
+
+```bash
+cd /workspaces/nodejs-deep-dive-example
+npm install
 ```
 
 ### V8 플래그와 함께 실행
@@ -207,9 +217,10 @@ examples/
 
 ## 로컬 실행 (참고)
 
-GitHub Codespaces 대신 로컬 환경에서 실행하고 싶다면 Docker를 사용할 수 있다. `scripts/bench.sh` 스크립트는 Rancher Desktop이나 Docker Desktop 환경에서 Alpine Linux 컨테이너를 통해 예제를 실행한다.
+GitHub Codespaces 대신 로컬 환경에서 실행하고 싶다면 Docker를 사용할 수 있다. `scripts/bench.sh` 스크립트는 Rancher Desktop이나 Docker Desktop 환경에서 Alpine Linux 컨테이너를 통해 예제를 실행한다. 저장소를 `examples`라는 이름으로 받은 뒤 그 상위 디렉토리에서 실행한다.
 
 ```bash
+git clone https://github.com/yceffort/nodejs-deep-dive-example.git examples
 ./examples/scripts/bench.sh examples/ch01/1-1/1-1-16-mono-vs-poly-perf.js
 ```
 
