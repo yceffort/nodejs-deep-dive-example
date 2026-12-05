@@ -19,7 +19,7 @@ function monitorStream(stream, name) {
       `Writable: ${writable} bytes, ` +
       `Paused: ${paused}`
     );
-  }, 500);
+  }, 50);
 
   stream.on('end', () => clearInterval(interval));
   stream.on('finish', () => clearInterval(interval));
@@ -62,6 +62,6 @@ writer.on('finish', () => {
 });
 
 // 출력 예시:
-// [Reader] Readable: 0 bytes, Writable: N/A bytes, Paused: false
-// [Transform] Readable: 16384 bytes, Writable: 32768 bytes, Paused: false
-// [Writer] Readable: N/A bytes, Writable: 8192 bytes, Paused: N/A
+// [Reader] Readable: 65536 bytes, Writable: N/A bytes, Paused: true
+// [Transform] Readable: 0 bytes, Writable: 65536 bytes, Paused: false
+// [Writer] Readable: N/A bytes, Writable: 0 bytes, Paused: N/A

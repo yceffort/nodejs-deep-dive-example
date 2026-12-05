@@ -67,7 +67,9 @@ class ReconnectingWebSocket {
         `(시도 ${this.retryCount}/${this.maxRetries})`,
     )
 
-    setTimeout(() => this.connect(), actualDelay)
+    setTimeout(() => {
+      if (this.maxRetries > 0) this.connect()
+    }, actualDelay)
   }
 
   send(data) {

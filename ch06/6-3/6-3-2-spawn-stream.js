@@ -15,7 +15,8 @@ let commitCount = 0
 
 child.stdout.on('data', (chunk) => {
   // 대용량 출력이 chunk 단위로 분할되어 도착한다
-  commitCount += chunk.toString().split('\n').filter(Boolean).length
+  // 줄 중간에서 잘릴 수 있으므로 줄바꿈 개수를 센다
+  commitCount += chunk.toString().split('\n').length - 1
 })
 
 child.on('close', (code) => {

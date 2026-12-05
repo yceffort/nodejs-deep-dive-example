@@ -10,7 +10,7 @@ const message = 'amount=100&to=alice';
 
 // 취약한 방식: hash(secret || message)
 const vulnerable = crypto.createHash('sha256')
-  .update(secret + message).digest('hex');
+  .update(secret).update(message).digest('hex');
 
 // 안전한 방식: HMAC(secret, message)
 const safe = crypto.createHmac('sha256', secret)

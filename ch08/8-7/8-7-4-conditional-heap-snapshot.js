@@ -28,7 +28,7 @@ async function collectHeapSnapshotIfNeeded() {
     `힙 사용량 ${Math.round((heapUsed / heap_size_limit) * 100)}%: 스냅샷 수집 시작`
   )
   await session.post('HeapProfiler.takeHeapSnapshot', {
-    reportProgress: true,
+    reportProgress: false,
   })
 
   stream.end()

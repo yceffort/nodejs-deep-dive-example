@@ -27,6 +27,8 @@ function fibonacci(n) {
 
 // 프로파일 수집 시작
 const profilePromise = collectCpuProfile(2000)
+// Profiler.start가 실행될 때까지 한 틱 양보한다
+await new Promise((r) => setImmediate(r))
 
 // 수집 중 CPU 작업 실행
 const start = performance.now()

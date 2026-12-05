@@ -31,7 +31,7 @@ requests.forEach(({ path, priority }, index) => {
   let data = '';
   req.on('data', (chunk) => { data += chunk; });
   req.on('end', () => {
-    console.log(`응답 ${index + 1} 완료: ${data.length}바이트`);
+    console.log(`응답 ${index + 1} 완료: ${Buffer.byteLength(data)}바이트`);
   });
 
   req.end();

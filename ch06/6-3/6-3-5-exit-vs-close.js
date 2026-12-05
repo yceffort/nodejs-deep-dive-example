@@ -15,7 +15,7 @@ const child = spawn(process.execPath, ['-e', `
 
 let lines = 0
 child.stdout.on('data', (chunk) => {
-  lines += chunk.toString().split('\n').filter(Boolean).length
+  lines += chunk.toString().split('\n').length - 1
 })
 
 // exit: 프로세스는 종료됐지만, 파이프에 아직 데이터가 남아있을 수 있다

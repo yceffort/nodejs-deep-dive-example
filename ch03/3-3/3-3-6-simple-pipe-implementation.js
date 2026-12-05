@@ -50,5 +50,5 @@ const slowWriter = new Writable({
 
 simplePipe(slowReader, slowWriter);
 
-// 10개 청크 후 종료
+// 1초 후 EOF를 알림(버퍼에 남은 청크는 계속 처리)
 setTimeout(() => slowReader.push(null), 1000);
