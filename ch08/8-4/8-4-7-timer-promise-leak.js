@@ -63,7 +63,7 @@ function waitForDrain(stream) {
   return new Promise((resolve) => {
     stream.once('drain', resolve)
     // stream이 에러로 파괴되면 'drain'은 발생하지 않는다.
-    // Promise는 영원히 pending이고, stream 참조도 유지된다.
+    // Promise는 영원히 pending이고, stream에는 리스너(resolve)가 남는다.
   })
 }
 

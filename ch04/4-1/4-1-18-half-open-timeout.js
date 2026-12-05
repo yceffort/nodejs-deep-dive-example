@@ -8,7 +8,7 @@ import net from 'net';
 const server = net.createServer((socket) => {
   console.log('클라이언트 연결:', socket.remoteAddress);
 
-  // 3초 동안 데이터가 오지 않으면 타임아웃
+  // 3초 동안 데이터 송수신 활동이 없으면 타임아웃
   socket.setTimeout(3000);
 
   socket.on('timeout', () => {

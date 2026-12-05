@@ -10,12 +10,12 @@ function writeData(socket, data, totalChunks) {
 
   const send = () => {
     while (sent < totalChunks) {
+      sent += 1;
       if (!socket.write(data)) {
         // 버퍼 가득 참, drain을 기다린 뒤 재개
         socket.once('drain', send);
         return;
       }
-      sent += 1;
     }
 
     socket.end();
