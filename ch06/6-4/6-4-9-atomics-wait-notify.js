@@ -39,7 +39,7 @@ if (isMainThread) {
   if (role === 'consumer') {
     console.log('[소비자] 데이터 대기 중...');
 
-    // view[0]이 0인 동안 블로킹 대기한다
+    // view[0]이 0이면 notify()가 올 때까지 블로킹 대기한다
     const result = Atomics.wait(view, 0, 0);
     // result: 'ok' (notify로 깨어남), 'not-equal' (이미 값이 변경됨), 'timed-out'
     console.log(`[소비자] wait 결과: ${result}`);
