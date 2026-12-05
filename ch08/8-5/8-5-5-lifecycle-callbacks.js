@@ -1,7 +1,7 @@
 /**
  * 예제 8.4.5: Timeout 자원의 수명 주기
  *
- * 실행: node examples/ch08/8-4/8-4-5-lifecycle-callbacks.js
+ * 실행: node examples/ch08/8-5/8-5-5-lifecycle-callbacks.js
  */
 import { createHook } from 'node:async_hooks'
 import { writeFileSync } from 'node:fs'

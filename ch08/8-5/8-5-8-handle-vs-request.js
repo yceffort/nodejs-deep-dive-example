@@ -1,7 +1,7 @@
 /**
  * 예제 8.4.8: 핸들과 요청의 before 호출 패턴 차이
  *
- * 실행: node examples/ch08/8-4/8-4-8-handle-vs-request.js
+ * 실행: node examples/ch08/8-5/8-5-8-handle-vs-request.js
  */
 import { createHook } from 'node:async_hooks'
 import { writeFileSync } from 'node:fs'

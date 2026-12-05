@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.13: tracePromise()로 Promise 반환 함수 추적
  *
- * 실행: node examples/ch08/8-5/8-5-13-trace-promise.js
+ * 실행: node examples/ch08/8-6/8-6-13-trace-promise.js
  */
 import dc from 'node:diagnostics_channel'
 import { setTimeout } from 'node:timers/promises'

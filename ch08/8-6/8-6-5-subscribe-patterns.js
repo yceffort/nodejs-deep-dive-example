@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.5: subscribe 패턴 비교
  *
- * 실행: node examples/ch08/8-5/8-5-5-subscribe-patterns.js
+ * 실행: node examples/ch08/8-6/8-6-5-subscribe-patterns.js
  */
 import dc from 'node:diagnostics_channel'
 

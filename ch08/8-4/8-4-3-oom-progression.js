@@ -1,7 +1,7 @@
 /**
  * 메모리 누수가 OOM으로 이어지는 과정을 관찰한다.
  *
- * 실행: node --max-old-space-size=50 --heapsnapshot-near-heap-limit=2 examples/ch08/8-3/8-3-3-oom-progression.js
+ * 실행: node --max-old-space-size=50 --heapsnapshot-near-heap-limit=2 examples/ch08/8-4/8-4-3-oom-progression.js
  *
  * --max-old-space-size=50: Old Generation 최대 크기를 50MB로 제한한다.
  * --heapsnapshot-near-heap-limit=2: OOM 직전에 Heap Snapshot을 최대 2개 자동 저장한다.

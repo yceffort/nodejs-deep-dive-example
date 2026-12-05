@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.16: HTTP 서버와 fetch 클라이언트 diagnostics_channel 추적
  *
- * 실행: node examples/ch08/8-5/8-5-16-http-tracing.js
+ * 실행: node examples/ch08/8-6/8-6-16-http-tracing.js
  */
 import dc from 'node:diagnostics_channel'
 import { createServer } from 'node:http'

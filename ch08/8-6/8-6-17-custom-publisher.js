@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.17: 커스텀 모듈에 diagnostics_channel 발행 추가
  *
- * 실행: node examples/ch08/8-5/8-5-17-custom-publisher.js
+ * 실행: node examples/ch08/8-6/8-6-17-custom-publisher.js
  */
 import dc from 'node:diagnostics_channel'
 

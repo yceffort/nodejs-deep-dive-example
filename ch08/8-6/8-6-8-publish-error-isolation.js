@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.8: publish()의 구독자 예외 격리
  *
- * 실행: node examples/ch08/8-5/8-5-8-publish-error-isolation.js
+ * 실행: node examples/ch08/8-6/8-6-8-publish-error-isolation.js
  */
 import dc from 'node:diagnostics_channel'
 

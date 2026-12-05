@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.2: diagnostics_channel로 HTTP 서버 이벤트 구독
  *
- * 실행: node examples/ch08/8-5/8-5-2-dc-subscribe.js
+ * 실행: node examples/ch08/8-6/8-6-2-dc-subscribe.js
  */
 import dc from 'node:diagnostics_channel'
 import { createServer } from 'node:http'

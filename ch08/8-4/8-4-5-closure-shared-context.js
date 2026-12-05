@@ -1,7 +1,7 @@
 /**
  * V8의 공유 Context로 인한 클로저 메모리 누수
  *
- * 실행: node --expose-gc examples/ch08/8-3/8-3-5-closure-shared-context.js
+ * 실행: node --expose-gc examples/ch08/8-4/8-4-5-closure-shared-context.js
  *
  * 같은 스코프에서 생성된 두 클로저는 V8의 Context 객체를 공유한다.
  * 한 클로저만 유지해도 다른 클로저가 참조하던 변수까지 메모리에 남는다.

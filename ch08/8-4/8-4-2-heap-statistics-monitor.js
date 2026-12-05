@@ -1,7 +1,7 @@
 /**
  * v8.getHeapStatistics()로 메모리 누수 징후를 감지하는 모니터
  *
- * 실행: node examples/ch08/8-3/8-3-2-heap-statistics-monitor.js
+ * 실행: node examples/ch08/8-4/8-4-2-heap-statistics-monitor.js
  *
  * 주기적으로 힙 통계를 수집하고, 누수 의심 징후가 발견되면 경고를 출력한다.
  * 감지 기준:

@@ -1,7 +1,7 @@
 /**
  * Rate Limiter의 IP 기록 무한 축적
  *
- * 실행: node examples/ch08/8-3/8-3-6-module-cache-leak.js
+ * 실행: node examples/ch08/8-4/8-4-6-module-cache-leak.js
  *
  * 인메모리 Rate Limiter가 요청 IP별 카운터를 저장하지만,
  * 만료된 엔트리를 정리하지 않아 Map이 무한히 커진다.

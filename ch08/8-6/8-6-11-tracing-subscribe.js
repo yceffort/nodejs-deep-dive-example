@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.11: TracingChannel.subscribe() 사용
  *
- * 실행: node examples/ch08/8-5/8-5-11-tracing-subscribe.js
+ * 실행: node examples/ch08/8-6/8-6-11-tracing-subscribe.js
  */
 import dc from 'node:diagnostics_channel'
 

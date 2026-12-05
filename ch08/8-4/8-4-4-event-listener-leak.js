@@ -1,7 +1,7 @@
 /**
  * SSE 브로드캐스트에서의 이벤트 리스너 누수
  *
- * 실행: node examples/ch08/8-3/8-3-4-event-listener-leak.js
+ * 실행: node examples/ch08/8-4/8-4-4-event-listener-leak.js
  *
  * SSE(Server-Sent Events) 클라이언트마다 공유 EventEmitter에 리스너를 등록하지만,
  * 연결 종료 시 리스너를 해제하지 않는다.

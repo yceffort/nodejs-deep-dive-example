@@ -1,7 +1,7 @@
 /**
  * 예제 8.4.6: Promise의 수명 주기 추적
  *
- * 실행: node examples/ch08/8-4/8-4-6-promise-lifecycle.js
+ * 실행: node examples/ch08/8-5/8-5-6-promise-lifecycle.js
  */
 import { createHook } from 'node:async_hooks'
 import { writeFileSync } from 'node:fs'

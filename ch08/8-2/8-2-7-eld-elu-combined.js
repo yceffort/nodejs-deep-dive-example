@@ -10,7 +10,7 @@
  * 단발성 블로킹은 전체 샘플의 1% 미만이므로 p99에 잡히지 않는다.
  * max는 기록된 지연 샘플 중 최댓값이다.
  *
- * 실행: node examples/ch08/8-1/8-1-7-eld-elu-combined.js
+ * 실행: node examples/ch08/8-2/8-2-7-eld-elu-combined.js
  */
 
 import { performance, monitorEventLoopDelay } from 'node:perf_hooks'

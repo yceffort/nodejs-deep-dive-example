@@ -1,7 +1,7 @@
 /**
  * 예제 8.4.11: AsyncResource.bind로 콜백 등록 시점의 컨텍스트 유지
  *
- * 실행: node examples/ch08/8-4/8-4-11-run-in-async-scope.js
+ * 실행: node examples/ch08/8-5/8-5-11-run-in-async-scope.js
  */
 import { AsyncLocalStorage, AsyncResource } from 'node:async_hooks'
 

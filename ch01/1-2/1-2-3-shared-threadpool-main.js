@@ -8,7 +8,7 @@ import crypto from 'node:crypto'
 import path from 'node:path'
 
 // 스레드 풀 크기를 2로 제한 (이미 시작된 경우 효과 없음)
-// 실행 시 UV_THREADPOOL_SIZE=2 node shared-threadpool-main.js 로 실행
+// 실행 시 UV_THREADPOOL_SIZE=2 node examples/ch01/1-2/1-2-3-shared-threadpool-main.js 로 실행
 
 const ITERATIONS = 4
 

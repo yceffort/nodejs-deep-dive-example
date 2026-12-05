@@ -1,7 +1,7 @@
 /**
  * 재연결 타이머 중복과 미결 Promise
  *
- * 실행: node examples/ch08/8-3/8-3-7-timer-promise-leak.js
+ * 실행: node examples/ch08/8-4/8-4-7-timer-promise-leak.js
  *
  * 서비스 클라이언트의 재연결에서 이전 keepalive 타이머를 정리하지 않으면
  * 타이머가 중복 누적된다. 스트림 이벤트를 기다리는 Promise는

@@ -1,7 +1,7 @@
 /**
  * setTimeout 기반 이벤트 루프 지연 측정
  *
- * 실행: node examples/ch08/8-1/8-1-1-settimeout-lag.js
+ * 실행: node examples/ch08/8-2/8-2-1-settimeout-lag.js
  */
 
 const INTERVAL = 1000

@@ -5,7 +5,7 @@
  * mean은 대부분의 정상 샘플에 묻혀 낮게 나오지만,
  * p99는 블로킹을 포착한다.
  *
- * 실행: node examples/ch08/8-1/8-1-4-mean-vs-percentile.js
+ * 실행: node examples/ch08/8-2/8-2-4-mean-vs-percentile.js
  */
 
 import { monitorEventLoopDelay } from 'node:perf_hooks'

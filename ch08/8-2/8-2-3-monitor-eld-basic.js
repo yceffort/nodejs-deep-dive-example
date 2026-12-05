@@ -1,7 +1,7 @@
 /**
  * monitorEventLoopDelay 기본 사용법
  *
- * 실행: node examples/ch08/8-1/8-1-3-monitor-eld-basic.js
+ * 실행: node examples/ch08/8-2/8-2-3-monitor-eld-basic.js
  */
 
 import { monitorEventLoopDelay } from 'node:perf_hooks'

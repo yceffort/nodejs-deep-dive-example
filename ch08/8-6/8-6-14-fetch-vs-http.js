@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.14: fetch와 http.get이 발행하는 클라이언트 채널 비교
  *
- * 실행: node examples/ch08/8-5/8-5-14-fetch-vs-http.js
+ * 실행: node examples/ch08/8-6/8-6-14-fetch-vs-http.js
  */
 import dc from 'node:diagnostics_channel'
 import http from 'node:http'

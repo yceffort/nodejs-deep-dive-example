@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.10: tracingChannel() 하위 채널 이름 확인
  *
- * 실행: node examples/ch08/8-5/8-5-10-tracing-channel-create.js
+ * 실행: node examples/ch08/8-6/8-6-10-tracing-channel-create.js
  */
 import dc from 'node:diagnostics_channel'
 

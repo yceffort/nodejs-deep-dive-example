@@ -3,7 +3,7 @@
  *
  * 유휴 상태와 블로킹 후의 idle, active, utilization 값을 비교한다.
  *
- * 실행: node examples/ch08/8-1/8-1-5-elu-basic.js
+ * 실행: node examples/ch08/8-2/8-2-5-elu-basic.js
  */
 
 import { performance } from 'node:perf_hooks'

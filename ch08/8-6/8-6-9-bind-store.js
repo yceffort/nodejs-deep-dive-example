@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.9: bindStore와 runStores로 AsyncLocalStorage 컨텍스트 설정
  *
- * 실행: node examples/ch08/8-5/8-5-9-bind-store.js
+ * 실행: node examples/ch08/8-6/8-6-9-bind-store.js
  */
 import dc from 'node:diagnostics_channel'
 import { AsyncLocalStorage } from 'node:async_hooks'

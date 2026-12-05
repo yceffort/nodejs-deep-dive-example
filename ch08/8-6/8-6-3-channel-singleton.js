@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.3: channel()의 이름 기반 싱글턴 동작
  *
- * 실행: node examples/ch08/8-5/8-5-3-channel-singleton.js
+ * 실행: node examples/ch08/8-6/8-6-3-channel-singleton.js
  */
 import dc from 'node:diagnostics_channel'
 

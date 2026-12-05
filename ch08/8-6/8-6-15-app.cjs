@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.15: module.require 추적 대상 앱
  *
- * 실행: node --import ./examples/ch08/8-5/8-5-15-module-require-trace.mjs examples/ch08/8-5/8-5-15-app.cjs
+ * 실행: node --import ./examples/ch08/8-6/8-6-15-module-require-trace.mjs examples/ch08/8-6/8-6-15-app.cjs
  */
 const fs = require('node:fs')
 const path = require('node:path')

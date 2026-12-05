@@ -1,7 +1,7 @@
 /**
  * DevTools 분석용 Heap Snapshot 생성
  *
- * 실행: node examples/ch08/8-3/8-3-10-devtools-analysis-demo.js
+ * 실행: node examples/ch08/8-4/8-4-10-devtools-analysis-demo.js
  *
  * 의도적인 이벤트 리스너 누수를 만든 뒤 두 개의 Heap Snapshot을 생성한다.
  * 생성된 .heapsnapshot 파일을 Chrome DevTools Memory 탭에서 로드하여

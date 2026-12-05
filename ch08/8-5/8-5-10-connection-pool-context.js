@@ -1,7 +1,7 @@
 /**
  * 예제 8.4.10: 커넥션 풀에서 AsyncResource로 AsyncLocalStorage 컨텍스트 복원
  *
- * 실행: node examples/ch08/8-4/8-4-10-connection-pool-context.js
+ * 실행: node examples/ch08/8-5/8-5-10-connection-pool-context.js
  */
 import { AsyncLocalStorage, AsyncResource } from 'node:async_hooks'
 

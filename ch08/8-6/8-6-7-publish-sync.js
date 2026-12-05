@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.7: publish()의 동기 호출 순서
  *
- * 실행: node examples/ch08/8-5/8-5-7-publish-sync.js
+ * 실행: node examples/ch08/8-6/8-6-7-publish-sync.js
  */
 import dc from 'node:diagnostics_channel'
 

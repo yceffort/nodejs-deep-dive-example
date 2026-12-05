@@ -1,7 +1,7 @@
 /**
  * 예제 8.4.9: AsyncResource의 최소 사용 패턴
  *
- * 실행: node examples/ch08/8-4/8-4-9-async-resource-basic.js
+ * 실행: node examples/ch08/8-5/8-5-9-async-resource-basic.js
  */
 import { AsyncResource, createHook } from 'node:async_hooks'
 import { writeFileSync } from 'node:fs'

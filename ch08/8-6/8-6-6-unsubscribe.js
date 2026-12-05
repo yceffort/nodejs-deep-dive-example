@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.6: unsubscribe 반환값과 구독 해제
  *
- * 실행: node examples/ch08/8-5/8-5-6-unsubscribe.js
+ * 실행: node examples/ch08/8-6/8-6-6-unsubscribe.js
  */
 import dc from 'node:diagnostics_channel'
 

@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.1: HTTP 서버 monkey-patching 계측
  *
- * 실행: node examples/ch08/8-5/8-5-1-monkey-patch-http.js
+ * 실행: node examples/ch08/8-6/8-6-1-monkey-patch-http.js
  */
 import http from 'node:http'
 

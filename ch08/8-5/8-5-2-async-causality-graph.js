@@ -1,7 +1,7 @@
 /**
  * 예제 8.4.2: executionAsyncId와 triggerAsyncId로 비동기 인과 관계 추적
  *
- * 실행: node examples/ch08/8-4/8-4-2-async-causality-graph.js
+ * 실행: node examples/ch08/8-5/8-5-2-async-causality-graph.js
  */
 import { createHook, executionAsyncId, triggerAsyncId } from 'node:async_hooks'
 import { writeFileSync } from 'node:fs'

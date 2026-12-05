@@ -1,7 +1,7 @@
 /**
  * Inspector HeapProfiler로 Heap Snapshot 스트리밍 수집
  *
- * 실행: node examples/ch08/8-3/8-3-9-inspector-heapsnapshot.js
+ * 실행: node examples/ch08/8-4/8-4-9-inspector-heapsnapshot.js
  *
  * inspector 모듈의 HeapProfiler 도메인을 사용하여
  * 힙 스냅샷을 청크 단위로 수신하고 파일에 저장한다.

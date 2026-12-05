@@ -4,7 +4,7 @@
  * 1초 간격으로 측정하는 동안, 그 사이에 발생하는
  * 짧은 블로킹(80ms)이 포착되지 않는 것을 보여준다.
  *
- * 실행: node examples/ch08/8-1/8-1-2-sampling-blindspot.js
+ * 실행: node examples/ch08/8-2/8-2-2-sampling-blindspot.js
  */
 
 const INTERVAL = 1000

@@ -1,8 +1,8 @@
 /**
  * 예제 8.4.12: async_hooks 훅 활성화에 따른 상대 비용 확인
  *
- * 실행: node examples/ch08/8-4/8-4-12-hook-overhead-sketch.js
- * 실행 횟수 지정: node examples/ch08/8-4/8-4-12-hook-overhead-sketch.js 200000
+ * 실행: node examples/ch08/8-5/8-5-12-hook-overhead-sketch.js
+ * 실행 횟수 지정: node examples/ch08/8-5/8-5-12-hook-overhead-sketch.js 200000
  */
 import { createHook } from 'node:async_hooks'
 import { performance } from 'node:perf_hooks'

@@ -1,7 +1,7 @@
 /**
  * 예제 8.5.12: traceSync()로 동기 함수 수명 주기 추적
  *
- * 실행: node examples/ch08/8-5/8-5-12-trace-sync.js
+ * 실행: node examples/ch08/8-6/8-6-12-trace-sync.js
  */
 import dc from 'node:diagnostics_channel'
 

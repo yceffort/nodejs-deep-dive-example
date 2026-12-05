@@ -1,7 +1,7 @@
 /**
  * heapUsed 임계값 초과 시 자동 Heap Snapshot 수집
  *
- * 실행: node examples/ch08/8-3/8-3-11-auto-heapsnapshot.js
+ * 실행: node examples/ch08/8-4/8-4-11-auto-heapsnapshot.js
  *
  * 5초마다 heapUsed를 확인하고, 임계값(70MB)을 넘으면
  * 자동으로 Heap Snapshot을 저장한다.

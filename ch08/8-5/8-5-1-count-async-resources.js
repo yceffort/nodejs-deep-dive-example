@@ -1,7 +1,7 @@
 /**
  * 예제 8.4.1: 단일 HTTP 요청이 생성하는 비동기 자원 집계
  *
- * 실행: node examples/ch08/8-4/8-4-1-count-async-resources.js
+ * 실행: node examples/ch08/8-5/8-5-1-count-async-resources.js
  */
 import { createHook } from 'node:async_hooks'
 import { createServer } from 'node:http'

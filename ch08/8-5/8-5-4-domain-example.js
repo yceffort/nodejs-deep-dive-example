@@ -1,7 +1,7 @@
 /**
  * 예제 8.4.4: domain 모듈의 기본 사용법
  *
- * 실행: node examples/ch08/8-4/8-4-4-domain-example.js
+ * 실행: node examples/ch08/8-5/8-5-4-domain-example.js
  */
 import domain from 'node:domain'
 

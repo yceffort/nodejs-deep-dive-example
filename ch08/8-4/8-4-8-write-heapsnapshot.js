@@ -1,7 +1,7 @@
 /**
  * v8.writeHeapSnapshot()으로 Heap Snapshot 수집
  *
- * 실행: node examples/ch08/8-3/8-3-8-write-heapsnapshot.js
+ * 실행: node examples/ch08/8-4/8-4-8-write-heapsnapshot.js
  *
  * v8.writeHeapSnapshot()과 v8.getHeapSnapshot()의 사용법을 보여준다.
  */

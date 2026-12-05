@@ -5,7 +5,7 @@
  * 실제 프로덕션에서는 console.log 대신 메트릭 저장소 전송이나
  * /metrics 엔드포인트 노출로 대체한다.
  *
- * 실행: node examples/ch08/8-1/8-1-8-metric-collector.js
+ * 실행: node examples/ch08/8-2/8-2-8-metric-collector.js
  */
 
 import { performance, monitorEventLoopDelay } from 'node:perf_hooks'
