@@ -151,8 +151,8 @@ function addBufferBenchmarks() {
 /**
  * 자료구조별 삽입/삭제(churn) 성능 비교.
  *
- * 잦은 `delete`는 Object를 dictionary(slow properties) 모드로 떨어뜨려 느려지지만,
- * Map은 삽입·삭제가 모두 균일하게 빠르다. 키 N개를 유지하는 슬라이딩 윈도우로,
+ * `Object.create(null)` 객체는 처음부터 dictionary(slow properties) 모드이며,
+ * 이 상태에서 잦은 삽입과 삭제의 비용을 Map과 비교한다. 키 N개를 유지하는 슬라이딩 윈도우로,
  * 매 연산마다 가장 오래된 키를 지우고 새 키를 추가한다.
  */
 function addLookupBenchmarks() {

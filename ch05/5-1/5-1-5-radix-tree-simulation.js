@@ -74,8 +74,8 @@ class RadixTree {
     let remaining = path
 
     while (remaining.length > 0) {
-      // 현재 노드가 leaf이면 하위 경로도 허용
-      if (node.isLeaf) return true
+      // 현재 노드가 leaf이고 남은 경로가 /로 시작하면 하위 경로이므로 허용
+      if (node.isLeaf && remaining[0] === '/') return true
       // 와일드카드 자식이 있으면 모두 허용
       if (node.wildcardChild) return true
 
