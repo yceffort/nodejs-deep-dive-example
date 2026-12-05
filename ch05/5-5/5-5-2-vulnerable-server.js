@@ -2,7 +2,7 @@
  * 경로 순회에 취약한 최소한의 정적 파일 서버
  *
  * 실행: node examples/ch05/5-5/5-5-2-vulnerable-server.js
- * 테스트: curl http://localhost:3000/../../../etc/passwd
+ * 테스트: curl --path-as-is http://localhost:3000/../../../etc/passwd
  *
  * 주의: 이 코드는 취약점 시연용이며 프로덕션에서 사용하지 말 것
  */
