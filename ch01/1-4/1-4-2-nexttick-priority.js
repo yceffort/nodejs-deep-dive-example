@@ -1,9 +1,9 @@
 /**
- * 예제 1.4.12 nextTick 우선순위에 의존하는 패턴
+ * 예제 1.4.12 nextTick으로 이벤트 발행을 미루는 패턴
  * 실행: node examples/ch01/1-4/1-4-2-nexttick-priority.js
  */
 // examples/ch01/1-4/1-4-2-nexttick-priority.js
-// 현재 Node.js 동작: nextTick이 Promise보다 먼저
+// 이벤트 발행을 nextTick으로 미루는 패턴
 import EventEmitter from 'events'
 
 class ReadableStream extends EventEmitter {
