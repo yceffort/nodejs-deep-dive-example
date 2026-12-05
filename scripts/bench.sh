@@ -5,7 +5,7 @@
 
 set -e
 
-IMAGE="node:24-alpine"
+IMAGE="node:24.16.0-alpine"
 PLATFORM="linux/amd64"
 
 # 프로젝트 루트 디렉토리 찾기

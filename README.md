@@ -56,7 +56,7 @@ gh auth refresh -h github.com -s codespace
 다음 명령어로 새로운 Codespace를 생성한다. `basicLinux32gb` 머신 타입은 2코어 CPU와 8GB RAM을 제공한다.
 
 ```bash
-gh codespace create --repo yceffort/nodejs-deep-dive --machine basicLinux32gb
+gh codespace create --repo yceffort/nodejs-deep-dive-example --machine basicLinux32gb
 ```
 
 명령어가 성공하면 `laughing-yodel-xv6r949rwqfp7pv`와 같은 형태의 Codespace 이름이 출력된다. 이 이름은 이후 SSH 접속과 삭제에 사용되므로 기억해두어야 한다.
@@ -69,7 +69,7 @@ gh codespace create --repo yceffort/nodejs-deep-dive --machine basicLinux32gb
 gh codespace ssh -c <codespace-name>
 ```
 
-접속에 성공하면 Linux 터미널이 열린다. 기본 작업 디렉토리는 `/workspaces/nodejs-deep-dive`이다.
+접속에 성공하면 Linux 터미널이 열린다. 기본 작업 디렉토리는 `/workspaces/nodejs-deep-dive-example`이다.
 
 ### Node.js 24 설치
 
@@ -77,8 +77,8 @@ Codespaces의 기본 Node.js 버전은 22.x이다. 이 책은 Node.js 24.16.0을
 
 ```bash
 source /usr/local/share/nvm/nvm.sh
-nvm install 24
-nvm use 24
+nvm install 24.16.0
+nvm use 24.16.0
 ```
 
 설치가 완료되면 버전을 확인한다.
@@ -95,7 +95,7 @@ node --version
 Codespace 내부에서 예제 파일을 실행한다.
 
 ```bash
-cd /workspaces/nodejs-deep-dive
+cd /workspaces/nodejs-deep-dive-example
 node examples/ch01/1-1/1-1-16-mono-vs-poly-perf.js
 ```
 
