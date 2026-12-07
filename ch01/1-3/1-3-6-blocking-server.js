@@ -9,7 +9,7 @@ import fs from 'fs'
 
 const server = http.createServer((req, res) => {
   // 문제: 동기적 파일 읽기
-  const data = fs.readFileSync('./data.json')
+  const data = fs.readFileSync(new URL('./data.json', import.meta.url))
   res.end(data)
 })
 

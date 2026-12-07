@@ -10,7 +10,7 @@ import fs from 'fs'
 const server = http.createServer((req, res) => {
   console.log(`[${Date.now()}] 요청 핸들러 시작 (poll phase)`)
 
-  fs.readFile('./data.json', (err, data) => {
+  fs.readFile(new URL('./data.json', import.meta.url), (err, data) => {
     console.log(`[${Date.now()}] 파일 읽기 완료 (poll phase)`)
 
     if (err) {

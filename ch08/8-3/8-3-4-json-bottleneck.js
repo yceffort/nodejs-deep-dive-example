@@ -30,3 +30,6 @@ const server = createServer((req, res) => {
 })
 
 server.listen(3000, () => console.log('listening on :3000'))
+
+// --cpu-prof는 프로세스가 정상 종료할 때 프로파일을 기록한다
+process.on('SIGINT', () => process.exit(0))
