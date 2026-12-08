@@ -14,7 +14,7 @@ import { util } from '../utils/util.mjs'
 // 2. 베어 스페시파이어 (Bare Specifier)
 import express from 'express'
 import { useState } from 'react'
-import lodash from 'lodash/map'
+import lodash from 'lodash/map.js'
 
 // 3. 절대 스페시파이어 (Absolute Specifier)
 import config from 'file:///home/user/project/config.js'
