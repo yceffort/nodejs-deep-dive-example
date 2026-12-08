@@ -26,7 +26,7 @@ const handleError = (label, err) => {
 
 const server = net.createServer((socket) => {
   // 강제 종료로 ECONNRESET 유도
-  socket.destroy();
+  socket.resetAndDestroy();
 });
 
 server.listen(0, '127.0.0.1', () => {
